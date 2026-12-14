@@ -326,7 +326,7 @@ spacing:
   stack-md: 24px
   stack-lg: 40px
   stack-xl: 64px
-  container-prose: 720px
+  container-text: 720px
   container-content: 1280px
   container-wide: 1440px
   sidebar: 256px
@@ -543,7 +543,7 @@ Resultado do validador (`validate_palette.js`, 2026-12-14): **todas as checagens
 
 ## Typography
 
-Duas famílias, nenhuma outra: **IBM Plex Sans** e **IBM Plex Mono** (licença OFL, auto-hospedadas em `dist/fonts/`, subsets latin e latin-ext).
+Duas famílias, nenhuma outra: **IBM Plex Sans** e **IBM Plex Mono** (licença OFL, auto-hospedadas em `dist/fonts/`, subsets latin e latin-ext). As regras `@font-face` ficam em `dist/fonts.css`, carregado à parte (`<link>` ou import do bundler) para que o caminho das fontes funcione em qualquer projeto.
 
 | Família | Pesos | Papel |
 |---|---|---|
@@ -570,7 +570,7 @@ Cada token vira um utilitário composto `type-<token>` (família, tamanho, entre
 - Um título por bloco; no máximo três tamanhos de texto por tela.
 - Números que se comparam (tabelas, KPIs, eixos) sempre com `tnum` — use `type-data-*` ou `tabular-nums`.
 - Mono nunca em parágrafos longos.
-- Texto corrido com largura máxima de `container-prose` (720px, ~70 caracteres).
+- Texto corrido com largura máxima de `max-w-text` (720px, ~70 caracteres).
 
 ## Layout
 
@@ -582,7 +582,7 @@ Cada token vira um utilitário composto `type-<token>` (família, tamanho, entre
 | `section-sm` / `section-md` / `section-lg` | 64 / 96 / 128px | respiro vertical entre seções |
 | `stack-xs` … `stack-xl` | 8 · 16 · 24 · 40 · 64px | ritmo vertical dentro de um bloco |
 
-**Containers:** `max-w-prose` 720px · `max-w-content` 1280px · `max-w-wide` 1440px. **Breakpoints:** os padrões do Tailwind (`sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536).
+**Containers:** `max-w-text` 720px · `max-w-content` 1280px · `max-w-wide` 1440px (o nome `prose` fica livre porque `max-w-prose` é um utilitário fixo do Tailwind). **Breakpoints:** os padrões do Tailwind (`sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536).
 
 **Grid:** 12 colunas; gutter 16px até `md`, 24px a partir de `lg`.
 

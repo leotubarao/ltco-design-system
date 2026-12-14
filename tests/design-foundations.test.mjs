@@ -43,7 +43,7 @@ test('raios, espaçamentos e durações exatos', () => {
   assert.deepEqual(tokens.spacing, {
     'gutter-mobile': '16px', gutter: '24px', 'section-sm': '64px', 'section-md': '96px', 'section-lg': '128px',
     'stack-xs': '8px', 'stack-sm': '16px', 'stack-md': '24px', 'stack-lg': '40px', 'stack-xl': '64px',
-    'container-prose': '720px', 'container-content': '1280px', 'container-wide': '1440px',
+    'container-text': '720px', 'container-content': '1280px', 'container-wide': '1440px',
     sidebar: '256px', 'sidebar-collapsed': '64px', topbar: '56px',
     'slide-margin-x': '96px', 'slide-margin-y': '80px', 'slide-gutter': '32px',
   });

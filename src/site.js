@@ -198,6 +198,69 @@
     });
   }
 
+  /* Abas: clique seleciona; setas, Home e End movem a seleção (tabindex móvel). */
+  function bindTabs() {
+    doc.querySelectorAll('[role="tablist"]').forEach(function (list) {
+      var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+      function select(tab, focus) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          var panel = doc.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !on;
+        });
+        if (focus) tab.focus();
+      }
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { select(tab, false); });
+        tab.addEventListener('keydown', function (event) {
+          var next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+          if (next === undefined) return;
+          event.preventDefault();
+          select(tabs[(next + tabs.length) % tabs.length], true);
+        });
+      });
+    });
+  }
+
+  /* Dialog nativo: showModal() abre; Esc e [data-dialog-close] fecham; o navegador devolve o foco. */
+  function bindDialogs() {
+    doc.querySelectorAll('[data-dialog-open]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var dialog = doc.getElementById(button.getAttribute('data-dialog-open'));
+        if (dialog && dialog.showModal) dialog.showModal();
+      });
+    });
+    doc.querySelectorAll('dialog [data-dialog-close]').forEach(function (button) {
+      button.addEventListener('click', function () { button.closest('dialog').close(); });
+    });
+  }
+
+  /* Menu: botão com aria-expanded; abre focando o 1º item; setas navegam; Esc e clique fora fecham. */
+  function bindMenus() {
+    doc.querySelectorAll('[data-menu]').forEach(function (root) {
+      var trigger = root.querySelector('[aria-haspopup="menu"]');
+      var menu = doc.getElementById(trigger.getAttribute('aria-controls'));
+      var items = Array.prototype.slice.call(menu.querySelectorAll('[role="menuitem"]'));
+      function setOpen(open, focusTrigger) {
+        trigger.setAttribute('aria-expanded', String(open));
+        menu.hidden = !open;
+        if (open && items[0]) items[0].focus();
+        if (!open && focusTrigger) trigger.focus();
+      }
+      trigger.addEventListener('click', function () { setOpen(menu.hidden, false); });
+      menu.addEventListener('keydown', function (event) {
+        var i = items.indexOf(doc.activeElement);
+        if (event.key === 'Escape') { event.preventDefault(); setOpen(false, true); }
+        if (event.key === 'ArrowDown') { event.preventDefault(); items[(i + 1) % items.length].focus(); }
+        if (event.key === 'ArrowUp') { event.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+      });
+      items.forEach(function (item) { item.addEventListener('click', function () { setOpen(false, true); }); });
+      doc.addEventListener('click', function (event) { if (!root.contains(event.target) && !menu.hidden) setOpen(false, false); });
+    });
+  }
+
   /* ---------- utilidades ---------- */
 
   function bindCopy() {
@@ -243,6 +306,9 @@
     bindCopy();
     bindSwitches();
     bindToasts();
+    bindTabs();
+    bindDialogs();
+    bindMenus();
     bindScrollSpy();
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fillTypeMeta);
   }

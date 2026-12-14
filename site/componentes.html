@@ -41,6 +41,10 @@
 <li><a class="toc-link" href="#botoes">Botões e links</a></li>
 <li><a class="toc-link" href="#formularios">Formulários</a></li>
 <li><a class="toc-link" href="#feedback">Feedback</a></li>
+<li><a class="toc-link" href="#estrutura">Estrutura</a></li>
+<li><a class="toc-link" href="#navegacao">Navegação</a></li>
+<li><a class="toc-link" href="#tabela">Tabela</a></li>
+<li><a class="toc-link" href="#sobreposicoes">Sobreposições</a></li>
 </ol>
       </nav>
     </aside>
@@ -409,6 +413,418 @@
 &lt;/div&gt;
 </code></pre>
 </div>
+  </div>
+</section>
+
+<section id="estrutura" data-nav="Estrutura">
+  <header>
+    <p class="eyebrow">04 · Estrutura</p>
+    <h2>Cards, abas e avatares</h2>
+    <p>Cards são <span class="font-mono">surface</span> com borda; sombra só no hover dos interativos. Abas usam <span class="font-mono">role="tablist"</span> e as setas do teclado.</p>
+  </header>
+
+  <div class="grid gap-stack-lg xl:grid-cols-2">
+    <div>
+      <h3>Card</h3>
+      <div class="example">
+<div class="example-preview grid gap-3 sm:grid-cols-2">
+<article class="rounded-lg border border-border bg-surface p-6">
+  <p class="type-overline text-fg-muted">Projeto</p>
+  <h4 class="mt-1 type-title-md text-fg">Portal do cliente</h4>
+  <p class="mt-2 type-body-sm text-fg-muted">Sistema web com login, faturas e chamados.</p>
+</article>
+<a href="#estrutura" class="block rounded-lg border border-border bg-surface p-6 transition-shadow duration-fast ease-standard hover:shadow-sm">
+  <p class="type-overline text-fg-muted">Interativo</p>
+  <p class="mt-1 flex items-center gap-1.5 type-title-md text-fg">Abrir painel <svg class="lucide lucide-arrow-right size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></p>
+  <p class="mt-2 type-body-sm text-fg-muted">Ganha shadow-sm no hover.</p>
+</a>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;article class=&quot;rounded-lg border border-border bg-surface p-6&quot;&gt;
+  &lt;p class=&quot;type-overline text-fg-muted&quot;&gt;Projeto&lt;/p&gt;
+  &lt;h4 class=&quot;mt-1 type-title-md text-fg&quot;&gt;Portal do cliente&lt;/h4&gt;
+  &lt;p class=&quot;mt-2 type-body-sm text-fg-muted&quot;&gt;Sistema web com login, faturas e chamados.&lt;/p&gt;
+&lt;/article&gt;
+&lt;a href=&quot;#estrutura&quot; class=&quot;block rounded-lg border border-border bg-surface p-6 transition-shadow duration-fast ease-standard hover:shadow-sm&quot;&gt;
+  &lt;p class=&quot;type-overline text-fg-muted&quot;&gt;Interativo&lt;/p&gt;
+  &lt;p class=&quot;mt-1 flex items-center gap-1.5 type-title-md text-fg&quot;&gt;Abrir painel &lt;svg class=&quot;size-4&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: arrow-right --&gt;&lt;/svg&gt;&lt;/p&gt;
+  &lt;p class=&quot;mt-2 type-body-sm text-fg-muted&quot;&gt;Ganha shadow-sm no hover.&lt;/p&gt;
+&lt;/a&gt;
+</code></pre>
+</div>
+    </div>
+    <div>
+      <h3>Avatar</h3>
+      <div class="example">
+<div class="example-preview">
+<span class="inline-flex size-8 items-center justify-center rounded-full bg-primary type-label-sm text-on-primary">LT</span>
+<span class="inline-flex size-10 items-center justify-center rounded-full bg-primary type-label-md text-on-primary">LT</span>
+<span class="inline-flex size-12 items-center justify-center rounded-full bg-accent type-label-md text-on-accent">MC</span>
+<span class="flex -space-x-2">
+  <span class="inline-flex size-8 items-center justify-center rounded-full bg-primary type-label-sm text-on-primary ring-2 ring-bg">AN</span>
+  <span class="inline-flex size-8 items-center justify-center rounded-full bg-carbon-700 type-label-sm text-white ring-2 ring-bg">BR</span>
+  <span class="inline-flex size-8 items-center justify-center rounded-full bg-bg-subtle type-label-sm text-fg ring-2 ring-bg">+3</span>
+</span>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;span class=&quot;inline-flex size-8 items-center justify-center rounded-full bg-primary type-label-sm text-on-primary&quot;&gt;LT&lt;/span&gt;
+&lt;span class=&quot;inline-flex size-10 items-center justify-center rounded-full bg-primary type-label-md text-on-primary&quot;&gt;LT&lt;/span&gt;
+&lt;span class=&quot;inline-flex size-12 items-center justify-center rounded-full bg-accent type-label-md text-on-accent&quot;&gt;MC&lt;/span&gt;
+&lt;span class=&quot;flex -space-x-2&quot;&gt;
+  &lt;span class=&quot;inline-flex size-8 items-center justify-center rounded-full bg-primary type-label-sm text-on-primary ring-2 ring-bg&quot;&gt;AN&lt;/span&gt;
+  &lt;span class=&quot;inline-flex size-8 items-center justify-center rounded-full bg-carbon-700 type-label-sm text-white ring-2 ring-bg&quot;&gt;BR&lt;/span&gt;
+  &lt;span class=&quot;inline-flex size-8 items-center justify-center rounded-full bg-bg-subtle type-label-sm text-fg ring-2 ring-bg&quot;&gt;+3&lt;/span&gt;
+&lt;/span&gt;
+</code></pre>
+</div>
+    </div>
+  </div>
+
+  <h3 class="mt-stack-xl">Abas</h3>
+  <div class="example">
+<div class="example-preview block">
+<div data-tabs>
+  <div role="tablist" aria-label="Seções do projeto" class="flex gap-6 border-b border-border">
+    <button type="button" role="tab" id="tab-resumo" aria-controls="painel-resumo" aria-selected="true" class="-mb-px border-b-2 border-transparent py-2.5 type-label-md text-fg-muted transition-colors duration-fast ease-standard hover:text-fg aria-selected:border-primary aria-selected:text-fg">Resumo</button>
+    <button type="button" role="tab" id="tab-entregas" aria-controls="painel-entregas" aria-selected="false" tabindex="-1" class="-mb-px border-b-2 border-transparent py-2.5 type-label-md text-fg-muted transition-colors duration-fast ease-standard hover:text-fg aria-selected:border-primary aria-selected:text-fg">Entregas</button>
+    <button type="button" role="tab" id="tab-arquivos" aria-controls="painel-arquivos" aria-selected="false" tabindex="-1" class="-mb-px border-b-2 border-transparent py-2.5 type-label-md text-fg-muted transition-colors duration-fast ease-standard hover:text-fg aria-selected:border-primary aria-selected:text-fg">Arquivos</button>
+  </div>
+  <div role="tabpanel" id="painel-resumo" aria-labelledby="tab-resumo" tabindex="0" class="py-4 type-body-sm text-fg">Site institucional em Astro, entregue em 6 semanas.</div>
+  <div role="tabpanel" id="painel-entregas" aria-labelledby="tab-entregas" tabindex="0" class="py-4 type-body-sm text-fg" hidden>3 de 5 entregas concluídas.</div>
+  <div role="tabpanel" id="painel-arquivos" aria-labelledby="tab-arquivos" tabindex="0" class="py-4 type-body-sm text-fg" hidden>briefing.pdf · marca.zip · contrato.pdf</div>
+</div>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;div data-tabs&gt;
+  &lt;div role=&quot;tablist&quot; aria-label=&quot;Seções do projeto&quot; class=&quot;flex gap-6 border-b border-border&quot;&gt;
+    &lt;button type=&quot;button&quot; role=&quot;tab&quot; id=&quot;tab-resumo&quot; aria-controls=&quot;painel-resumo&quot; aria-selected=&quot;true&quot; class=&quot;-mb-px border-b-2 border-transparent py-2.5 type-label-md text-fg-muted transition-colors duration-fast ease-standard hover:text-fg aria-selected:border-primary aria-selected:text-fg&quot;&gt;Resumo&lt;/button&gt;
+    &lt;button type=&quot;button&quot; role=&quot;tab&quot; id=&quot;tab-entregas&quot; aria-controls=&quot;painel-entregas&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot; class=&quot;-mb-px border-b-2 border-transparent py-2.5 type-label-md text-fg-muted transition-colors duration-fast ease-standard hover:text-fg aria-selected:border-primary aria-selected:text-fg&quot;&gt;Entregas&lt;/button&gt;
+    &lt;button type=&quot;button&quot; role=&quot;tab&quot; id=&quot;tab-arquivos&quot; aria-controls=&quot;painel-arquivos&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot; class=&quot;-mb-px border-b-2 border-transparent py-2.5 type-label-md text-fg-muted transition-colors duration-fast ease-standard hover:text-fg aria-selected:border-primary aria-selected:text-fg&quot;&gt;Arquivos&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div role=&quot;tabpanel&quot; id=&quot;painel-resumo&quot; aria-labelledby=&quot;tab-resumo&quot; tabindex=&quot;0&quot; class=&quot;py-4 type-body-sm text-fg&quot;&gt;Site institucional em Astro, entregue em 6 semanas.&lt;/div&gt;
+  &lt;div role=&quot;tabpanel&quot; id=&quot;painel-entregas&quot; aria-labelledby=&quot;tab-entregas&quot; tabindex=&quot;0&quot; class=&quot;py-4 type-body-sm text-fg&quot; hidden&gt;3 de 5 entregas concluídas.&lt;/div&gt;
+  &lt;div role=&quot;tabpanel&quot; id=&quot;painel-arquivos&quot; aria-labelledby=&quot;tab-arquivos&quot; tabindex=&quot;0&quot; class=&quot;py-4 type-body-sm text-fg&quot; hidden&gt;briefing.pdf · marca.zip · contrato.pdf&lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+</div>
+</section>
+
+<section id="navegacao" data-nav="Navegação">
+  <header>
+    <p class="eyebrow">05 · Navegação</p>
+    <h2>Top nav, sidebar, trilha e paginação</h2>
+    <p>Item ativo em <span class="font-mono">fg</span> com <span class="font-mono">aria-current="page"</span>; os demais em <span class="font-mono">fg-muted</span>. Sidebar de 256px, topbar de 56px.</p>
+  </header>
+
+  <h3>Top nav</h3>
+  <div class="example">
+<div class="example-preview block p-0">
+<div class="flex h-14 items-center gap-6 border-b border-border bg-bg px-4">
+  <img src="assets/logo/ltco-symbol.svg" alt="LTCO" class="size-8">
+  <nav aria-label="Principal (exemplo)" class="flex gap-1">
+    <a href="#navegacao" aria-current="page" class="rounded-md px-3 py-1.5 type-label-md text-fg aria-[current=page]:bg-bg-subtle">Projetos</a>
+    <a href="#navegacao" class="rounded-md px-3 py-1.5 type-label-md text-fg-muted hover:text-fg">Clientes</a>
+    <a href="#navegacao" class="rounded-md px-3 py-1.5 type-label-md text-fg-muted hover:text-fg">Faturas</a>
+  </nav>
+  <button type="button" class="ml-auto inline-flex size-9 items-center justify-center rounded-md text-fg-muted hover:bg-bg-subtle hover:text-fg" aria-label="Notificações"><svg class="lucide lucide-bell size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></svg></button>
+  <span class="inline-flex size-8 items-center justify-center rounded-full bg-primary type-label-sm text-on-primary">LT</span>
+</div>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;div class=&quot;flex h-14 items-center gap-6 border-b border-border bg-bg px-4&quot;&gt;
+  &lt;img src=&quot;assets/logo/ltco-symbol.svg&quot; alt=&quot;LTCO&quot; class=&quot;size-8&quot;&gt;
+  &lt;nav aria-label=&quot;Principal (exemplo)&quot; class=&quot;flex gap-1&quot;&gt;
+    &lt;a href=&quot;#navegacao&quot; aria-current=&quot;page&quot; class=&quot;rounded-md px-3 py-1.5 type-label-md text-fg aria-[current=page]:bg-bg-subtle&quot;&gt;Projetos&lt;/a&gt;
+    &lt;a href=&quot;#navegacao&quot; class=&quot;rounded-md px-3 py-1.5 type-label-md text-fg-muted hover:text-fg&quot;&gt;Clientes&lt;/a&gt;
+    &lt;a href=&quot;#navegacao&quot; class=&quot;rounded-md px-3 py-1.5 type-label-md text-fg-muted hover:text-fg&quot;&gt;Faturas&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ml-auto inline-flex size-9 items-center justify-center rounded-md text-fg-muted hover:bg-bg-subtle hover:text-fg&quot; aria-label=&quot;Notificações&quot;&gt;&lt;svg class=&quot;size-5&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: bell --&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;span class=&quot;inline-flex size-8 items-center justify-center rounded-full bg-primary type-label-sm text-on-primary&quot;&gt;LT&lt;/span&gt;
+&lt;/div&gt;
+</code></pre>
+</div>
+
+  <div class="mt-stack-xl grid gap-stack-lg xl:grid-cols-2">
+    <div>
+      <h3>Sidebar</h3>
+      <div class="example">
+<div class="example-preview block p-0">
+<nav aria-label="Painel (exemplo)" class="w-64 border-r border-border bg-bg-subtle p-3">
+  <p class="px-3 pb-2 type-overline text-fg-muted">Workspace</p>
+  <a href="#navegacao" aria-current="page" class="relative flex items-center gap-3 rounded-md bg-surface px-3 py-2 type-label-md text-fg before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full before:bg-primary"><svg class="lucide lucide-layout-dashboard size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" /><rect width="7" height="5" x="14" y="3" rx="1" /><rect width="7" height="9" x="14" y="12" rx="1" /><rect width="7" height="5" x="3" y="16" rx="1" /></svg> Visão geral</a>
+  <a href="#navegacao" class="flex items-center gap-3 rounded-md px-3 py-2 type-label-md text-fg-muted hover:text-fg"><svg class="lucide lucide-folder-kanban size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2" /><path d="M8 10v4" /><path d="M12 10v2" /><path d="M16 10v6" /></svg> Projetos</a>
+  <a href="#navegacao" class="flex items-center gap-3 rounded-md px-3 py-2 type-label-md text-fg-muted hover:text-fg"><svg class="lucide lucide-users size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg> Clientes</a>
+  <a href="#navegacao" class="flex items-center gap-3 rounded-md px-3 py-2 type-label-md text-fg-muted hover:text-fg"><svg class="lucide lucide-chart-column size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg> Relatórios</a>
+  <a href="#navegacao" class="flex items-center gap-3 rounded-md px-3 py-2 type-label-md text-fg-muted hover:text-fg"><svg class="lucide lucide-settings size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg> Ajustes</a>
+</nav>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;nav aria-label=&quot;Painel (exemplo)&quot; class=&quot;w-64 border-r border-border bg-bg-subtle p-3&quot;&gt;
+  &lt;p class=&quot;px-3 pb-2 type-overline text-fg-muted&quot;&gt;Workspace&lt;/p&gt;
+  &lt;a href=&quot;#navegacao&quot; aria-current=&quot;page&quot; class=&quot;relative flex items-center gap-3 rounded-md bg-surface px-3 py-2 type-label-md text-fg before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full before:bg-primary&quot;&gt;&lt;svg class=&quot;size-5&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: layout-dashboard --&gt;&lt;/svg&gt; Visão geral&lt;/a&gt;
+  &lt;a href=&quot;#navegacao&quot; class=&quot;flex items-center gap-3 rounded-md px-3 py-2 type-label-md text-fg-muted hover:text-fg&quot;&gt;&lt;svg class=&quot;size-5&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: folder-kanban --&gt;&lt;/svg&gt; Projetos&lt;/a&gt;
+  &lt;a href=&quot;#navegacao&quot; class=&quot;flex items-center gap-3 rounded-md px-3 py-2 type-label-md text-fg-muted hover:text-fg&quot;&gt;&lt;svg class=&quot;size-5&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: users --&gt;&lt;/svg&gt; Clientes&lt;/a&gt;
+  &lt;a href=&quot;#navegacao&quot; class=&quot;flex items-center gap-3 rounded-md px-3 py-2 type-label-md text-fg-muted hover:text-fg&quot;&gt;&lt;svg class=&quot;size-5&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: chart-column --&gt;&lt;/svg&gt; Relatórios&lt;/a&gt;
+  &lt;a href=&quot;#navegacao&quot; class=&quot;flex items-center gap-3 rounded-md px-3 py-2 type-label-md text-fg-muted hover:text-fg&quot;&gt;&lt;svg class=&quot;size-5&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: settings --&gt;&lt;/svg&gt; Ajustes&lt;/a&gt;
+&lt;/nav&gt;
+</code></pre>
+</div>
+    </div>
+    <div class="grid content-start gap-stack-lg">
+      <div>
+        <h3>Trilha (breadcrumb)</h3>
+        <div class="example">
+<div class="example-preview block">
+<nav aria-label="Trilha">
+  <ol class="flex flex-wrap items-center gap-2 type-label-md">
+    <li><a href="#navegacao" class="text-fg-muted hover:text-fg">Projetos</a></li>
+    <li aria-hidden="true" class="font-mono text-fg-muted">/</li>
+    <li><a href="#navegacao" class="text-fg-muted hover:text-fg">Portal do cliente</a></li>
+    <li aria-hidden="true" class="font-mono text-fg-muted">/</li>
+    <li aria-current="page" class="text-fg">Entregas</li>
+  </ol>
+</nav>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;nav aria-label=&quot;Trilha&quot;&gt;
+  &lt;ol class=&quot;flex flex-wrap items-center gap-2 type-label-md&quot;&gt;
+    &lt;li&gt;&lt;a href=&quot;#navegacao&quot; class=&quot;text-fg-muted hover:text-fg&quot;&gt;Projetos&lt;/a&gt;&lt;/li&gt;
+    &lt;li aria-hidden=&quot;true&quot; class=&quot;font-mono text-fg-muted&quot;&gt;/&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#navegacao&quot; class=&quot;text-fg-muted hover:text-fg&quot;&gt;Portal do cliente&lt;/a&gt;&lt;/li&gt;
+    &lt;li aria-hidden=&quot;true&quot; class=&quot;font-mono text-fg-muted&quot;&gt;/&lt;/li&gt;
+    &lt;li aria-current=&quot;page&quot; class=&quot;text-fg&quot;&gt;Entregas&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;
+</code></pre>
+</div>
+      </div>
+      <div>
+        <h3>Paginação</h3>
+        <div class="example">
+<div class="example-preview block">
+<nav aria-label="Paginação" class="flex items-center gap-1 type-label-md">
+  <a href="#navegacao" class="inline-flex size-9 items-center justify-center rounded-md text-fg-muted hover:bg-bg-subtle hover:text-fg" aria-label="Página anterior"><svg class="lucide lucide-chevron-left size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></a>
+  <a href="#navegacao" class="inline-flex size-9 items-center justify-center rounded-md font-mono text-fg-muted hover:bg-bg-subtle hover:text-fg">1</a>
+  <a href="#navegacao" aria-current="page" class="inline-flex size-9 items-center justify-center rounded-md bg-primary font-mono text-on-primary">2</a>
+  <a href="#navegacao" class="inline-flex size-9 items-center justify-center rounded-md font-mono text-fg-muted hover:bg-bg-subtle hover:text-fg">3</a>
+  <span class="inline-flex size-9 items-center justify-center font-mono text-fg-muted" aria-hidden="true">…</span>
+  <a href="#navegacao" class="inline-flex size-9 items-center justify-center rounded-md font-mono text-fg-muted hover:bg-bg-subtle hover:text-fg">12</a>
+  <a href="#navegacao" class="inline-flex size-9 items-center justify-center rounded-md text-fg-muted hover:bg-bg-subtle hover:text-fg" aria-label="Próxima página"><svg class="lucide lucide-chevron-right size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a>
+</nav>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;nav aria-label=&quot;Paginação&quot; class=&quot;flex items-center gap-1 type-label-md&quot;&gt;
+  &lt;a href=&quot;#navegacao&quot; class=&quot;inline-flex size-9 items-center justify-center rounded-md text-fg-muted hover:bg-bg-subtle hover:text-fg&quot; aria-label=&quot;Página anterior&quot;&gt;&lt;svg class=&quot;size-4&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: chevron-left --&gt;&lt;/svg&gt;&lt;/a&gt;
+  &lt;a href=&quot;#navegacao&quot; class=&quot;inline-flex size-9 items-center justify-center rounded-md font-mono text-fg-muted hover:bg-bg-subtle hover:text-fg&quot;&gt;1&lt;/a&gt;
+  &lt;a href=&quot;#navegacao&quot; aria-current=&quot;page&quot; class=&quot;inline-flex size-9 items-center justify-center rounded-md bg-primary font-mono text-on-primary&quot;&gt;2&lt;/a&gt;
+  &lt;a href=&quot;#navegacao&quot; class=&quot;inline-flex size-9 items-center justify-center rounded-md font-mono text-fg-muted hover:bg-bg-subtle hover:text-fg&quot;&gt;3&lt;/a&gt;
+  &lt;span class=&quot;inline-flex size-9 items-center justify-center font-mono text-fg-muted&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/span&gt;
+  &lt;a href=&quot;#navegacao&quot; class=&quot;inline-flex size-9 items-center justify-center rounded-md font-mono text-fg-muted hover:bg-bg-subtle hover:text-fg&quot;&gt;12&lt;/a&gt;
+  &lt;a href=&quot;#navegacao&quot; class=&quot;inline-flex size-9 items-center justify-center rounded-md text-fg-muted hover:bg-bg-subtle hover:text-fg&quot; aria-label=&quot;Próxima página&quot;&gt;&lt;svg class=&quot;size-4&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: chevron-right --&gt;&lt;/svg&gt;&lt;/a&gt;
+&lt;/nav&gt;
+</code></pre>
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tabela" data-nav="Tabela">
+  <header>
+    <p class="eyebrow">06 · Tabela</p>
+    <h2>Dados em linhas</h2>
+    <p>Cabeçalho em Mono caixa alta sobre <span class="font-mono">bg-subtle</span>; linhas de 48px; números à direita com <span class="font-mono">tabular-nums</span>. Status sempre com texto.</p>
+  </header>
+
+  <div class="example">
+<div class="example-preview block p-0">
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Faturas do mês">
+  <table class="w-full border-collapse text-left type-body-sm">
+    <thead class="bg-bg-subtle">
+      <tr>
+        <th scope="col" class="h-10 px-4 font-mono text-xs font-medium tracking-[0.08em] text-fg-muted uppercase">Cliente</th>
+        <th scope="col" class="h-10 px-4 font-mono text-xs font-medium tracking-[0.08em] text-fg-muted uppercase">Status</th>
+        <th scope="col" class="h-10 px-4 font-mono text-xs font-medium tracking-[0.08em] text-fg-muted uppercase">Vencimento</th>
+        <th scope="col" class="h-10 px-4 text-right font-mono text-xs font-medium tracking-[0.08em] text-fg-muted uppercase">Valor</th>
+      </tr>
+    </thead>
+    <tbody class="text-fg">
+      <tr class="h-12 border-t border-border hover:bg-bg-subtle">
+        <td class="px-4">Café Aurora</td>
+        <td class="px-4"><span class="inline-flex h-[22px] items-center rounded-full bg-success-bg px-2 type-label-sm text-success-fg">Paga</span></td>
+        <td class="px-4 font-mono text-fg-muted">05/12/2026</td>
+        <td class="px-4 text-right font-mono tabular-nums">R$ 4.800,00</td>
+      </tr>
+      <tr class="h-12 border-t border-border hover:bg-bg-subtle">
+        <td class="px-4">Clínica Vértice</td>
+        <td class="px-4"><span class="inline-flex h-[22px] items-center rounded-full bg-warning-bg px-2 type-label-sm text-warning-fg">Em aberto</span></td>
+        <td class="px-4 font-mono text-fg-muted">18/12/2026</td>
+        <td class="px-4 text-right font-mono tabular-nums">R$ 12.350,00</td>
+      </tr>
+      <tr class="h-12 border-t border-border hover:bg-bg-subtle">
+        <td class="px-4">Norte Logística</td>
+        <td class="px-4"><span class="inline-flex h-[22px] items-center rounded-full bg-danger-bg px-2 type-label-sm text-danger-fg">Atrasada</span></td>
+        <td class="px-4 font-mono text-fg-muted">28/11/2026</td>
+        <td class="px-4 text-right font-mono tabular-nums">R$ 960,50</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr class="h-12 border-t border-border-strong">
+        <th scope="row" colspan="3" class="px-4 type-label-md text-fg">Total</th>
+        <td class="px-4 text-right font-mono font-medium tabular-nums text-fg">R$ 18.110,50</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;div class=&quot;overflow-x-auto&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Faturas do mês&quot;&gt;
+  &lt;table class=&quot;w-full border-collapse text-left type-body-sm&quot;&gt;
+    &lt;thead class=&quot;bg-bg-subtle&quot;&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot; class=&quot;h-10 px-4 font-mono text-xs font-medium tracking-[0.08em] text-fg-muted uppercase&quot;&gt;Cliente&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; class=&quot;h-10 px-4 font-mono text-xs font-medium tracking-[0.08em] text-fg-muted uppercase&quot;&gt;Status&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; class=&quot;h-10 px-4 font-mono text-xs font-medium tracking-[0.08em] text-fg-muted uppercase&quot;&gt;Vencimento&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; class=&quot;h-10 px-4 text-right font-mono text-xs font-medium tracking-[0.08em] text-fg-muted uppercase&quot;&gt;Valor&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody class=&quot;text-fg&quot;&gt;
+      &lt;tr class=&quot;h-12 border-t border-border hover:bg-bg-subtle&quot;&gt;
+        &lt;td class=&quot;px-4&quot;&gt;Café Aurora&lt;/td&gt;
+        &lt;td class=&quot;px-4&quot;&gt;&lt;span class=&quot;inline-flex h-[22px] items-center rounded-full bg-success-bg px-2 type-label-sm text-success-fg&quot;&gt;Paga&lt;/span&gt;&lt;/td&gt;
+        &lt;td class=&quot;px-4 font-mono text-fg-muted&quot;&gt;05/12/2026&lt;/td&gt;
+        &lt;td class=&quot;px-4 text-right font-mono tabular-nums&quot;&gt;R$ 4.800,00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr class=&quot;h-12 border-t border-border hover:bg-bg-subtle&quot;&gt;
+        &lt;td class=&quot;px-4&quot;&gt;Clínica Vértice&lt;/td&gt;
+        &lt;td class=&quot;px-4&quot;&gt;&lt;span class=&quot;inline-flex h-[22px] items-center rounded-full bg-warning-bg px-2 type-label-sm text-warning-fg&quot;&gt;Em aberto&lt;/span&gt;&lt;/td&gt;
+        &lt;td class=&quot;px-4 font-mono text-fg-muted&quot;&gt;18/12/2026&lt;/td&gt;
+        &lt;td class=&quot;px-4 text-right font-mono tabular-nums&quot;&gt;R$ 12.350,00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr class=&quot;h-12 border-t border-border hover:bg-bg-subtle&quot;&gt;
+        &lt;td class=&quot;px-4&quot;&gt;Norte Logística&lt;/td&gt;
+        &lt;td class=&quot;px-4&quot;&gt;&lt;span class=&quot;inline-flex h-[22px] items-center rounded-full bg-danger-bg px-2 type-label-sm text-danger-fg&quot;&gt;Atrasada&lt;/span&gt;&lt;/td&gt;
+        &lt;td class=&quot;px-4 font-mono text-fg-muted&quot;&gt;28/11/2026&lt;/td&gt;
+        &lt;td class=&quot;px-4 text-right font-mono tabular-nums&quot;&gt;R$ 960,50&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+      &lt;tr class=&quot;h-12 border-t border-border-strong&quot;&gt;
+        &lt;th scope=&quot;row&quot; colspan=&quot;3&quot; class=&quot;px-4 type-label-md text-fg&quot;&gt;Total&lt;/th&gt;
+        &lt;td class=&quot;px-4 text-right font-mono font-medium tabular-nums text-fg&quot;&gt;R$ 18.110,50&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tfoot&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+</code></pre>
+</div>
+
+  <h3 class="mt-stack-xl">Tabela vazia</h3>
+  <div class="example">
+<div class="example-preview block p-0">
+<table class="w-full border-collapse text-left type-body-sm">
+  <thead class="bg-bg-subtle">
+    <tr>
+      <th scope="col" class="h-10 px-4 font-mono text-xs font-medium tracking-[0.08em] text-fg-muted uppercase">Cliente</th>
+      <th scope="col" class="h-10 px-4 text-right font-mono text-xs font-medium tracking-[0.08em] text-fg-muted uppercase">Valor</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="border-t border-border">
+      <td colspan="2" class="px-4 py-10 text-center">
+        <p class="type-label-md text-fg">Nenhuma fatura neste período</p>
+        <p class="mt-1 type-body-sm text-fg-muted">Ajuste o filtro de datas ou crie uma fatura.</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;table class=&quot;w-full border-collapse text-left type-body-sm&quot;&gt;
+  &lt;thead class=&quot;bg-bg-subtle&quot;&gt;
+    &lt;tr&gt;
+      &lt;th scope=&quot;col&quot; class=&quot;h-10 px-4 font-mono text-xs font-medium tracking-[0.08em] text-fg-muted uppercase&quot;&gt;Cliente&lt;/th&gt;
+      &lt;th scope=&quot;col&quot; class=&quot;h-10 px-4 text-right font-mono text-xs font-medium tracking-[0.08em] text-fg-muted uppercase&quot;&gt;Valor&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr class=&quot;border-t border-border&quot;&gt;
+      &lt;td colspan=&quot;2&quot; class=&quot;px-4 py-10 text-center&quot;&gt;
+        &lt;p class=&quot;type-label-md text-fg&quot;&gt;Nenhuma fatura neste período&lt;/p&gt;
+        &lt;p class=&quot;mt-1 type-body-sm text-fg-muted&quot;&gt;Ajuste o filtro de datas ou crie uma fatura.&lt;/p&gt;
+      &lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+</code></pre>
+</div>
+</section>
+
+<section id="sobreposicoes" data-nav="Sobreposições">
+  <header>
+    <p class="eyebrow">07 · Sobreposições</p>
+    <h2>Dialog, menu e tooltip</h2>
+    <p>Tudo que flutua usa <span class="font-mono">surface-raised</span> e sombra: <span class="font-mono">shadow-md</span> em menus, <span class="font-mono">shadow-lg</span> em modais. O dialog é o <span class="font-mono">&lt;dialog&gt;</span> nativo: fecha com Esc e devolve o foco.</p>
+  </header>
+
+  <div class="grid gap-stack-lg xl:grid-cols-3">
+    <div>
+      <h3>Dialog</h3>
+      <div class="example">
+<div class="example-preview">
+<button type="button" data-dialog-open="dlg-excluir" class="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border-strong bg-bg px-4 type-label-md text-fg hover:bg-bg-subtle">Excluir projeto…</button>
+<dialog id="dlg-excluir" aria-labelledby="dlg-excluir-titulo" class="m-auto w-[480px] max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-surface-raised p-6 text-fg shadow-lg backdrop:bg-carbon-950/60">
+  <h4 id="dlg-excluir-titulo" class="type-title-lg">Excluir “Portal do cliente”?</h4>
+  <p class="mt-2 type-body-md text-fg-muted">Os arquivos e o histórico serão apagados. Esta ação não pode ser desfeita.</p>
+  <div class="mt-6 flex justify-end gap-2">
+    <button type="button" data-dialog-close class="inline-flex h-10 items-center rounded-md px-3 type-label-md text-fg-brand hover:bg-bg-subtle">Cancelar</button>
+    <button type="button" data-dialog-close class="inline-flex h-10 items-center gap-2 rounded-md bg-danger-solid px-4 type-label-md text-on-danger hover:bg-red-700"><svg class="lucide lucide-trash-2 size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg> Excluir</button>
+  </div>
+</dialog>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;button type=&quot;button&quot; data-dialog-open=&quot;dlg-excluir&quot; class=&quot;inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border-strong bg-bg px-4 type-label-md text-fg hover:bg-bg-subtle&quot;&gt;Excluir projeto…&lt;/button&gt;
+&lt;dialog id=&quot;dlg-excluir&quot; aria-labelledby=&quot;dlg-excluir-titulo&quot; class=&quot;m-auto w-[480px] max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-surface-raised p-6 text-fg shadow-lg backdrop:bg-carbon-950/60&quot;&gt;
+  &lt;h4 id=&quot;dlg-excluir-titulo&quot; class=&quot;type-title-lg&quot;&gt;Excluir “Portal do cliente”?&lt;/h4&gt;
+  &lt;p class=&quot;mt-2 type-body-md text-fg-muted&quot;&gt;Os arquivos e o histórico serão apagados. Esta ação não pode ser desfeita.&lt;/p&gt;
+  &lt;div class=&quot;mt-6 flex justify-end gap-2&quot;&gt;
+    &lt;button type=&quot;button&quot; data-dialog-close class=&quot;inline-flex h-10 items-center rounded-md px-3 type-label-md text-fg-brand hover:bg-bg-subtle&quot;&gt;Cancelar&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-dialog-close class=&quot;inline-flex h-10 items-center gap-2 rounded-md bg-danger-solid px-4 type-label-md text-on-danger hover:bg-red-700&quot;&gt;&lt;svg class=&quot;size-4&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: trash-2 --&gt;&lt;/svg&gt; Excluir&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;
+</code></pre>
+</div>
+    </div>
+    <div>
+      <h3>Menu</h3>
+      <div class="example">
+<div class="example-preview block min-h-56">
+<div class="relative inline-block" data-menu>
+  <button type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-acoes" class="inline-flex h-10 items-center gap-2 rounded-md border border-border-strong bg-bg px-4 type-label-md text-fg hover:bg-bg-subtle">Ações <svg class="lucide lucide-chevron-down size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+  <div id="menu-acoes" role="menu" hidden class="absolute top-full left-0 z-10 mt-1 w-52 rounded-lg border border-border bg-surface-raised p-1 shadow-md">
+    <button type="button" role="menuitem" class="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left type-body-sm text-fg hover:bg-bg-subtle focus:bg-bg-subtle"><svg class="lucide lucide-pencil size-4 text-fg-muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></svg> Renomear</button>
+    <button type="button" role="menuitem" class="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left type-body-sm text-fg hover:bg-bg-subtle focus:bg-bg-subtle"><svg class="lucide lucide-copy size-4 text-fg-muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> Duplicar</button>
+    <button type="button" role="menuitem" class="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left type-body-sm text-fg hover:bg-bg-subtle focus:bg-bg-subtle"><svg class="lucide lucide-archive size-4 text-fg-muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1" /><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /><path d="M10 12h4" /></svg> Arquivar</button>
+  </div>
+</div>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;div class=&quot;relative inline-block&quot; data-menu&gt;
+  &lt;button type=&quot;button&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;menu-acoes&quot; class=&quot;inline-flex h-10 items-center gap-2 rounded-md border border-border-strong bg-bg px-4 type-label-md text-fg hover:bg-bg-subtle&quot;&gt;Ações &lt;svg class=&quot;size-4&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: chevron-down --&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;div id=&quot;menu-acoes&quot; role=&quot;menu&quot; hidden class=&quot;absolute top-full left-0 z-10 mt-1 w-52 rounded-lg border border-border bg-surface-raised p-1 shadow-md&quot;&gt;
+    &lt;button type=&quot;button&quot; role=&quot;menuitem&quot; class=&quot;flex w-full items-center gap-2 rounded-md px-3 py-2 text-left type-body-sm text-fg hover:bg-bg-subtle focus:bg-bg-subtle&quot;&gt;&lt;svg class=&quot;size-4 text-fg-muted&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: pencil --&gt;&lt;/svg&gt; Renomear&lt;/button&gt;
+    &lt;button type=&quot;button&quot; role=&quot;menuitem&quot; class=&quot;flex w-full items-center gap-2 rounded-md px-3 py-2 text-left type-body-sm text-fg hover:bg-bg-subtle focus:bg-bg-subtle&quot;&gt;&lt;svg class=&quot;size-4 text-fg-muted&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: copy --&gt;&lt;/svg&gt; Duplicar&lt;/button&gt;
+    &lt;button type=&quot;button&quot; role=&quot;menuitem&quot; class=&quot;flex w-full items-center gap-2 rounded-md px-3 py-2 text-left type-body-sm text-fg hover:bg-bg-subtle focus:bg-bg-subtle&quot;&gt;&lt;svg class=&quot;size-4 text-fg-muted&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: archive --&gt;&lt;/svg&gt; Arquivar&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+</div>
+    </div>
+    <div>
+      <h3>Tooltip</h3>
+      <div class="example">
+<div class="example-preview block pt-14">
+<span class="group relative inline-flex">
+  <button type="button" aria-describedby="tip-prazo" class="inline-flex size-10 items-center justify-center rounded-md border border-border-strong text-fg-muted hover:text-fg" aria-label="Sobre o prazo"><svg class="lucide lucide-circle-help size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /><path d="M12 17h.01" /></svg></button>
+  <span id="tip-prazo" role="tooltip" class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded-sm bg-fg px-2 py-1 whitespace-nowrap type-label-sm text-bg opacity-0 transition-opacity duration-fast ease-standard group-focus-within:opacity-100 group-hover:opacity-100 group-hover:delay-[400ms]">Contado em dias úteis</span>
+</span>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;span class=&quot;group relative inline-flex&quot;&gt;
+  &lt;button type=&quot;button&quot; aria-describedby=&quot;tip-prazo&quot; class=&quot;inline-flex size-10 items-center justify-center rounded-md border border-border-strong text-fg-muted hover:text-fg&quot; aria-label=&quot;Sobre o prazo&quot;&gt;&lt;svg class=&quot;size-5&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: circle-help --&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;span id=&quot;tip-prazo&quot; role=&quot;tooltip&quot; class=&quot;pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded-sm bg-fg px-2 py-1 whitespace-nowrap type-label-sm text-bg opacity-0 transition-opacity duration-fast ease-standard group-focus-within:opacity-100 group-hover:opacity-100 group-hover:delay-[400ms]&quot;&gt;Contado em dias úteis&lt;/span&gt;
+&lt;/span&gt;
+</code></pre>
+</div>
+    </div>
   </div>
 </section>
 

@@ -2,11 +2,14 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Papéis aqui usam --ltco-* (resolvidos no próprio elemento), não --color-* (resolvidos no :root):
+   assim foco e seleção seguem o tema mais próximo, inclusive em .theme-electric/.theme-signal aninhados. */
+
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-bg);
-    color: var(--color-fg);
+    background-color: var(--ltco-bg);
+    color: var(--ltco-fg);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -20,13 +23,13 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--ltco-ring);
     outline-offset: 2px;
   }
 
   ::selection {
-    background-color: var(--color-accent);
-    color: var(--color-on-accent);
+    background-color: var(--ltco-accent);
+    color: var(--ltco-on-accent);
   }
 }
 

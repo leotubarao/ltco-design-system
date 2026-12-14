@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { buildSite, PAGES, renderExamples, renderIcons } from '../scripts/build-site.mjs';
 
@@ -87,4 +87,16 @@ test('renderExamples mostra o HTML ao vivo e o mesmo HTML escapado num bloco de 
   assert.ok(out.includes('&lt;svg class=&quot;size-4&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: check --&gt;&lt;/svg&gt;'), 'ícone resumido no código');
   assert.match(out, /<pre class="code example-code" tabindex="0"><code>/);
   assert.ok(!out.includes('<example'));
+});
+
+test('buildSite remove do outDir o que não é mais gerado (página apagada, asset antigo)', async () => {
+  const out = 'tests/.tmp/site-stale';
+  rmSync(out, { recursive: true, force: true });
+  await buildSite({ srcDir: 'tests/fixtures/site-src', outDir: out, compileCss: false });
+  writeFileSync(join(out, 'pagina-removida.html'), '<!doctype html>');
+  writeFileSync(join(out, 'assets/ltco/arquivo-antigo.css'), '');
+  await buildSite({ srcDir: 'tests/fixtures/site-src', outDir: out, compileCss: false });
+  assert.ok(!existsSync(join(out, 'pagina-removida.html')));
+  assert.ok(!existsSync(join(out, 'assets/ltco/arquivo-antigo.css')));
+  assert.ok(existsSync(join(out, 'index.html')));
 });

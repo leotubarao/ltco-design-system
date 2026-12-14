@@ -80,6 +80,11 @@
   .example-code { @apply max-h-80 rounded-none border-x-0 border-b-0 text-[0.8125rem] leading-5; }
   .is-playing .toast, #toast-region > .toast { animation: ltco-toast-in var(--duration-base) var(--ease-enter) both; }
 
+  /* Gráficos */
+  .chart-plot { @apply rounded-md; }
+  .chart-tooltip { @apply pointer-events-none absolute z-10 min-w-36 rounded-md border border-border bg-surface-raised px-3 py-2 type-body-sm shadow-md; }
+  .chart-table th, .chart-table td { @apply py-1.5; }
+
   /* Espécime tipográfico */
   .spec-row { @apply grid gap-1 border-b border-border py-stack-sm md:grid-cols-[13rem_minmax(0,1fr)] md:items-baseline md:gap-6; }
   .spec-token { @apply font-mono text-sm text-fg; }

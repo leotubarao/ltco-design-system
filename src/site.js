@@ -261,6 +261,235 @@
     });
   }
 
+  /* ---------- gráficos (SVG desenhado a partir de um JSON na página) ----------
+   * Cores por classe (stroke-chart-N / fill-chart-N): o Tailwind resolve no tema do elemento.
+   */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var STROKE = ['stroke-chart-1', 'stroke-chart-2', 'stroke-chart-3', 'stroke-chart-4', 'stroke-chart-5', 'stroke-chart-6', 'stroke-chart-7', 'stroke-chart-8'];
+  var FILL = ['fill-chart-1', 'fill-chart-2', 'fill-chart-3', 'fill-chart-4', 'fill-chart-5', 'fill-chart-6', 'fill-chart-7', 'fill-chart-8'];
+  var BG = ['bg-chart-1', 'bg-chart-2', 'bg-chart-3', 'bg-chart-4', 'bg-chart-5', 'bg-chart-6', 'bg-chart-7', 'bg-chart-8'];
+  var numberFmt = new Intl.NumberFormat('pt-BR');
+  var compactFmt = new Intl.NumberFormat('pt-BR', { notation: 'compact', maximumFractionDigits: 1 });
+
+  function svgEl(tag, attrs, parent) {
+    var node = doc.createElementNS(SVGNS, tag);
+    Object.keys(attrs || {}).forEach(function (key) { node.setAttribute(key, attrs[key]); });
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+  /* Teto "redondo" do eixo: passo de 1, 2, 2,5 ou 5 × 10^n; entre 4 e 6 marcas, o teto mais justo. */
+  function niceScale(max) {
+    var best = null;
+    [4, 5, 6].forEach(function (ticks) {
+      var raw = max / ticks;
+      var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+      var step = [1, 2, 2.5, 5, 10].map(function (m) { return m * mag; }).filter(function (s) { return s >= raw; })[0];
+      if (!best || step * ticks < best.max) best = { step: step, max: step * ticks };
+    });
+    return best;
+  }
+  function tickLabel(value, axisMax) { return axisMax >= 10000 ? compactFmt.format(value) : numberFmt.format(value); }
+
+  function buildLegend(series, kind) {
+    var legend = el('ul', { class: 'mb-stack-sm flex flex-wrap gap-x-4 gap-y-1 type-body-sm text-fg' });
+    series.forEach(function (s, i) {
+      var key = kind === 'line'
+        ? el('span', { class: 'h-0.5 w-3 rounded-full ' + BG[i], 'aria-hidden': 'true' })
+        : el('span', { class: 'size-2.5 rounded-xs ' + BG[i], 'aria-hidden': 'true' });
+      var item = el('li', { class: 'flex items-center gap-2' }, [key]);
+      item.appendChild(doc.createTextNode(s.name));
+      legend.appendChild(item);
+    });
+    return legend;
+  }
+
+  function buildTable(data, caption) {
+    var head = el('tr', {}, [el('th', { scope: 'col', text: '' })]);
+    data.series.forEach(function (s) { head.appendChild(el('th', { scope: 'col', class: 'text-right', text: s.name })); });
+    var body = el('tbody');
+    data.labels.forEach(function (label, i) {
+      var row = el('tr', {}, [el('th', { scope: 'row', class: 'text-left font-normal', text: label })]);
+      data.series.forEach(function (s) { row.appendChild(el('td', { class: 'text-right font-mono tabular-nums', text: numberFmt.format(s.values[i]) })); });
+      body.appendChild(row);
+    });
+    var table = el('table', { class: 'ref-table chart-table' }, [el('caption', { class: 'sr-only', text: caption }), el('thead', {}, [head]), body]);
+    return el('details', { class: 'mt-stack-sm' }, [
+      el('summary', { class: 'cursor-pointer type-label-md text-fg-muted hover:text-fg', text: 'Ver dados em tabela' }),
+      el('div', { class: 'mt-2 overflow-x-auto' }, [table]),
+    ]);
+  }
+
+  function showTooltip(tip, plot, title, rows, x, y) {
+    tip.textContent = '';
+    tip.appendChild(el('p', { class: 'mb-1 font-mono text-xs text-fg-muted', text: title }));
+    rows.forEach(function (r) {
+      tip.appendChild(el('p', { class: 'flex items-center gap-2' }, [
+        el('span', { class: 'h-0.5 w-3 rounded-full ' + BG[r.index], 'aria-hidden': 'true' }),
+        el('b', { class: 'font-mono font-medium tabular-nums text-fg', text: numberFmt.format(r.value) }),
+        el('span', { class: 'text-fg-muted', text: r.name }),
+      ]));
+    });
+    tip.hidden = false;
+    var w = tip.offsetWidth;
+    var left = x + 12 + w > plot.clientWidth ? x - 12 - w : x + 12;
+    tip.style.left = Math.max(0, left) + 'px';
+    tip.style.top = Math.max(0, y) + 'px';
+  }
+
+  var M = { top: 12, right: 16, bottom: 28, left: 52 };
+  var CHART_H = 280;
+
+  function drawLine(plot, data, state) {
+    var W = plot.clientWidth;
+    var pw = W - M.left - M.right;
+    var ph = CHART_H - M.top - M.bottom;
+    var n = data.labels.length;
+    var max = Math.max.apply(null, data.series.map(function (s) { return Math.max.apply(null, s.values); }));
+    var scale = niceScale(max);
+    var x = function (i) { return M.left + (i * pw) / (n - 1); };
+    var y = function (v) { return M.top + ph * (1 - v / scale.max); };
+    var svg = svgEl('svg', { width: W, height: CHART_H, viewBox: '0 0 ' + W + ' ' + CHART_H, 'aria-hidden': 'true', class: 'block overflow-visible' });
+    for (var t = 0; t <= scale.max; t += scale.step) {
+      svgEl('line', { x1: M.left, x2: W - M.right, y1: y(t), y2: y(t), class: 'stroke-border', 'stroke-width': 1 }, svg);
+      svgEl('text', { x: M.left - 8, y: y(t), dy: '0.32em', 'text-anchor': 'end', class: 'fill-fg-muted font-mono text-[11px]' }, svg).textContent = tickLabel(t, scale.max);
+    }
+    var every = pw / n < 40 ? 2 : 1;
+    data.labels.forEach(function (label, i) {
+      if (i % every) return;
+      svgEl('text', { x: x(i), y: CHART_H - 8, 'text-anchor': 'middle', class: 'fill-fg-muted font-mono text-[11px]' }, svg).textContent = label;
+    });
+    var cross = svgEl('line', { y1: M.top, y2: M.top + ph, class: 'stroke-border-strong', 'stroke-width': 1, visibility: 'hidden' }, svg);
+    var dots = data.series.map(function (s, si) {
+      var d = s.values.map(function (v, i) { return (i ? 'L' : 'M') + x(i) + ' ' + y(v); }).join(' ');
+      svgEl('path', { d: d, fill: 'none', class: STROKE[si], 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      svgEl('circle', { cx: x(n - 1), cy: y(s.values[n - 1]), r: 4, class: FILL[si] + ' stroke-surface', 'stroke-width': 2 }, svg);
+      return svgEl('circle', { r: 4, class: FILL[si] + ' stroke-surface', 'stroke-width': 2, visibility: 'hidden' }, svg);
+    });
+    plot.replaceChildren(svg, state.tip);
+    state.count = n;
+    state.show = function (i) {
+      cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+      dots.forEach(function (dot, si) {
+        dot.setAttribute('cx', x(i)); dot.setAttribute('cy', y(data.series[si].values[i])); dot.setAttribute('visibility', 'visible');
+      });
+      showTooltip(state.tip, plot, data.labels[i], data.series.map(function (s, si) { return { index: si, name: s.name, value: s.values[i] }; }), x(i), M.top);
+    };
+    state.hide = function () {
+      cross.setAttribute('visibility', 'hidden');
+      dots.forEach(function (dot) { dot.setAttribute('visibility', 'hidden'); });
+      state.tip.hidden = true;
+    };
+    state.indexAt = function (px) { return Math.max(0, Math.min(n - 1, Math.round(((px - M.left) / pw) * (n - 1)))); };
+  }
+
+  function drawBars(plot, data, state) {
+    var W = plot.clientWidth;
+    var pw = W - M.left - M.right;
+    var ph = CHART_H - M.top - M.bottom;
+    var n = data.labels.length;
+    var m = data.series.length;
+    var GAP = 2;
+    var max = Math.max.apply(null, data.series.map(function (s) { return Math.max.apply(null, s.values); }));
+    var scale = niceScale(max);
+    var y = function (v) { return M.top + ph * (1 - v / scale.max); };
+    var band = pw / n;
+    var barW = Math.min(24, (band * 0.7 - GAP * (m - 1)) / m);
+    var groupW = barW * m + GAP * (m - 1);
+    var svg = svgEl('svg', { width: W, height: CHART_H, viewBox: '0 0 ' + W + ' ' + CHART_H, 'aria-hidden': 'true', class: 'block overflow-visible' });
+    for (var t = 0; t <= scale.max; t += scale.step) {
+      svgEl('line', { x1: M.left, x2: W - M.right, y1: y(t), y2: y(t), class: 'stroke-border', 'stroke-width': 1 }, svg);
+      svgEl('text', { x: M.left - 8, y: y(t), dy: '0.32em', 'text-anchor': 'end', class: 'fill-fg-muted font-mono text-[11px]' }, svg).textContent = tickLabel(t, scale.max);
+    }
+    var groups = data.labels.map(function (label, i) {
+      var g = svgEl('g', { class: 'transition-opacity duration-fast ease-standard' }, svg);
+      var x0 = M.left + band * i + (band - groupW) / 2;
+      data.series.forEach(function (s, si) {
+        var v = s.values[i];
+        var bx = x0 + si * (barW + GAP);
+        var top = y(v);
+        var base = y(0);
+        var r = Math.min(4, (base - top) / 2, barW / 2);
+        /* topo arredondado em 4px, base reta na linha de base */
+        var d = 'M' + bx + ' ' + base + 'V' + (top + r) + 'Q' + bx + ' ' + top + ' ' + (bx + r) + ' ' + top +
+          'H' + (bx + barW - r) + 'Q' + (bx + barW) + ' ' + top + ' ' + (bx + barW) + ' ' + (top + r) + 'V' + base + 'Z';
+        svgEl('path', { d: d, class: FILL[si] }, g);
+      });
+      svgEl('text', { x: M.left + band * i + band / 2, y: CHART_H - 8, 'text-anchor': 'middle', class: 'fill-fg-muted font-mono text-[11px]' }, svg).textContent = label;
+      return g;
+    });
+    svgEl('line', { x1: M.left, x2: W - M.right, y1: y(0), y2: y(0), class: 'stroke-border-strong', 'stroke-width': 1 }, svg);
+    plot.replaceChildren(svg, state.tip);
+    state.count = n;
+    state.show = function (i) {
+      groups.forEach(function (g, gi) { g.style.opacity = gi === i ? '1' : '0.45'; });
+      var top = Math.min.apply(null, data.series.map(function (s) { return y(s.values[i]); }));
+      showTooltip(state.tip, plot, data.labels[i], data.series.map(function (s, si) { return { index: si, name: s.name, value: s.values[i] }; }), M.left + band * i + band / 2 + groupW / 2, Math.max(M.top, top - 8));
+    };
+    state.hide = function () {
+      groups.forEach(function (g) { g.style.opacity = '1'; });
+      state.tip.hidden = true;
+    };
+    state.indexAt = function (px) { return Math.max(0, Math.min(n - 1, Math.floor((px - M.left) / band))); };
+  }
+
+  function renderCharts() {
+    doc.querySelectorAll('[data-chart]').forEach(function (host) {
+      var source = doc.getElementById(host.getAttribute('data-source'));
+      if (!source) return;
+      var data = JSON.parse(source.textContent);
+      var kind = host.getAttribute('data-chart');
+      var draw = kind === 'bar' ? drawBars : drawLine;
+      var label = host.getAttribute('data-label') || 'Gráfico';
+      var plot = el('div', {
+        class: 'chart-plot relative', tabindex: '0', role: 'group',
+        'aria-label': label + '. Use as setas para percorrer os valores.',
+      });
+      var state = { tip: el('div', { class: 'chart-tooltip', hidden: '', 'aria-live': 'polite' }), current: -1 };
+      if (data.series.length > 1) host.appendChild(buildLegend(data.series, kind));
+      host.appendChild(plot);
+      host.appendChild(buildTable(data, label));
+      draw(plot, data, state);
+      function at(i) { state.current = i; state.show(i); }
+      plot.addEventListener('pointermove', function (event) {
+        var box = plot.getBoundingClientRect();
+        at(state.indexAt(event.clientX - box.left));
+      });
+      plot.addEventListener('pointerleave', function () { if (doc.activeElement !== plot) state.hide(); });
+      plot.addEventListener('focus', function () { at(state.current < 0 ? state.count - 1 : state.current); });
+      plot.addEventListener('blur', function () { state.hide(); });
+      plot.addEventListener('keydown', function (event) {
+        var next = { ArrowRight: state.current + 1, ArrowLeft: state.current - 1, Home: 0, End: state.count - 1 }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        at(Math.max(0, Math.min(state.count - 1, next)));
+      });
+      if ('ResizeObserver' in window) {
+        var lastW = 0;
+        new ResizeObserver(function () {
+          if (plot.clientWidth === lastW) return;
+          lastW = plot.clientWidth;
+          draw(plot, data, state);
+          state.tip.hidden = true;
+        }).observe(plot);
+      }
+    });
+  }
+
+  /* Sparkline de KPI: linha discreta, ponto do período atual na cor da série 1. */
+  function renderSparklines() {
+    doc.querySelectorAll('[data-sparkline]').forEach(function (host) {
+      var values = host.getAttribute('data-sparkline').split(',').map(Number);
+      var W = 96, H = 28, P = 4;
+      var min = Math.min.apply(null, values), max = Math.max.apply(null, values);
+      var x = function (i) { return P + (i * (W - 2 * P)) / (values.length - 1); };
+      var y = function (v) { return P + (H - 2 * P) * (1 - (v - min) / (max - min || 1)); };
+      var svg = svgEl('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' });
+      svgEl('path', { d: values.map(function (v, i) { return (i ? 'L' : 'M') + x(i) + ' ' + y(v); }).join(' '), fill: 'none', class: 'stroke-border-strong', 'stroke-width': 1.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+      svgEl('circle', { cx: x(values.length - 1), cy: y(values[values.length - 1]), r: 3, class: 'fill-chart-1' }, svg);
+      host.replaceChildren(svg);
+    });
+  }
+
   /* ---------- utilidades ---------- */
 
   function bindCopy() {
@@ -309,6 +538,8 @@
     bindTabs();
     bindDialogs();
     bindMenus();
+    renderCharts();
+    renderSparklines();
     bindScrollSpy();
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fillTypeMeta);
   }

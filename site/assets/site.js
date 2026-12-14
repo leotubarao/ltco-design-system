@@ -490,6 +490,28 @@
     });
   }
 
+  /* Slides: escala o frame de 1920×1080 para a largura disponível. */
+  function bindSlides() {
+    var frames = doc.querySelectorAll('[data-slide]');
+    function fit(viewport) {
+      var slide = viewport.firstElementChild;
+      if (slide) slide.style.transform = 'scale(' + viewport.clientWidth / 1920 + ')';
+    }
+    frames.forEach(function (viewport) {
+      fit(viewport);
+      if ('ResizeObserver' in window) new ResizeObserver(function () { fit(viewport); }).observe(viewport);
+    });
+    doc.querySelectorAll('[data-grid-toggle]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var on = button.getAttribute('aria-pressed') !== 'true';
+        button.setAttribute('aria-pressed', String(on));
+        button.textContent = on ? 'Esconder margens e grid' : 'Mostrar margens e grid';
+        var scope = button.closest('[data-slides]');
+        if (scope) scope.classList.toggle('show-grid', on);
+      });
+    });
+  }
+
   /* ---------- utilidades ---------- */
 
   function bindCopy() {
@@ -540,6 +562,7 @@
     bindMenus();
     renderCharts();
     renderSparklines();
+    bindSlides();
     bindScrollSpy();
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fillTypeMeta);
   }

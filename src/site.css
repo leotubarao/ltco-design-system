@@ -85,6 +85,13 @@
   .chart-tooltip { @apply pointer-events-none absolute z-10 min-w-36 rounded-md border border-border bg-surface-raised px-3 py-2 type-body-sm shadow-md; }
   .chart-table th, .chart-table td { @apply py-1.5; }
 
+  /* Slides: frame real de 1920×1080 escalado pelo site.js */
+  .slide-viewport { @apply relative aspect-video w-full overflow-hidden rounded-lg border border-border; }
+  .slide { @apply absolute top-0 left-0 h-[1080px] w-[1920px] origin-top-left; }
+  .slide-grid { @apply pointer-events-none absolute inset-0 hidden grid-cols-12 gap-slide-gutter px-slide-margin-x py-slide-margin-y; }
+  .slide-grid > span { @apply bg-chart-8/15 outline-1 outline-chart-8/40; }
+  .show-grid .slide-grid { @apply grid; }
+
   /* Espécime tipográfico */
   .spec-row { @apply grid gap-1 border-b border-border py-stack-sm md:grid-cols-[13rem_minmax(0,1fr)] md:items-baseline md:gap-6; }
   .spec-token { @apply font-mono text-sm text-fg; }

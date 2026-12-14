@@ -4,4 +4,5 @@ export const PAGE_SECTIONS = {
   'fundamentos.html': ['cores', 'combinacoes', 'tipografia', 'espacamento', 'formas', 'elevacao', 'movimento', 'grid', 'logo'],
   'componentes.html': ['botoes', 'formularios', 'feedback', 'estrutura', 'navegacao', 'tabela', 'sobreposicoes'],
   'dados.html': ['dados', 'paleta-dados'],
+  'slides.html': ['slides'],
 };

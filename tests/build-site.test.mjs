@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { buildSite, PAGES } from '../scripts/build-site.mjs';
+import { buildSite, PAGES, renderExamples, renderIcons } from '../scripts/build-site.mjs';
 
 const OUT = 'tests/.tmp/site';
 
@@ -65,4 +65,26 @@ test('links e recursos das páginas são relativos e resolvem dentro do site', (
       if (path) assert.ok(existsSync(resolve(OUT, path)), `${page}: ${url} não existe`);
     }
   }
+});
+
+test('renderIcons troca {{icon:nome classes}} pelo SVG do Lucide com traço 1.5', () => {
+  const out = renderIcons('<button>{{icon:check size-4 text-fg}} Ok</button>');
+  assert.match(out, /<svg class="lucide lucide-check size-4 text-fg"[^>]*stroke-width="1\.5"[^>]*aria-hidden="true"[^>]*>/);
+  assert.match(out, /<path d="M20 6 9 17l-5-5" \/>/);
+  assert.ok(!out.includes('{{'));
+  assert.throws(() => renderIcons('{{icon:nao-existe}}'), /ícone Lucide "nao-existe" não encontrado/);
+});
+
+test('renderExamples mostra o HTML ao vivo e o mesmo HTML escapado num bloco de código', () => {
+  const src = `<example preview="gap-2">
+      <button class="btn" disabled>Salvar & sair</button>
+      {{icon:check size-4}}
+    </example>`;
+  const out = renderExamples(src);
+  assert.match(out, /<div class="example-preview gap-2">/);
+  assert.ok(out.includes('<button class="btn" disabled>Salvar & sair</button>'), 'preview com HTML real');
+  assert.ok(out.includes('&lt;button class=&quot;btn&quot; disabled&gt;Salvar &amp; sair&lt;/button&gt;\n'), 'código escapado e sem indentação comum');
+  assert.ok(out.includes('&lt;svg class=&quot;size-4&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: check --&gt;&lt;/svg&gt;'), 'ícone resumido no código');
+  assert.match(out, /<pre class="code example-code" tabindex="0"><code>/);
+  assert.ok(!out.includes('<example'));
 });

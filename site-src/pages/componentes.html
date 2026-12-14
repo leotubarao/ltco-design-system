@@ -1,0 +1,211 @@
+<!-- title: Componentes -->
+<div class="max-w-text pt-section-sm">
+  <p class="type-overline text-fg-brand">Componentes</p>
+  <h1 class="mt-stack-sm type-headline-lg">Receitas prontas em HTML + Tailwind</h1>
+  <p class="mt-stack-sm type-body-lg text-fg-muted">Cada exemplo é o próprio código abaixo dele — copie e cole. Tudo usa papéis (<span class="font-mono">bg-primary</span>, <span class="font-mono">text-fg</span>…), então funciona em light, dark e nas superfícies de marca. Ícones: <a href="https://lucide.dev" rel="external">Lucide</a>, traço 1.5.</p>
+</div>
+
+<section id="botoes" data-nav="Botões e links">
+  <header>
+    <p class="eyebrow">01 · Ação</p>
+    <h2>Botões e links</h2>
+    <p>Um <span class="font-mono">primary</span> por tela — a ação principal. <span class="font-mono">accent</span> (amarelo) é destaque pontual, nunca ação destrutiva. Todo botão tem hover, foco visível, disabled e, quando couber, loading.</p>
+  </header>
+
+  <h3>Variantes</h3>
+  <example>
+    <button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 type-label-md text-on-primary transition-colors duration-fast ease-standard hover:bg-primary-hover">Publicar</button>
+    <button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-bg-subtle px-4 type-label-md text-fg transition-colors duration-fast ease-standard hover:bg-border">Salvar rascunho</button>
+    <button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border-strong bg-bg px-4 type-label-md text-fg transition-colors duration-fast ease-standard hover:bg-bg-subtle">Pré-visualizar</button>
+    <button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md px-3 type-label-md text-fg-brand transition-colors duration-fast ease-standard hover:bg-bg-subtle">Cancelar</button>
+    <button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-accent px-4 type-label-md text-on-accent transition-colors duration-fast ease-standard hover:bg-signal-400">Novo</button>
+    <button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-danger-solid px-4 type-label-md text-on-danger transition-colors duration-fast ease-standard hover:bg-red-700">{{icon:trash-2 size-4}} Excluir</button>
+  </example>
+
+  <h3 class="mt-stack-xl">Tamanhos, ícone e estados</h3>
+  <example>
+    <button type="button" class="inline-flex h-8 items-center justify-center gap-1.5 rounded-md bg-primary px-3 type-label-sm text-on-primary transition-colors duration-fast ease-standard hover:bg-primary-hover">Pequeno</button>
+    <button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 type-label-md text-on-primary transition-colors duration-fast ease-standard hover:bg-primary-hover">Médio {{icon:arrow-right size-4}}</button>
+    <button type="button" class="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-5 type-body-md font-medium text-on-primary transition-colors duration-fast ease-standard hover:bg-primary-hover">Grande</button>
+    <button type="button" class="inline-flex size-10 items-center justify-center rounded-md border border-border-strong text-fg transition-colors duration-fast ease-standard hover:bg-bg-subtle" aria-label="Adicionar">{{icon:plus size-5}}</button>
+    <button type="button" class="inline-flex h-10 w-36 items-center justify-center gap-2 rounded-md bg-primary px-4 type-label-md text-on-primary" aria-busy="true">{{icon:loader-circle size-4 animate-spin}} Salvando…</button>
+    <button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 type-label-md text-on-primary disabled:cursor-not-allowed disabled:opacity-50" disabled>Indisponível</button>
+  </example>
+
+  <h3 class="mt-stack-xl">Link</h3>
+  <example preview="block">
+    <p class="max-w-text type-body-md text-fg">Os tokens seguem o formato DTCG. Veja o <a class="text-link underline decoration-1 underline-offset-[3px] hover:decoration-2" href="#botoes">guia de integração</a> para usar no Figma.</p>
+  </example>
+</section>
+
+<section id="formularios" data-nav="Formulários">
+  <header>
+    <p class="eyebrow">02 · Formulário</p>
+    <h2>Campos e controles</h2>
+    <p>Label sempre visível acima do campo; ajuda abaixo em <span class="font-mono">fg-muted</span>; erro em <span class="font-mono">danger-fg</span> com ícone, ligado ao campo por <span class="font-mono">aria-describedby</span>.</p>
+  </header>
+
+  <div class="grid gap-stack-lg xl:grid-cols-2">
+    <div>
+      <h3>Field com ajuda</h3>
+      <example preview="block">
+        <div class="grid max-w-sm gap-1.5">
+          <label for="f-email" class="type-label-md text-fg">E-mail</label>
+          <input id="f-email" type="email" placeholder="voce@empresa.com.br" aria-describedby="f-email-ajuda" class="h-10 w-full rounded-md border border-border-strong bg-bg px-3 type-body-md text-fg placeholder:text-fg-muted focus:border-ring focus:ring-1 focus:ring-ring focus:outline-none">
+          <p id="f-email-ajuda" class="type-body-sm text-fg-muted">Usado só para avisos do projeto.</p>
+        </div>
+      </example>
+    </div>
+    <div>
+      <h3>Field com erro</h3>
+      <example preview="block">
+        <div class="grid max-w-sm gap-1.5">
+          <label for="f-dominio" class="type-label-md text-fg">Domínio</label>
+          <input id="f-dominio" type="text" value="ltco com br" aria-invalid="true" aria-describedby="f-dominio-erro" class="h-10 w-full rounded-md border border-danger-solid bg-bg px-3 type-body-md text-fg focus:ring-1 focus:ring-danger-solid focus:outline-none">
+          <p id="f-dominio-erro" class="flex items-center gap-1.5 type-body-sm text-danger-fg">{{icon:circle-x size-4 shrink-0}} Use o formato exemplo.com.br, sem espaços.</p>
+        </div>
+      </example>
+    </div>
+    <div>
+      <h3>Textarea e select</h3>
+      <example preview="block">
+        <div class="grid max-w-sm gap-stack-sm">
+          <div class="grid gap-1.5">
+            <label for="f-tipo" class="type-label-md text-fg">Tipo de projeto</label>
+            <div class="relative">
+              <select id="f-tipo" class="h-10 w-full appearance-none rounded-md border border-border-strong bg-bg pr-9 pl-3 type-body-md text-fg focus:border-ring focus:ring-1 focus:ring-ring focus:outline-none">
+                <option>Site institucional</option>
+                <option>Sistema web</option>
+                <option>Aplicativo</option>
+              </select>
+              {{icon:chevron-down pointer-events-none absolute top-2.5 right-3 size-5 text-fg-muted}}
+            </div>
+          </div>
+          <div class="grid gap-1.5">
+            <label for="f-briefing" class="type-label-md text-fg">Briefing</label>
+            <textarea id="f-briefing" rows="3" placeholder="Conte o objetivo do projeto" class="w-full rounded-md border border-border-strong bg-bg px-3 py-2 type-body-md text-fg placeholder:text-fg-muted focus:border-ring focus:ring-1 focus:ring-ring focus:outline-none"></textarea>
+          </div>
+        </div>
+      </example>
+    </div>
+    <div>
+      <h3>Busca e campo desabilitado</h3>
+      <example preview="block">
+        <div class="grid max-w-sm gap-stack-sm">
+          <div class="relative">
+            {{icon:search pointer-events-none absolute top-2.5 left-3 size-5 text-fg-muted}}
+            <input type="search" aria-label="Buscar projetos" placeholder="Buscar projetos" class="h-10 w-full rounded-md border border-border-strong bg-bg pr-3 pl-10 type-body-md text-fg placeholder:text-fg-muted focus:border-ring focus:ring-1 focus:ring-ring focus:outline-none">
+          </div>
+          <input type="text" aria-label="Código do cliente" value="LTCO-0042" disabled class="h-10 w-full rounded-md border border-border-strong bg-bg-subtle px-3 font-mono text-sm text-fg disabled:cursor-not-allowed disabled:opacity-50">
+        </div>
+      </example>
+    </div>
+    <div>
+      <h3>Checkbox e radio</h3>
+      <example preview="block">
+        <fieldset class="grid gap-2">
+          <legend class="mb-1 type-label-md text-fg">Entregas</legend>
+          <label class="flex items-center gap-2.5 type-body-md text-fg"><input type="checkbox" checked class="size-[18px] accent-primary"> Site</label>
+          <label class="flex items-center gap-2.5 type-body-md text-fg"><input type="checkbox" class="size-[18px] accent-primary"> Painel administrativo</label>
+        </fieldset>
+        <fieldset class="mt-stack-sm grid gap-2">
+          <legend class="mb-1 type-label-md text-fg">Prazo</legend>
+          <label class="flex items-center gap-2.5 type-body-md text-fg"><input type="radio" name="prazo" checked class="size-[18px] accent-primary"> 6 semanas</label>
+          <label class="flex items-center gap-2.5 type-body-md text-fg"><input type="radio" name="prazo" class="size-[18px] accent-primary"> 12 semanas</label>
+        </fieldset>
+      </example>
+    </div>
+    <div>
+      <h3>Switch</h3>
+      <example preview="block">
+        <div class="flex items-center justify-between gap-4 max-w-sm">
+          <span id="sw-avisos" class="type-body-md text-fg">Avisos por e-mail</span>
+          <button type="button" role="switch" aria-checked="true" aria-labelledby="sw-avisos" class="group relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-border-strong transition-colors duration-fast ease-standard aria-checked:bg-primary">
+            <span class="ml-0.5 size-4 rounded-full bg-white shadow-xs transition-transform duration-fast ease-standard group-aria-checked:translate-x-4"></span>
+          </button>
+        </div>
+      </example>
+    </div>
+  </div>
+</section>
+
+<section id="feedback" data-nav="Feedback">
+  <header>
+    <p class="eyebrow">03 · Feedback</p>
+    <h2>Status, avisos e carregamento</h2>
+    <p>Status nunca é só cor: sempre com texto e, nos avisos, ícone. As cores de status são reservadas — não viram destaque de marca nem série de gráfico.</p>
+  </header>
+
+  <h3>Badges e tags</h3>
+  <example>
+    <span class="inline-flex h-[22px] items-center rounded-full bg-bg-subtle px-2 type-label-sm text-fg">Rascunho</span>
+    <span class="inline-flex h-[22px] items-center gap-1 rounded-full bg-success-bg px-2 type-label-sm text-success-fg"><span class="size-1.5 rounded-full bg-success-solid"></span>No ar</span>
+    <span class="inline-flex h-[22px] items-center gap-1 rounded-full bg-warning-bg px-2 type-label-sm text-warning-fg"><span class="size-1.5 rounded-full bg-warning-solid"></span>Em revisão</span>
+    <span class="inline-flex h-[22px] items-center gap-1 rounded-full bg-danger-bg px-2 type-label-sm text-danger-fg"><span class="size-1.5 rounded-full bg-danger-solid"></span>Falhou</span>
+    <span class="inline-flex h-[22px] items-center gap-1 rounded-full bg-info-bg px-2 type-label-sm text-info-fg"><span class="size-1.5 rounded-full bg-info-solid"></span>Novo</span>
+    <span class="inline-flex items-center rounded-xs border border-border px-1.5 py-0.5 font-mono text-xs text-fg-muted">v0.1.0</span>
+    <span class="inline-flex items-center rounded-xs border border-border px-1.5 py-0.5 font-mono text-xs text-fg-muted">tailwind</span>
+  </example>
+
+  <h3 class="mt-stack-xl">Alerts</h3>
+  <example preview="grid gap-3">
+    <div class="flex gap-3 rounded-lg border border-success-border bg-success-bg p-4 type-body-sm text-success-fg">
+      {{icon:circle-check size-5 shrink-0}}
+      <div><p class="font-medium">Deploy concluído</p><p>A versão 2.4 está no ar desde 14:32.</p></div>
+    </div>
+    <div class="flex gap-3 rounded-lg border border-warning-border bg-warning-bg p-4 type-body-sm text-warning-fg">
+      {{icon:triangle-alert size-5 shrink-0}}
+      <div><p class="font-medium">Certificado vence em 7 dias</p><p>Renove o SSL de ltco.com.br para evitar avisos no navegador.</p></div>
+    </div>
+    <div class="flex gap-3 rounded-lg border border-danger-border bg-danger-bg p-4 type-body-sm text-danger-fg">
+      {{icon:circle-x size-5 shrink-0}}
+      <div><p class="font-medium">Pagamento recusado</p><p>O cartão final 4821 foi recusado. Atualize a forma de pagamento.</p></div>
+    </div>
+    <div class="flex gap-3 rounded-lg border border-info-border bg-info-bg p-4 type-body-sm text-info-fg">
+      {{icon:info size-5 shrink-0}}
+      <div><p class="font-medium">Manutenção programada</p><p>Domingo, das 2h às 4h, o painel fica somente leitura.</p></div>
+    </div>
+  </example>
+
+  <h3 class="mt-stack-xl">Toast</h3>
+  <example preview="block">
+    <button type="button" data-toast="toast-salvo" class="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border-strong bg-bg px-4 type-label-md text-fg transition-colors duration-fast ease-standard hover:bg-bg-subtle">Mostrar toast</button>
+    <template id="toast-salvo">
+      <div class="toast flex w-[360px] max-w-full items-start gap-3 rounded-xl border border-border bg-surface-raised p-4 type-body-sm text-fg shadow-lg">
+        {{icon:circle-check size-5 shrink-0 text-success-fg}}
+        <p class="flex-1"><span class="font-medium">Alterações salvas.</span> O cliente já vê a nova versão.</p>
+        <button type="button" data-toast-close aria-label="Fechar aviso" class="rounded-sm text-fg-muted hover:text-fg">{{icon:x size-4}}</button>
+      </div>
+    </template>
+  </example>
+
+  <h3 class="mt-stack-xl">Progresso, skeleton e estado vazio</h3>
+  <div class="grid gap-stack-lg xl:grid-cols-3">
+    <example preview="block">
+      <div class="grid gap-2">
+        <div class="flex justify-between type-body-sm"><span class="text-fg">Enviando arquivos</span><span class="font-mono text-fg-muted">64%</span></div>
+        <div role="progressbar" aria-label="Enviando arquivos" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" class="h-2 overflow-hidden rounded-full bg-bg-subtle">
+          <div class="h-full w-[64%] rounded-full bg-primary"></div>
+        </div>
+      </div>
+    </example>
+    <example preview="block">
+      <div role="status" class="grid gap-3">
+        <span class="sr-only">Carregando…</span>
+        <div class="h-4 w-2/3 animate-pulse rounded-sm bg-bg-subtle"></div>
+        <div class="h-4 w-full animate-pulse rounded-sm bg-bg-subtle"></div>
+        <div class="h-4 w-5/6 animate-pulse rounded-sm bg-bg-subtle"></div>
+      </div>
+    </example>
+    <example preview="block">
+      <div class="grid justify-items-center gap-2 py-4 text-center">
+        <span class="grid size-10 place-items-center rounded-full bg-bg-subtle text-fg-muted">{{icon:inbox size-5}}</span>
+        <p class="type-title-md text-fg">Nenhum projeto ainda</p>
+        <p class="max-w-64 type-body-sm text-fg-muted">Crie o primeiro para acompanhar prazos e entregas.</p>
+        <button type="button" class="mt-2 inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 type-label-sm text-on-primary hover:bg-primary-hover">{{icon:plus size-4}} Novo projeto</button>
+      </div>
+    </example>
+  </div>
+</section>
+
+<div id="toast-region" class="pointer-events-none fixed right-4 bottom-4 z-50 grid w-[360px] max-w-[calc(100vw-2rem)] gap-2 [&>*]:pointer-events-auto" aria-live="polite"></div>

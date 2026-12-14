@@ -170,6 +170,34 @@
     });
   }
 
+  /* ---------- componentes ---------- */
+
+  function bindSwitches() {
+    doc.querySelectorAll('[role="switch"]').forEach(function (sw) {
+      sw.addEventListener('click', function () {
+        sw.setAttribute('aria-checked', String(sw.getAttribute('aria-checked') !== 'true'));
+      });
+    });
+  }
+
+  /* Toast: clona o <template> indicado em data-toast para a região aria-live; some em 5s. */
+  function bindToasts() {
+    var region = doc.getElementById('toast-region');
+    if (!region) return;
+    doc.querySelectorAll('[data-toast]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var tpl = doc.getElementById(button.getAttribute('data-toast'));
+        if (!tpl) return;
+        var toast = tpl.content.firstElementChild.cloneNode(true);
+        var close = function () { toast.remove(); };
+        var closer = toast.querySelector('[data-toast-close]');
+        if (closer) closer.addEventListener('click', close);
+        region.appendChild(toast);
+        setTimeout(close, 5000);
+      });
+    });
+  }
+
   /* ---------- utilidades ---------- */
 
   function bindCopy() {
@@ -213,6 +241,8 @@
     fillTypeMeta();
     bindReplay();
     bindCopy();
+    bindSwitches();
+    bindToasts();
     bindScrollSpy();
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fillTypeMeta);
   }

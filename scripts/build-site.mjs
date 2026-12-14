@@ -31,6 +31,48 @@ function renderToc(content) {
   return items.length ? `<ol class="toc">\n${items.join('\n')}\n</ol>` : '';
 }
 
+const LUCIDE_DIR = resolve(ROOT, 'node_modules/lucide-static/icons');
+
+/** `{{icon:nome classes}}` → SVG inline do Lucide com traço 1.5 e aria-hidden. */
+export function renderIcons(html) {
+  return html.replace(/\{\{icon:([a-z0-9-]+)((?:\s+[^}\s]+)*)\s*\}\}/g, (_, name, classes) => {
+    const file = join(LUCIDE_DIR, `${name}.svg`);
+    if (!existsSync(file)) throw new Error(`ícone Lucide "${name}" não encontrado`);
+    const inner = readFileSync(file, 'utf8').match(/<svg[^>]*>([\s\S]*)<\/svg>/)[1]
+      .split('\n').map((l) => l.trim()).filter(Boolean).join('');
+    const cls = ['lucide', `lucide-${name}`, ...classes.trim().split(/\s+/).filter(Boolean)].join(' ');
+    return `<svg class="${cls}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+  });
+}
+
+const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function dedent(text) {
+  const lines = text.replace(/^\s*\n/, '').replace(/\n\s*$/, '').split('\n');
+  const indent = Math.min(...lines.filter((l) => l.trim()).map((l) => l.match(/^ */)[0].length));
+  return lines.map((l) => l.slice(indent)).join('\n');
+}
+
+/**
+ * `<example preview="classes">HTML</example>` → o HTML ao vivo numa área de preview e,
+ * abaixo, o mesmo HTML escapado num bloco de código (ícones resumidos a um comentário).
+ */
+export function renderExamples(html) {
+  return html.replace(/<example(?:\s+preview="([^"]*)")?\s*>([\s\S]*?)<\/example>/g, (_, preview, body) => {
+    const source = dedent(body);
+    const code = source.replace(/\{\{icon:([a-z0-9-]+)((?:\s+[^}\s]+)*)\s*\}\}/g, (__, name, classes) =>
+      `<svg class="${classes.trim()}" aria-hidden="true"><!-- Lucide: ${name} --></svg>`);
+    return [
+      '<div class="example">',
+      `<div class="example-preview${preview ? ` ${preview}` : ''}">`,
+      source,
+      '</div>',
+      `<pre class="code example-code" tabindex="0"><code>${escapeHtml(code)}\n</code></pre>`,
+      '</div>',
+    ].join('\n');
+  });
+}
+
 /**
  * Monta o site estático (GitHub Pages) em outDir: copia o dist, os logos e o JS,
  * renderiza cada página no layout e compila o CSS com o Tailwind.
@@ -49,7 +91,7 @@ export async function buildSite({ distDir = 'dist', srcDir = 'site-src', outDir 
   for (const { file } of available) {
     const source = readFileSync(join(abs(srcDir), 'pages', file), 'utf8');
     const title = source.match(/^<!--\s*title:\s*(.+?)\s*-->/)?.[1] ?? 'LTCO';
-    const content = source.replace(/^<!--[\s\S]*?-->\s*/, '');
+    const content = renderIcons(renderExamples(source.replace(/^<!--[\s\S]*?-->\s*/, '')));
     // Substituição por função: o texto das páginas pode conter $&, $' etc. (exemplos de código).
     const html = layout
       .replaceAll('{{title}}', () => title)

@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Componentes · LTCO Design System</title>
+  <meta name="description" content="Design system da LTCO: tokens, componentes, dados e slides em light e dark, sobre Tailwind v4.">
+  <script src="assets/ltco/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/ltco/fonts.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/logo/ltco-icon.png">
+  <script src="assets/site.js" defer></script>
+</head>
+<body class="bg-bg text-fg type-body-md">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="sticky top-0 z-40 border-b border-border bg-bg">
+    <div class="mx-auto flex h-14 max-w-wide items-center gap-6 px-gutter">
+      <a class="flex shrink-0 items-center gap-3" href="index.html">
+        <img class="h-7 w-auto" src="assets/logo/ltco-wordmark.svg" alt="LTCO" width="81" height="28">
+        <span class="hidden type-overline text-fg-muted sm:inline">Design System</span>
+      </a>
+      <nav class="site-nav flex min-w-0 flex-1 gap-1 overflow-x-auto" aria-label="Páginas">
+<a class="nav-link" href="index.html">Visão geral</a>
+<a class="nav-link" href="fundamentos.html">Fundamentos</a>
+<a class="nav-link" href="componentes.html" aria-current="page">Componentes</a>
+      </nav>
+      <div class="theme-toggle" role="group" aria-label="Tema">
+        <button type="button" data-theme-set="auto" aria-pressed="false">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mx-auto flex max-w-wide">
+    <aside class="sidebar hidden w-60 shrink-0 lg:block">
+      <nav aria-label="Nesta página">
+        <p class="type-overline text-fg-muted">Nesta página</p>
+<ol class="toc">
+<li><a class="toc-link" href="#botoes">Botões e links</a></li>
+<li><a class="toc-link" href="#formularios">Formulários</a></li>
+<li><a class="toc-link" href="#feedback">Feedback</a></li>
+</ol>
+      </nav>
+    </aside>
+
+    <main id="conteudo" class="doc min-w-0 flex-1 px-gutter pb-section-md">
+<div class="max-w-text pt-section-sm">
+  <p class="type-overline text-fg-brand">Componentes</p>
+  <h1 class="mt-stack-sm type-headline-lg">Receitas prontas em HTML + Tailwind</h1>
+  <p class="mt-stack-sm type-body-lg text-fg-muted">Cada exemplo é o próprio código abaixo dele — copie e cole. Tudo usa papéis (<span class="font-mono">bg-primary</span>, <span class="font-mono">text-fg</span>…), então funciona em light, dark e nas superfícies de marca. Ícones: <a href="https://lucide.dev" rel="external">Lucide</a>, traço 1.5.</p>
+</div>
+
+<section id="botoes" data-nav="Botões e links">
+  <header>
+    <p class="eyebrow">01 · Ação</p>
+    <h2>Botões e links</h2>
+    <p>Um <span class="font-mono">primary</span> por tela — a ação principal. <span class="font-mono">accent</span> (amarelo) é destaque pontual, nunca ação destrutiva. Todo botão tem hover, foco visível, disabled e, quando couber, loading.</p>
+  </header>
+
+  <h3>Variantes</h3>
+  <div class="example">
+<div class="example-preview">
+<button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 type-label-md text-on-primary transition-colors duration-fast ease-standard hover:bg-primary-hover">Publicar</button>
+<button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-bg-subtle px-4 type-label-md text-fg transition-colors duration-fast ease-standard hover:bg-border">Salvar rascunho</button>
+<button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border-strong bg-bg px-4 type-label-md text-fg transition-colors duration-fast ease-standard hover:bg-bg-subtle">Pré-visualizar</button>
+<button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md px-3 type-label-md text-fg-brand transition-colors duration-fast ease-standard hover:bg-bg-subtle">Cancelar</button>
+<button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-accent px-4 type-label-md text-on-accent transition-colors duration-fast ease-standard hover:bg-signal-400">Novo</button>
+<button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-danger-solid px-4 type-label-md text-on-danger transition-colors duration-fast ease-standard hover:bg-red-700"><svg class="lucide lucide-trash-2 size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg> Excluir</button>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;button type=&quot;button&quot; class=&quot;inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 type-label-md text-on-primary transition-colors duration-fast ease-standard hover:bg-primary-hover&quot;&gt;Publicar&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;inline-flex h-10 items-center justify-center gap-2 rounded-md bg-bg-subtle px-4 type-label-md text-fg transition-colors duration-fast ease-standard hover:bg-border&quot;&gt;Salvar rascunho&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border-strong bg-bg px-4 type-label-md text-fg transition-colors duration-fast ease-standard hover:bg-bg-subtle&quot;&gt;Pré-visualizar&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;inline-flex h-10 items-center justify-center gap-2 rounded-md px-3 type-label-md text-fg-brand transition-colors duration-fast ease-standard hover:bg-bg-subtle&quot;&gt;Cancelar&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;inline-flex h-10 items-center justify-center gap-2 rounded-md bg-accent px-4 type-label-md text-on-accent transition-colors duration-fast ease-standard hover:bg-signal-400&quot;&gt;Novo&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;inline-flex h-10 items-center justify-center gap-2 rounded-md bg-danger-solid px-4 type-label-md text-on-danger transition-colors duration-fast ease-standard hover:bg-red-700&quot;&gt;&lt;svg class=&quot;size-4&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: trash-2 --&gt;&lt;/svg&gt; Excluir&lt;/button&gt;
+</code></pre>
+</div>
+
+  <h3 class="mt-stack-xl">Tamanhos, ícone e estados</h3>
+  <div class="example">
+<div class="example-preview">
+<button type="button" class="inline-flex h-8 items-center justify-center gap-1.5 rounded-md bg-primary px-3 type-label-sm text-on-primary transition-colors duration-fast ease-standard hover:bg-primary-hover">Pequeno</button>
+<button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 type-label-md text-on-primary transition-colors duration-fast ease-standard hover:bg-primary-hover">Médio <svg class="lucide lucide-arrow-right size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
+<button type="button" class="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-5 type-body-md font-medium text-on-primary transition-colors duration-fast ease-standard hover:bg-primary-hover">Grande</button>
+<button type="button" class="inline-flex size-10 items-center justify-center rounded-md border border-border-strong text-fg transition-colors duration-fast ease-standard hover:bg-bg-subtle" aria-label="Adicionar"><svg class="lucide lucide-plus size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></button>
+<button type="button" class="inline-flex h-10 w-36 items-center justify-center gap-2 rounded-md bg-primary px-4 type-label-md text-on-primary" aria-busy="true"><svg class="lucide lucide-loader-circle size-4 animate-spin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg> Salvando…</button>
+<button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 type-label-md text-on-primary disabled:cursor-not-allowed disabled:opacity-50" disabled>Indisponível</button>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;button type=&quot;button&quot; class=&quot;inline-flex h-8 items-center justify-center gap-1.5 rounded-md bg-primary px-3 type-label-sm text-on-primary transition-colors duration-fast ease-standard hover:bg-primary-hover&quot;&gt;Pequeno&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 type-label-md text-on-primary transition-colors duration-fast ease-standard hover:bg-primary-hover&quot;&gt;Médio &lt;svg class=&quot;size-4&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: arrow-right --&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-5 type-body-md font-medium text-on-primary transition-colors duration-fast ease-standard hover:bg-primary-hover&quot;&gt;Grande&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;inline-flex size-10 items-center justify-center rounded-md border border-border-strong text-fg transition-colors duration-fast ease-standard hover:bg-bg-subtle&quot; aria-label=&quot;Adicionar&quot;&gt;&lt;svg class=&quot;size-5&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: plus --&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;inline-flex h-10 w-36 items-center justify-center gap-2 rounded-md bg-primary px-4 type-label-md text-on-primary&quot; aria-busy=&quot;true&quot;&gt;&lt;svg class=&quot;size-4 animate-spin&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: loader-circle --&gt;&lt;/svg&gt; Salvando…&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 type-label-md text-on-primary disabled:cursor-not-allowed disabled:opacity-50&quot; disabled&gt;Indisponível&lt;/button&gt;
+</code></pre>
+</div>
+
+  <h3 class="mt-stack-xl">Link</h3>
+  <div class="example">
+<div class="example-preview block">
+<p class="max-w-text type-body-md text-fg">Os tokens seguem o formato DTCG. Veja o <a class="text-link underline decoration-1 underline-offset-[3px] hover:decoration-2" href="#botoes">guia de integração</a> para usar no Figma.</p>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;p class=&quot;max-w-text type-body-md text-fg&quot;&gt;Os tokens seguem o formato DTCG. Veja o &lt;a class=&quot;text-link underline decoration-1 underline-offset-[3px] hover:decoration-2&quot; href=&quot;#botoes&quot;&gt;guia de integração&lt;/a&gt; para usar no Figma.&lt;/p&gt;
+</code></pre>
+</div>
+</section>
+
+<section id="formularios" data-nav="Formulários">
+  <header>
+    <p class="eyebrow">02 · Formulário</p>
+    <h2>Campos e controles</h2>
+    <p>Label sempre visível acima do campo; ajuda abaixo em <span class="font-mono">fg-muted</span>; erro em <span class="font-mono">danger-fg</span> com ícone, ligado ao campo por <span class="font-mono">aria-describedby</span>.</p>
+  </header>
+
+  <div class="grid gap-stack-lg xl:grid-cols-2">
+    <div>
+      <h3>Field com ajuda</h3>
+      <div class="example">
+<div class="example-preview block">
+<div class="grid max-w-sm gap-1.5">
+  <label for="f-email" class="type-label-md text-fg">E-mail</label>
+  <input id="f-email" type="email" placeholder="voce@empresa.com.br" aria-describedby="f-email-ajuda" class="h-10 w-full rounded-md border border-border-strong bg-bg px-3 type-body-md text-fg placeholder:text-fg-muted focus:border-ring focus:ring-1 focus:ring-ring focus:outline-none">
+  <p id="f-email-ajuda" class="type-body-sm text-fg-muted">Usado só para avisos do projeto.</p>
+</div>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;div class=&quot;grid max-w-sm gap-1.5&quot;&gt;
+  &lt;label for=&quot;f-email&quot; class=&quot;type-label-md text-fg&quot;&gt;E-mail&lt;/label&gt;
+  &lt;input id=&quot;f-email&quot; type=&quot;email&quot; placeholder=&quot;voce@empresa.com.br&quot; aria-describedby=&quot;f-email-ajuda&quot; class=&quot;h-10 w-full rounded-md border border-border-strong bg-bg px-3 type-body-md text-fg placeholder:text-fg-muted focus:border-ring focus:ring-1 focus:ring-ring focus:outline-none&quot;&gt;
+  &lt;p id=&quot;f-email-ajuda&quot; class=&quot;type-body-sm text-fg-muted&quot;&gt;Usado só para avisos do projeto.&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+</div>
+    </div>
+    <div>
+      <h3>Field com erro</h3>
+      <div class="example">
+<div class="example-preview block">
+<div class="grid max-w-sm gap-1.5">
+  <label for="f-dominio" class="type-label-md text-fg">Domínio</label>
+  <input id="f-dominio" type="text" value="ltco com br" aria-invalid="true" aria-describedby="f-dominio-erro" class="h-10 w-full rounded-md border border-danger-solid bg-bg px-3 type-body-md text-fg focus:ring-1 focus:ring-danger-solid focus:outline-none">
+  <p id="f-dominio-erro" class="flex items-center gap-1.5 type-body-sm text-danger-fg"><svg class="lucide lucide-circle-x size-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m15 9-6 6" /><path d="m9 9 6 6" /></svg> Use o formato exemplo.com.br, sem espaços.</p>
+</div>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;div class=&quot;grid max-w-sm gap-1.5&quot;&gt;
+  &lt;label for=&quot;f-dominio&quot; class=&quot;type-label-md text-fg&quot;&gt;Domínio&lt;/label&gt;
+  &lt;input id=&quot;f-dominio&quot; type=&quot;text&quot; value=&quot;ltco com br&quot; aria-invalid=&quot;true&quot; aria-describedby=&quot;f-dominio-erro&quot; class=&quot;h-10 w-full rounded-md border border-danger-solid bg-bg px-3 type-body-md text-fg focus:ring-1 focus:ring-danger-solid focus:outline-none&quot;&gt;
+  &lt;p id=&quot;f-dominio-erro&quot; class=&quot;flex items-center gap-1.5 type-body-sm text-danger-fg&quot;&gt;&lt;svg class=&quot;size-4 shrink-0&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: circle-x --&gt;&lt;/svg&gt; Use o formato exemplo.com.br, sem espaços.&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+</div>
+    </div>
+    <div>
+      <h3>Textarea e select</h3>
+      <div class="example">
+<div class="example-preview block">
+<div class="grid max-w-sm gap-stack-sm">
+  <div class="grid gap-1.5">
+    <label for="f-tipo" class="type-label-md text-fg">Tipo de projeto</label>
+    <div class="relative">
+      <select id="f-tipo" class="h-10 w-full appearance-none rounded-md border border-border-strong bg-bg pr-9 pl-3 type-body-md text-fg focus:border-ring focus:ring-1 focus:ring-ring focus:outline-none">
+        <option>Site institucional</option>
+        <option>Sistema web</option>
+        <option>Aplicativo</option>
+      </select>
+      <svg class="lucide lucide-chevron-down pointer-events-none absolute top-2.5 right-3 size-5 text-fg-muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+    </div>
+  </div>
+  <div class="grid gap-1.5">
+    <label for="f-briefing" class="type-label-md text-fg">Briefing</label>
+    <textarea id="f-briefing" rows="3" placeholder="Conte o objetivo do projeto" class="w-full rounded-md border border-border-strong bg-bg px-3 py-2 type-body-md text-fg placeholder:text-fg-muted focus:border-ring focus:ring-1 focus:ring-ring focus:outline-none"></textarea>
+  </div>
+</div>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;div class=&quot;grid max-w-sm gap-stack-sm&quot;&gt;
+  &lt;div class=&quot;grid gap-1.5&quot;&gt;
+    &lt;label for=&quot;f-tipo&quot; class=&quot;type-label-md text-fg&quot;&gt;Tipo de projeto&lt;/label&gt;
+    &lt;div class=&quot;relative&quot;&gt;
+      &lt;select id=&quot;f-tipo&quot; class=&quot;h-10 w-full appearance-none rounded-md border border-border-strong bg-bg pr-9 pl-3 type-body-md text-fg focus:border-ring focus:ring-1 focus:ring-ring focus:outline-none&quot;&gt;
+        &lt;option&gt;Site institucional&lt;/option&gt;
+        &lt;option&gt;Sistema web&lt;/option&gt;
+        &lt;option&gt;Aplicativo&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;svg class=&quot;pointer-events-none absolute top-2.5 right-3 size-5 text-fg-muted&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: chevron-down --&gt;&lt;/svg&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;grid gap-1.5&quot;&gt;
+    &lt;label for=&quot;f-briefing&quot; class=&quot;type-label-md text-fg&quot;&gt;Briefing&lt;/label&gt;
+    &lt;textarea id=&quot;f-briefing&quot; rows=&quot;3&quot; placeholder=&quot;Conte o objetivo do projeto&quot; class=&quot;w-full rounded-md border border-border-strong bg-bg px-3 py-2 type-body-md text-fg placeholder:text-fg-muted focus:border-ring focus:ring-1 focus:ring-ring focus:outline-none&quot;&gt;&lt;/textarea&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+</div>
+    </div>
+    <div>
+      <h3>Busca e campo desabilitado</h3>
+      <div class="example">
+<div class="example-preview block">
+<div class="grid max-w-sm gap-stack-sm">
+  <div class="relative">
+    <svg class="lucide lucide-search pointer-events-none absolute top-2.5 left-3 size-5 text-fg-muted" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+    <input type="search" aria-label="Buscar projetos" placeholder="Buscar projetos" class="h-10 w-full rounded-md border border-border-strong bg-bg pr-3 pl-10 type-body-md text-fg placeholder:text-fg-muted focus:border-ring focus:ring-1 focus:ring-ring focus:outline-none">
+  </div>
+  <input type="text" aria-label="Código do cliente" value="LTCO-0042" disabled class="h-10 w-full rounded-md border border-border-strong bg-bg-subtle px-3 font-mono text-sm text-fg disabled:cursor-not-allowed disabled:opacity-50">
+</div>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;div class=&quot;grid max-w-sm gap-stack-sm&quot;&gt;
+  &lt;div class=&quot;relative&quot;&gt;
+    &lt;svg class=&quot;pointer-events-none absolute top-2.5 left-3 size-5 text-fg-muted&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: search --&gt;&lt;/svg&gt;
+    &lt;input type=&quot;search&quot; aria-label=&quot;Buscar projetos&quot; placeholder=&quot;Buscar projetos&quot; class=&quot;h-10 w-full rounded-md border border-border-strong bg-bg pr-3 pl-10 type-body-md text-fg placeholder:text-fg-muted focus:border-ring focus:ring-1 focus:ring-ring focus:outline-none&quot;&gt;
+  &lt;/div&gt;
+  &lt;input type=&quot;text&quot; aria-label=&quot;Código do cliente&quot; value=&quot;LTCO-0042&quot; disabled class=&quot;h-10 w-full rounded-md border border-border-strong bg-bg-subtle px-3 font-mono text-sm text-fg disabled:cursor-not-allowed disabled:opacity-50&quot;&gt;
+&lt;/div&gt;
+</code></pre>
+</div>
+    </div>
+    <div>
+      <h3>Checkbox e radio</h3>
+      <div class="example">
+<div class="example-preview block">
+<fieldset class="grid gap-2">
+  <legend class="mb-1 type-label-md text-fg">Entregas</legend>
+  <label class="flex items-center gap-2.5 type-body-md text-fg"><input type="checkbox" checked class="size-[18px] accent-primary"> Site</label>
+  <label class="flex items-center gap-2.5 type-body-md text-fg"><input type="checkbox" class="size-[18px] accent-primary"> Painel administrativo</label>
+</fieldset>
+<fieldset class="mt-stack-sm grid gap-2">
+  <legend class="mb-1 type-label-md text-fg">Prazo</legend>
+  <label class="flex items-center gap-2.5 type-body-md text-fg"><input type="radio" name="prazo" checked class="size-[18px] accent-primary"> 6 semanas</label>
+  <label class="flex items-center gap-2.5 type-body-md text-fg"><input type="radio" name="prazo" class="size-[18px] accent-primary"> 12 semanas</label>
+</fieldset>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;fieldset class=&quot;grid gap-2&quot;&gt;
+  &lt;legend class=&quot;mb-1 type-label-md text-fg&quot;&gt;Entregas&lt;/legend&gt;
+  &lt;label class=&quot;flex items-center gap-2.5 type-body-md text-fg&quot;&gt;&lt;input type=&quot;checkbox&quot; checked class=&quot;size-[18px] accent-primary&quot;&gt; Site&lt;/label&gt;
+  &lt;label class=&quot;flex items-center gap-2.5 type-body-md text-fg&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;size-[18px] accent-primary&quot;&gt; Painel administrativo&lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;fieldset class=&quot;mt-stack-sm grid gap-2&quot;&gt;
+  &lt;legend class=&quot;mb-1 type-label-md text-fg&quot;&gt;Prazo&lt;/legend&gt;
+  &lt;label class=&quot;flex items-center gap-2.5 type-body-md text-fg&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;prazo&quot; checked class=&quot;size-[18px] accent-primary&quot;&gt; 6 semanas&lt;/label&gt;
+  &lt;label class=&quot;flex items-center gap-2.5 type-body-md text-fg&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;prazo&quot; class=&quot;size-[18px] accent-primary&quot;&gt; 12 semanas&lt;/label&gt;
+&lt;/fieldset&gt;
+</code></pre>
+</div>
+    </div>
+    <div>
+      <h3>Switch</h3>
+      <div class="example">
+<div class="example-preview block">
+<div class="flex items-center justify-between gap-4 max-w-sm">
+  <span id="sw-avisos" class="type-body-md text-fg">Avisos por e-mail</span>
+  <button type="button" role="switch" aria-checked="true" aria-labelledby="sw-avisos" class="group relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-border-strong transition-colors duration-fast ease-standard aria-checked:bg-primary">
+    <span class="ml-0.5 size-4 rounded-full bg-white shadow-xs transition-transform duration-fast ease-standard group-aria-checked:translate-x-4"></span>
+  </button>
+</div>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;div class=&quot;flex items-center justify-between gap-4 max-w-sm&quot;&gt;
+  &lt;span id=&quot;sw-avisos&quot; class=&quot;type-body-md text-fg&quot;&gt;Avisos por e-mail&lt;/span&gt;
+  &lt;button type=&quot;button&quot; role=&quot;switch&quot; aria-checked=&quot;true&quot; aria-labelledby=&quot;sw-avisos&quot; class=&quot;group relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-border-strong transition-colors duration-fast ease-standard aria-checked:bg-primary&quot;&gt;
+    &lt;span class=&quot;ml-0.5 size-4 rounded-full bg-white shadow-xs transition-transform duration-fast ease-standard group-aria-checked:translate-x-4&quot;&gt;&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+</div>
+    </div>
+  </div>
+</section>
+
+<section id="feedback" data-nav="Feedback">
+  <header>
+    <p class="eyebrow">03 · Feedback</p>
+    <h2>Status, avisos e carregamento</h2>
+    <p>Status nunca é só cor: sempre com texto e, nos avisos, ícone. As cores de status são reservadas — não viram destaque de marca nem série de gráfico.</p>
+  </header>
+
+  <h3>Badges e tags</h3>
+  <div class="example">
+<div class="example-preview">
+<span class="inline-flex h-[22px] items-center rounded-full bg-bg-subtle px-2 type-label-sm text-fg">Rascunho</span>
+<span class="inline-flex h-[22px] items-center gap-1 rounded-full bg-success-bg px-2 type-label-sm text-success-fg"><span class="size-1.5 rounded-full bg-success-solid"></span>No ar</span>
+<span class="inline-flex h-[22px] items-center gap-1 rounded-full bg-warning-bg px-2 type-label-sm text-warning-fg"><span class="size-1.5 rounded-full bg-warning-solid"></span>Em revisão</span>
+<span class="inline-flex h-[22px] items-center gap-1 rounded-full bg-danger-bg px-2 type-label-sm text-danger-fg"><span class="size-1.5 rounded-full bg-danger-solid"></span>Falhou</span>
+<span class="inline-flex h-[22px] items-center gap-1 rounded-full bg-info-bg px-2 type-label-sm text-info-fg"><span class="size-1.5 rounded-full bg-info-solid"></span>Novo</span>
+<span class="inline-flex items-center rounded-xs border border-border px-1.5 py-0.5 font-mono text-xs text-fg-muted">v0.1.0</span>
+<span class="inline-flex items-center rounded-xs border border-border px-1.5 py-0.5 font-mono text-xs text-fg-muted">tailwind</span>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;span class=&quot;inline-flex h-[22px] items-center rounded-full bg-bg-subtle px-2 type-label-sm text-fg&quot;&gt;Rascunho&lt;/span&gt;
+&lt;span class=&quot;inline-flex h-[22px] items-center gap-1 rounded-full bg-success-bg px-2 type-label-sm text-success-fg&quot;&gt;&lt;span class=&quot;size-1.5 rounded-full bg-success-solid&quot;&gt;&lt;/span&gt;No ar&lt;/span&gt;
+&lt;span class=&quot;inline-flex h-[22px] items-center gap-1 rounded-full bg-warning-bg px-2 type-label-sm text-warning-fg&quot;&gt;&lt;span class=&quot;size-1.5 rounded-full bg-warning-solid&quot;&gt;&lt;/span&gt;Em revisão&lt;/span&gt;
+&lt;span class=&quot;inline-flex h-[22px] items-center gap-1 rounded-full bg-danger-bg px-2 type-label-sm text-danger-fg&quot;&gt;&lt;span class=&quot;size-1.5 rounded-full bg-danger-solid&quot;&gt;&lt;/span&gt;Falhou&lt;/span&gt;
+&lt;span class=&quot;inline-flex h-[22px] items-center gap-1 rounded-full bg-info-bg px-2 type-label-sm text-info-fg&quot;&gt;&lt;span class=&quot;size-1.5 rounded-full bg-info-solid&quot;&gt;&lt;/span&gt;Novo&lt;/span&gt;
+&lt;span class=&quot;inline-flex items-center rounded-xs border border-border px-1.5 py-0.5 font-mono text-xs text-fg-muted&quot;&gt;v0.1.0&lt;/span&gt;
+&lt;span class=&quot;inline-flex items-center rounded-xs border border-border px-1.5 py-0.5 font-mono text-xs text-fg-muted&quot;&gt;tailwind&lt;/span&gt;
+</code></pre>
+</div>
+
+  <h3 class="mt-stack-xl">Alerts</h3>
+  <div class="example">
+<div class="example-preview grid gap-3">
+<div class="flex gap-3 rounded-lg border border-success-border bg-success-bg p-4 type-body-sm text-success-fg">
+  <svg class="lucide lucide-circle-check size-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg>
+  <div><p class="font-medium">Deploy concluído</p><p>A versão 2.4 está no ar desde 14:32.</p></div>
+</div>
+<div class="flex gap-3 rounded-lg border border-warning-border bg-warning-bg p-4 type-body-sm text-warning-fg">
+  <svg class="lucide lucide-triangle-alert size-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>
+  <div><p class="font-medium">Certificado vence em 7 dias</p><p>Renove o SSL de ltco.com.br para evitar avisos no navegador.</p></div>
+</div>
+<div class="flex gap-3 rounded-lg border border-danger-border bg-danger-bg p-4 type-body-sm text-danger-fg">
+  <svg class="lucide lucide-circle-x size-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m15 9-6 6" /><path d="m9 9 6 6" /></svg>
+  <div><p class="font-medium">Pagamento recusado</p><p>O cartão final 4821 foi recusado. Atualize a forma de pagamento.</p></div>
+</div>
+<div class="flex gap-3 rounded-lg border border-info-border bg-info-bg p-4 type-body-sm text-info-fg">
+  <svg class="lucide lucide-info size-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+  <div><p class="font-medium">Manutenção programada</p><p>Domingo, das 2h às 4h, o painel fica somente leitura.</p></div>
+</div>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;div class=&quot;flex gap-3 rounded-lg border border-success-border bg-success-bg p-4 type-body-sm text-success-fg&quot;&gt;
+  &lt;svg class=&quot;size-5 shrink-0&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: circle-check --&gt;&lt;/svg&gt;
+  &lt;div&gt;&lt;p class=&quot;font-medium&quot;&gt;Deploy concluído&lt;/p&gt;&lt;p&gt;A versão 2.4 está no ar desde 14:32.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;flex gap-3 rounded-lg border border-warning-border bg-warning-bg p-4 type-body-sm text-warning-fg&quot;&gt;
+  &lt;svg class=&quot;size-5 shrink-0&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: triangle-alert --&gt;&lt;/svg&gt;
+  &lt;div&gt;&lt;p class=&quot;font-medium&quot;&gt;Certificado vence em 7 dias&lt;/p&gt;&lt;p&gt;Renove o SSL de ltco.com.br para evitar avisos no navegador.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;flex gap-3 rounded-lg border border-danger-border bg-danger-bg p-4 type-body-sm text-danger-fg&quot;&gt;
+  &lt;svg class=&quot;size-5 shrink-0&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: circle-x --&gt;&lt;/svg&gt;
+  &lt;div&gt;&lt;p class=&quot;font-medium&quot;&gt;Pagamento recusado&lt;/p&gt;&lt;p&gt;O cartão final 4821 foi recusado. Atualize a forma de pagamento.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;flex gap-3 rounded-lg border border-info-border bg-info-bg p-4 type-body-sm text-info-fg&quot;&gt;
+  &lt;svg class=&quot;size-5 shrink-0&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: info --&gt;&lt;/svg&gt;
+  &lt;div&gt;&lt;p class=&quot;font-medium&quot;&gt;Manutenção programada&lt;/p&gt;&lt;p&gt;Domingo, das 2h às 4h, o painel fica somente leitura.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+</div>
+
+  <h3 class="mt-stack-xl">Toast</h3>
+  <div class="example">
+<div class="example-preview block">
+<button type="button" data-toast="toast-salvo" class="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border-strong bg-bg px-4 type-label-md text-fg transition-colors duration-fast ease-standard hover:bg-bg-subtle">Mostrar toast</button>
+<template id="toast-salvo">
+  <div class="toast flex w-[360px] max-w-full items-start gap-3 rounded-xl border border-border bg-surface-raised p-4 type-body-sm text-fg shadow-lg">
+    <svg class="lucide lucide-circle-check size-5 shrink-0 text-success-fg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg>
+    <p class="flex-1"><span class="font-medium">Alterações salvas.</span> O cliente já vê a nova versão.</p>
+    <button type="button" data-toast-close aria-label="Fechar aviso" class="rounded-sm text-fg-muted hover:text-fg"><svg class="lucide lucide-x size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+  </div>
+</template>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;button type=&quot;button&quot; data-toast=&quot;toast-salvo&quot; class=&quot;inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border-strong bg-bg px-4 type-label-md text-fg transition-colors duration-fast ease-standard hover:bg-bg-subtle&quot;&gt;Mostrar toast&lt;/button&gt;
+&lt;template id=&quot;toast-salvo&quot;&gt;
+  &lt;div class=&quot;toast flex w-[360px] max-w-full items-start gap-3 rounded-xl border border-border bg-surface-raised p-4 type-body-sm text-fg shadow-lg&quot;&gt;
+    &lt;svg class=&quot;size-5 shrink-0 text-success-fg&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: circle-check --&gt;&lt;/svg&gt;
+    &lt;p class=&quot;flex-1&quot;&gt;&lt;span class=&quot;font-medium&quot;&gt;Alterações salvas.&lt;/span&gt; O cliente já vê a nova versão.&lt;/p&gt;
+    &lt;button type=&quot;button&quot; data-toast-close aria-label=&quot;Fechar aviso&quot; class=&quot;rounded-sm text-fg-muted hover:text-fg&quot;&gt;&lt;svg class=&quot;size-4&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: x --&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+</code></pre>
+</div>
+
+  <h3 class="mt-stack-xl">Progresso, skeleton e estado vazio</h3>
+  <div class="grid gap-stack-lg xl:grid-cols-3">
+    <div class="example">
+<div class="example-preview block">
+<div class="grid gap-2">
+  <div class="flex justify-between type-body-sm"><span class="text-fg">Enviando arquivos</span><span class="font-mono text-fg-muted">64%</span></div>
+  <div role="progressbar" aria-label="Enviando arquivos" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" class="h-2 overflow-hidden rounded-full bg-bg-subtle">
+    <div class="h-full w-[64%] rounded-full bg-primary"></div>
+  </div>
+</div>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;div class=&quot;grid gap-2&quot;&gt;
+  &lt;div class=&quot;flex justify-between type-body-sm&quot;&gt;&lt;span class=&quot;text-fg&quot;&gt;Enviando arquivos&lt;/span&gt;&lt;span class=&quot;font-mono text-fg-muted&quot;&gt;64%&lt;/span&gt;&lt;/div&gt;
+  &lt;div role=&quot;progressbar&quot; aria-label=&quot;Enviando arquivos&quot; aria-valuenow=&quot;64&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; class=&quot;h-2 overflow-hidden rounded-full bg-bg-subtle&quot;&gt;
+    &lt;div class=&quot;h-full w-[64%] rounded-full bg-primary&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+</div>
+    <div class="example">
+<div class="example-preview block">
+<div role="status" class="grid gap-3">
+  <span class="sr-only">Carregando…</span>
+  <div class="h-4 w-2/3 animate-pulse rounded-sm bg-bg-subtle"></div>
+  <div class="h-4 w-full animate-pulse rounded-sm bg-bg-subtle"></div>
+  <div class="h-4 w-5/6 animate-pulse rounded-sm bg-bg-subtle"></div>
+</div>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;div role=&quot;status&quot; class=&quot;grid gap-3&quot;&gt;
+  &lt;span class=&quot;sr-only&quot;&gt;Carregando…&lt;/span&gt;
+  &lt;div class=&quot;h-4 w-2/3 animate-pulse rounded-sm bg-bg-subtle&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;h-4 w-full animate-pulse rounded-sm bg-bg-subtle&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;h-4 w-5/6 animate-pulse rounded-sm bg-bg-subtle&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+</div>
+    <div class="example">
+<div class="example-preview block">
+<div class="grid justify-items-center gap-2 py-4 text-center">
+  <span class="grid size-10 place-items-center rounded-full bg-bg-subtle text-fg-muted"><svg class="lucide lucide-inbox size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></svg></span>
+  <p class="type-title-md text-fg">Nenhum projeto ainda</p>
+  <p class="max-w-64 type-body-sm text-fg-muted">Crie o primeiro para acompanhar prazos e entregas.</p>
+  <button type="button" class="mt-2 inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 type-label-sm text-on-primary hover:bg-primary-hover"><svg class="lucide lucide-plus size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg> Novo projeto</button>
+</div>
+</div>
+<pre class="code example-code" tabindex="0"><code>&lt;div class=&quot;grid justify-items-center gap-2 py-4 text-center&quot;&gt;
+  &lt;span class=&quot;grid size-10 place-items-center rounded-full bg-bg-subtle text-fg-muted&quot;&gt;&lt;svg class=&quot;size-5&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: inbox --&gt;&lt;/svg&gt;&lt;/span&gt;
+  &lt;p class=&quot;type-title-md text-fg&quot;&gt;Nenhum projeto ainda&lt;/p&gt;
+  &lt;p class=&quot;max-w-64 type-body-sm text-fg-muted&quot;&gt;Crie o primeiro para acompanhar prazos e entregas.&lt;/p&gt;
+  &lt;button type=&quot;button&quot; class=&quot;mt-2 inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 type-label-sm text-on-primary hover:bg-primary-hover&quot;&gt;&lt;svg class=&quot;size-4&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- Lucide: plus --&gt;&lt;/svg&gt; Novo projeto&lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+</div>
+  </div>
+</section>
+
+<div id="toast-region" class="pointer-events-none fixed right-4 bottom-4 z-50 grid w-[360px] max-w-[calc(100vw-2rem)] gap-2 [&>*]:pointer-events-auto" aria-live="polite"></div>
+
+    </main>
+  </div>
+
+  <footer class="border-t border-border">
+    <div class="mx-auto flex max-w-wide flex-wrap items-center justify-between gap-4 px-gutter py-stack-lg type-body-sm text-fg-muted">
+      <p>LTCO Design System · gerado a partir do <a href="assets/ltco/DESIGN.md">DESIGN.md</a></p>
+      <p class="font-mono">IBM Plex Sans + IBM Plex Mono · Tailwind v4 · <a href="https://ltco.com.br" rel="external">ltco.com.br</a></p>
+    </div>
+  </footer>
+</body>
+</html>

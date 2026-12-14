@@ -74,6 +74,12 @@
   .swatch-meta b { @apply font-medium text-fg; }
   .swatch-official { @apply ring-2 ring-ring ring-offset-2 ring-offset-bg; }
 
+  /* Exemplos de componentes: preview ao vivo + código gerado do mesmo HTML */
+  .example { @apply overflow-hidden rounded-lg border border-border; }
+  .example-preview { @apply flex flex-wrap items-center gap-3 bg-bg p-stack-md; }
+  .example-code { @apply max-h-80 rounded-none border-x-0 border-b-0 text-[0.8125rem] leading-5; }
+  .is-playing .toast, #toast-region > .toast { animation: ltco-toast-in var(--duration-base) var(--ease-enter) both; }
+
   /* Espécime tipográfico */
   .spec-row { @apply grid gap-1 border-b border-border py-stack-sm md:grid-cols-[13rem_minmax(0,1fr)] md:items-baseline md:gap-6; }
   .spec-token { @apply font-mono text-sm text-fg; }
@@ -107,6 +113,7 @@
   .is-playing .brand-block-text { animation: ltco-fade var(--duration-base) var(--ease-enter) 280ms both; }
 }
 
+@keyframes ltco-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes ltco-slide { from { left: 0.25rem; } to { left: calc(100% - 1.75rem); } }
 @keyframes ltco-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes ltco-blink { 0% { opacity: 1; } 50% { opacity: 0; } }

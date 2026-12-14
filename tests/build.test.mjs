@@ -74,6 +74,10 @@ test('buildModes define papéis por tema e o mapeamento @theme inline', () => {
   assert.match(css, /--color-bg: var\(--ltco-bg\);/);
   assert.match(css, /--color-chart-8: var\(--ltco-chart-8\);/);
   assert.match(css, /--shadow-md: var\(--ltco-shadow-md\);/);
+  const island = block(css, '.light, .dark, .theme-electric, .theme-signal');
+  assert.match(island, /--color-fg: var\(--ltco-fg\);/, 'ilhas de tema recalculam --color-*');
+  assert.match(island, /--color-chart-1: var\(--ltco-chart-1\);/);
+  assert.match(island, /--shadow-lg: var\(--ltco-shadow-lg\);/);
   assert.ok(css.indexOf(':root, .light {') < css.indexOf('.dark {'));
   assert.ok(css.indexOf('.dark {') < css.indexOf('.theme-electric {'));
   assert.ok(css.indexOf('.theme-electric {') < css.indexOf('.theme-signal {'));

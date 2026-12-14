@@ -53,6 +53,7 @@ Use **papéis**, não cores cruas — o mesmo HTML funciona nos dois modos e nas
 - Tema: `ltcoTheme.set('auto' | 'light' | 'dark')`, `ltcoTheme.get()`, `ltcoTheme.resolved()`.
 - Tipografia: utilitários compostos `type-display-xl`, `type-body-md`, `type-data-lg`, `type-slide-title`…
 - Gráficos: `stroke-chart-1` … `stroke-chart-8` (e `fill-`/`bg-`), na ordem fixa.
+- CSS próprio: `var(--color-surface)`, `var(--color-fg)`… seguem o tema mais próximo, inclusive dentro de `.theme-electric`, `.theme-signal` ou de um bloco `.dark`.
 
 ### Como dependência git
 
@@ -63,6 +64,9 @@ npm install github:leotubarao/ltco-design-system
 ```css
 @import "@ltco/design-system/dist/ltco.css";
 ```
+
+- O `fonts.css` usa caminhos relativos para `fonts/`: sirva a pasta `node_modules/@ltco/design-system/dist/` como estática (ou copie `fonts.css` + `fonts/` para o `public/` do projeto) e aponte o `<link>` para ela. Com Vite ou PostCSS, `@import "@ltco/design-system/dist/fonts.css";` também funciona, porque eles reescrevem os `url()`.
+- Enquanto o repositório for privado, o `npm install` precisa de acesso a ele (chave SSH ou token do GitHub configurado na máquina ou no CI).
 
 ### Tokens para outras ferramentas
 

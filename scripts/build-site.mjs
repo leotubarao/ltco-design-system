@@ -1,5 +1,5 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
@@ -79,7 +79,7 @@ export function renderExamples(html) {
  */
 export async function buildSite({ distDir = 'dist', srcDir = 'site-src', outDir = 'site', compileCss = true } = {}) {
   const abs = (p) => resolve(ROOT, p);
-  if (abs(outDir) === ROOT || !abs(outDir).startsWith(ROOT)) throw new Error(`outDir inválido: ${outDir}`);
+  if (!abs(outDir).startsWith(ROOT + sep)) throw new Error(`outDir inválido: ${outDir}`);
   rmSync(abs(outDir), { recursive: true, force: true }); // site/ é 100% gerado: nada antigo sobrevive
   const assets = join(abs(outDir), 'assets');
   mkdirSync(join(assets, 'logo'), { recursive: true });

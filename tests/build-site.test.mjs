@@ -99,4 +99,6 @@ test('buildSite remove do outDir o que não é mais gerado (página apagada, ass
   assert.ok(!existsSync(join(out, 'pagina-removida.html')));
   assert.ok(!existsSync(join(out, 'assets/ltco/arquivo-antigo.css')));
   assert.ok(existsSync(join(out, 'index.html')));
+  await assert.rejects(buildSite({ srcDir: 'tests/fixtures/site-src', outDir: '../ltco-design-system-copia', compileCss: false }), /outDir inválido/);
+  await assert.rejects(buildSite({ srcDir: 'tests/fixtures/site-src', outDir: '.', compileCss: false }), /outDir inválido/);
 });

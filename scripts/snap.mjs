@@ -48,6 +48,9 @@ for (const [file, sections] of Object.entries(PAGE_SECTIONS)) {
     if (file === 'fundamentos.html') {
       const color = await page.$eval('[data-test="nested-fg"]', (el) => getComputedStyle(el).color).catch(() => null);
       if (color !== 'rgb(32, 32, 39)') problems.push(`${where}: RF5 temas aninhados — esperado rgb(32, 32, 39), obtido ${color}`);
+      // CSS próprio com var(--color-fg) dentro da ilha também segue o tema mais próximo.
+      const varFg = await page.$eval('[data-test="nested-fg"]', (el) => getComputedStyle(el).getPropertyValue('--color-fg').trim().toUpperCase()).catch(() => null);
+      if (varFg !== '#202027') problems.push(`${where}: var(--color-fg) em tema aninhado — esperado #202027, obtido ${varFg}`);
       // Foco dentro de .theme-electric usa o ring do tema mais próximo (signal-300), não o do :root.
       await page.focus('[data-test="nested-focus"]');
       const ring = await page.$eval('[data-test="nested-focus"]', (el) => (el.matches(':focus-visible') ? getComputedStyle(el).outlineColor : 'sem :focus-visible')).catch(() => null);

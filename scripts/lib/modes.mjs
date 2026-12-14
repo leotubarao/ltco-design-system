@@ -28,15 +28,21 @@ export function buildModes(tokens) {
     }
     out.push(`${SELECTORS[theme]} {`, ...lines, '}', '');
   }
+  const mapping = [
+    ...[...ROLES, ...CHART_ROLES].map((r) => `  --color-${r}: var(--ltco-${r});`),
+    ...SHADOW_ROLES.map((r) => `  --${r}: var(--ltco-${r});`),
+  ];
   out.push(
+    // Cada ilha de tema recalcula --color-* (o @theme inline só os declara no :root, e lá
+    // var() é resolvido uma vez): assim var(--color-surface) em CSS próprio segue o tema mais próximo.
     '.light, .dark, .theme-electric, .theme-signal {',
     '  background-color: var(--ltco-bg);',
     '  color: var(--ltco-fg);',
+    ...mapping,
     '}',
     '',
     '@theme inline {',
-    ...[...ROLES, ...CHART_ROLES].map((r) => `  --color-${r}: var(--ltco-${r});`),
-    ...SHADOW_ROLES.map((r) => `  --${r}: var(--ltco-${r});`),
+    ...mapping,
     '}',
     '',
   );

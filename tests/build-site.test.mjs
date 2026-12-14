@@ -1,0 +1,68 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, rmSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { buildSite, PAGES } from '../scripts/build-site.mjs';
+
+const OUT = 'tests/.tmp/site';
+
+test('PAGES lista as páginas do site na ordem da navegação', () => {
+  assert.deepEqual(PAGES.map((p) => p.file), ['index.html', 'fundamentos.html', 'componentes.html', 'dados.html', 'slides.html']);
+});
+
+test('buildSite monta páginas, navegação, sumário e assets', async () => {
+  rmSync(OUT, { recursive: true, force: true });
+  const { pages } = await buildSite({ srcDir: 'tests/fixtures/site-src', outDir: OUT, compileCss: false });
+  assert.deepEqual(pages, ['index.html', 'fundamentos.html']);
+
+  const index = readFileSync(join(OUT, 'index.html'), 'utf8');
+  assert.match(index, /<title>Visão geral<\/title>/);
+  assert.match(index, /<a [^>]*href="index\.html"[^>]*aria-current="page"/);
+  assert.doesNotMatch(index, /<a [^>]*href="fundamentos\.html"[^>]*aria-current="page"/);
+  assert.ok(!index.includes('componentes.html'), 'só páginas existentes entram na navegação');
+  const toc = index.slice(index.indexOf('<aside>'), index.indexOf('</aside>'));
+  assert.ok(toc.indexOf('href="#alpha"') >= 0 && toc.indexOf('href="#alpha"') < toc.indexOf('href="#beta"'));
+  assert.match(toc, />Alfa</);
+
+  for (const f of ['assets/ltco/ltco.css', 'assets/ltco/fonts.css', 'assets/ltco/tokens.json', 'assets/ltco/theme-init.js', 'assets/ltco/DESIGN.md', 'assets/logo/ltco-symbol.svg', 'assets/site.js', '.nojekyll']) {
+    assert.ok(existsSync(join(OUT, f)), `ausente: ${f}`);
+  }
+});
+
+test('sumário aceita data-nav antes do id e o conteúdo preserva $ literal', () => {
+  const html = readFileSync(join(OUT, 'fundamentos.html'), 'utf8');
+  assert.match(html.slice(html.indexOf('<aside>'), html.indexOf('</aside>')), /href="#cores"[^>]*>Cores</);
+  assert.ok(html.includes('{"$value": "#1818E8", "x": "$&amp;", "y": "$\'"}'), 'padrões $ do replace não podem ser interpretados');
+});
+
+test('páginas reais do site-src têm links relativos que resolvem', async () => {
+  const out = 'tests/.tmp/site-real';
+  rmSync(out, { recursive: true, force: true });
+  const { pages } = await buildSite({ outDir: out });
+  assert.ok(pages.includes('index.html') && pages.includes('fundamentos.html'));
+  for (const page of pages) {
+    const html = readFileSync(join(out, page), 'utf8');
+    assert.ok(!html.includes('{{'), `${page}: placeholder não substituído`);
+    for (const m of html.matchAll(/<(a|link|script|img)\b[^>]*\b(href|src)="([^"]+)"[^>]*>/g)) {
+      const [tag, , , url] = m;
+      if (/rel="external"/.test(tag)) continue;
+      assert.ok(!url.startsWith('/') && !/^[a-z]+:/i.test(url), `${page}: link não relativo ${url}`);
+      const [path, hash] = url.split('#');
+      if (path) assert.ok(existsSync(resolve(out, path)), `${page}: ${url} não existe`);
+      if (hash && !path) assert.ok(html.includes(`id="${hash}"`), `${page}: âncora #${hash} não existe`);
+    }
+  }
+});
+
+test('links e recursos das páginas são relativos e resolvem dentro do site', () => {
+  for (const page of ['index.html', 'fundamentos.html']) {
+    const html = readFileSync(join(OUT, page), 'utf8');
+    for (const m of html.matchAll(/<(a|link|script|img)\b[^>]*\b(href|src)="([^"]+)"[^>]*>/g)) {
+      const [tag, , , url] = m;
+      if (/rel="external"/.test(tag)) continue;
+      assert.ok(!url.startsWith('/') && !/^[a-z]+:/i.test(url), `${page}: link não relativo ${url}`);
+      const path = url.split('#')[0];
+      if (path) assert.ok(existsSync(resolve(OUT, path)), `${page}: ${url} não existe`);
+    }
+  }
+});

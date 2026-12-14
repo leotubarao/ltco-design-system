@@ -40,7 +40,10 @@ export function buildThemeAdditions(tokens) {
     if (name.startsWith('container-')) lines.push(`  --container-${name.slice('container-'.length)}: ${value};`);
   }
   for (const [name, value] of Object.entries(tokens.easing ?? {})) lines.push(`  --ease-${name}: ${value};`);
-  for (const [name, value] of Object.entries(tokens.duration ?? {})) lines.push(`  --duration-${name}: ${value};`);
+  for (const [name, value] of Object.entries(tokens.duration ?? {})) {
+    lines.push(`  --duration-${name}: ${value};`);
+    lines.push(`  --transition-duration-${name}: var(--duration-${name});`); // utilitário duration-<nome>
+  }
   if (tokens.elevation?.glow) lines.push(`  --shadow-glow: ${tokens.elevation.glow};`);
   return ['@theme static {', ...lines, '}', ''].join('\n');
 }

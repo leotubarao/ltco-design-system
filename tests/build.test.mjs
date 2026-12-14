@@ -58,6 +58,7 @@ test('buildThemeAdditions gera fontes, entrelinhas, containers, curvas, duraçõ
   assert.match(css, /--container-text: 720px;/);
   assert.match(css, /--ease-standard: cubic-bezier\(0\.2, 0, 0, 1\);/);
   assert.match(css, /--duration-fast: 150ms;/);
+  assert.match(css, /--transition-duration-fast: var\(--duration-fast\);/);
   assert.match(css, /--shadow-glow: 0 15px 26px -6px rgb\(24 24 232 \/ 0\.45\);/);
 });
 
@@ -133,7 +134,7 @@ test('RF2: projeto consumidor compila com papéis, tipografia e dark, sem url() 
   const out = `${TMP}/consumer/out.css`;
   execFileSync('node_modules/.bin/tailwindcss', ['-i', 'tests/fixtures/consumer/input.css', '-o', out], { stdio: 'pipe' });
   const css = readFileSync(out, 'utf8');
-  for (const sel of ['.bg-surface', '.type-body-md', '.type-overline', '.p-gutter', '.max-w-text', '.bg-electric-600', '.shadow-md', 'var(--font-sans)']) {
+  for (const sel of ['.bg-surface', '.type-body-md', '.type-overline', '.p-gutter', '.max-w-text', '.bg-electric-600', '.shadow-md', 'var(--font-sans)', '.duration-fast', '.ease-standard']) {
     assert.ok(css.includes(sel), `saída sem ${sel}`);
   }
   assert.match(css, /\.max-w-text \{\s*max-width: var\(--container-text\)/);

@@ -278,11 +278,17 @@
   --ease-exit: cubic-bezier(0.3, 0, 1, 1);
   --ease-emphasized: cubic-bezier(0.2, 0, 0, 1.2);
   --duration-instant: 80ms;
+  --transition-duration-instant: var(--duration-instant);
   --duration-fast: 150ms;
+  --transition-duration-fast: var(--duration-fast);
   --duration-base: 240ms;
+  --transition-duration-base: var(--duration-base);
   --duration-slow: 400ms;
+  --transition-duration-slow: var(--duration-slow);
   --duration-slower: 640ms;
+  --transition-duration-slower: var(--duration-slower);
   --duration-cursor-blink: 530ms;
+  --transition-duration-cursor-blink: var(--duration-cursor-blink);
   --shadow-glow: 0 15px 26px -6px rgb(24 24 232 / 0.45);
 }
 

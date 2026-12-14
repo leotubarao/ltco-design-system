@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fundamentos · LTCO Design System</title>
+  <meta name="description" content="Design system da LTCO: tokens, componentes, dados e slides em light e dark, sobre Tailwind v4.">
+  <script src="assets/ltco/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/ltco/fonts.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/logo/ltco-icon.png">
+  <script src="assets/site.js" defer></script>
+</head>
+<body class="bg-bg text-fg type-body-md">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="sticky top-0 z-40 border-b border-border bg-bg">
+    <div class="mx-auto flex h-14 max-w-wide items-center gap-6 px-gutter">
+      <a class="flex shrink-0 items-center gap-3" href="index.html">
+        <img class="h-7 w-auto" src="assets/logo/ltco-wordmark.svg" alt="LTCO" width="81" height="28">
+        <span class="hidden type-overline text-fg-muted sm:inline">Design System</span>
+      </a>
+      <nav class="site-nav flex min-w-0 flex-1 gap-1 overflow-x-auto" aria-label="Páginas">
+<a class="nav-link" href="index.html">Visão geral</a>
+<a class="nav-link" href="fundamentos.html" aria-current="page">Fundamentos</a>
+      </nav>
+      <div class="theme-toggle" role="group" aria-label="Tema">
+        <button type="button" data-theme-set="auto" aria-pressed="false">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mx-auto flex max-w-wide">
+    <aside class="sidebar hidden w-60 shrink-0 lg:block">
+      <nav aria-label="Nesta página">
+        <p class="type-overline text-fg-muted">Nesta página</p>
+<ol class="toc">
+<li><a class="toc-link" href="#cores">Cores</a></li>
+<li><a class="toc-link" href="#combinacoes">Combinações</a></li>
+<li><a class="toc-link" href="#tipografia">Tipografia</a></li>
+<li><a class="toc-link" href="#espacamento">Espaçamento</a></li>
+<li><a class="toc-link" href="#formas">Formas</a></li>
+<li><a class="toc-link" href="#elevacao">Elevação</a></li>
+<li><a class="toc-link" href="#movimento">Movimento</a></li>
+<li><a class="toc-link" href="#grid">Grid</a></li>
+<li><a class="toc-link" href="#logo">Logo</a></li>
+</ol>
+      </nav>
+    </aside>
+
+    <main id="conteudo" class="doc min-w-0 flex-1 px-gutter pb-section-md">
+<div class="max-w-text pt-section-sm">
+  <p class="type-overline text-fg-brand">Fundamentos</p>
+  <h1 class="mt-stack-sm type-headline-lg">A base de tudo</h1>
+  <p class="mt-stack-sm type-body-lg text-fg-muted">Cores, tipografia, espaço, forma, profundidade e movimento. Os valores abaixo são lidos do CSS gerado a partir do DESIGN.md, ou seja, são os mesmos que o seu projeto recebe.</p>
+</div>
+
+<section id="cores" data-nav="Cores">
+  <header>
+    <p class="eyebrow">01 · Cores</p>
+    <h2>Três cores oficiais, nove rampas, papéis por tema</h2>
+    <p>Azul elétrico é a marca, amarelo é o sinal, carbono é a base. As rampas ampliam a paleta para interface, status e gráficos; os componentes usam <strong>papéis</strong>, que mudam de valor em light, dark e nas superfícies de marca.</p>
+  </header>
+
+  <div class="grid gap-stack-sm sm:grid-cols-3">
+    <figure class="overflow-hidden rounded-lg border border-border">
+      <div class="h-28 bg-electric-600" aria-hidden="true"></div>
+      <figcaption class="p-stack-sm"><p class="type-title-md">Vivid Electric Blue</p><p class="font-mono text-sm text-fg-muted">electric-600 · #1818E8</p></figcaption>
+    </figure>
+    <figure class="overflow-hidden rounded-lg border border-border">
+      <div class="h-28 bg-signal-300" aria-hidden="true"></div>
+      <figcaption class="p-stack-sm"><p class="type-title-md">Signal Yellow</p><p class="font-mono text-sm text-fg-muted">signal-300 · #FCE803</p></figcaption>
+    </figure>
+    <figure class="overflow-hidden rounded-lg border border-border">
+      <div class="h-28 bg-carbon-900" aria-hidden="true"></div>
+      <figcaption class="p-stack-sm"><p class="type-title-md">Carbon Night</p><p class="font-mono text-sm text-fg-muted">carbon-900 · #202027</p></figcaption>
+    </figure>
+  </div>
+  <p class="mt-stack-sm type-body-sm text-fg-muted">Neutros de apoio: <span class="font-mono">white #FFFFFF</span>, Frost Gray <span class="font-mono">carbon-100 #F3F4F8</span> e Graphite Ink <span class="font-mono">carbon-950 #161619</span>.</p>
+
+  <h3 class="mt-stack-xl">Rampas</h3>
+  <p class="mb-stack-md max-w-text type-body-sm text-fg-muted">Classes <span class="font-mono">bg-&lt;rampa&gt;-&lt;passo&gt;</span>, <span class="font-mono">text-…</span>, <span class="font-mono">border-…</span>. Abaixo de cada passo: hex e contraste contra branco (W) e carbon-900 (C). O contorno marca os valores oficiais.</p>
+  <div class="grid gap-stack-lg">
+    <div><p class="mb-stack-xs font-mono text-sm">electric</p><div class="ramp" data-ramp="electric"></div></div>
+    <div><p class="mb-stack-xs font-mono text-sm">signal</p><div class="ramp" data-ramp="signal"></div></div>
+    <div><p class="mb-stack-xs font-mono text-sm">carbon</p><div class="ramp" data-ramp="carbon"></div></div>
+    <div><p class="mb-stack-xs font-mono text-sm">red</p><div class="ramp" data-ramp="red"></div></div>
+    <div><p class="mb-stack-xs font-mono text-sm">orange</p><div class="ramp" data-ramp="orange"></div></div>
+    <div><p class="mb-stack-xs font-mono text-sm">green</p><div class="ramp" data-ramp="green"></div></div>
+    <div><p class="mb-stack-xs font-mono text-sm">cyan</p><div class="ramp" data-ramp="cyan"></div></div>
+    <div><p class="mb-stack-xs font-mono text-sm">violet</p><div class="ramp" data-ramp="violet"></div></div>
+    <div><p class="mb-stack-xs font-mono text-sm">pink</p><div class="ramp" data-ramp="pink"></div></div>
+  </div>
+
+  <h3 class="mt-stack-xl">Papéis por tema</h3>
+  <p class="mb-stack-md max-w-text type-body-sm text-fg-muted">Use <span class="font-mono">bg-surface</span>, <span class="font-mono">text-fg-muted</span>, <span class="font-mono">border-border</span>… e o valor vem do tema mais próximo: <span class="font-mono">:root</span>/<span class="font-mono">.light</span>, <span class="font-mono">.dark</span>, <span class="font-mono">.theme-electric</span> ou <span class="font-mono">.theme-signal</span>.</p>
+  <div class="grid gap-stack-sm md:grid-cols-2 xl:grid-cols-4">
+    <div class="light rounded-lg border border-border p-stack-sm" data-roles="bg, bg-subtle, surface, surface-raised, inset, fg, fg-muted, fg-subtle, border, border-strong, primary, primary-hover, on-primary, link, fg-brand, accent, on-accent, ring">
+      <p class="type-label-md">light</p><ul class="mt-2" data-role-list></ul>
+    </div>
+    <div class="dark rounded-lg border border-border p-stack-sm" data-roles="bg, bg-subtle, surface, surface-raised, inset, fg, fg-muted, fg-subtle, border, border-strong, primary, primary-hover, on-primary, link, fg-brand, accent, on-accent, ring">
+      <p class="type-label-md">dark</p><ul class="mt-2" data-role-list></ul>
+    </div>
+    <div class="theme-electric rounded-lg border border-border p-stack-sm" data-roles="bg, bg-subtle, surface, surface-raised, inset, fg, fg-muted, fg-subtle, border, border-strong, primary, primary-hover, on-primary, link, fg-brand, accent, on-accent, ring">
+      <p class="type-label-md">theme-electric</p><ul class="mt-2" data-role-list></ul>
+    </div>
+    <div class="theme-signal rounded-lg border border-border p-stack-sm" data-roles="bg, bg-subtle, surface, surface-raised, inset, fg, fg-muted, fg-subtle, border, border-strong, primary, primary-hover, on-primary, link, fg-brand, accent, on-accent, ring">
+      <p class="type-label-md">theme-signal</p><ul class="mt-2" data-role-list></ul>
+    </div>
+  </div>
+
+  <h3 class="mt-stack-xl">Status</h3>
+  <div class="grid gap-stack-sm sm:grid-cols-2 xl:grid-cols-4">
+    <p class="rounded-lg border border-success-border bg-success-bg p-stack-sm type-body-sm text-success-fg"><b class="block font-medium">success</b><span class="font-mono text-xs">-fg · -bg · -border · -solid</span></p>
+    <p class="rounded-lg border border-warning-border bg-warning-bg p-stack-sm type-body-sm text-warning-fg"><b class="block font-medium">warning</b><span class="font-mono text-xs">-fg · -bg · -border · -solid</span></p>
+    <p class="rounded-lg border border-danger-border bg-danger-bg p-stack-sm type-body-sm text-danger-fg"><b class="block font-medium">danger</b><span class="font-mono text-xs">-fg · -bg · -border · -solid</span></p>
+    <p class="rounded-lg border border-info-border bg-info-bg p-stack-sm type-body-sm text-info-fg"><b class="block font-medium">info</b><span class="font-mono text-xs">-fg · -bg · -border · -solid</span></p>
+  </div>
+
+  <h3 class="mt-stack-xl">Temas aninhados</h3>
+  <p class="mb-stack-md max-w-text type-body-sm text-fg-muted">O tema mais próximo vence. Aqui, <span class="font-mono">.dark</span> › <span class="font-mono">.theme-electric</span> › <span class="font-mono">.theme-signal</span>: o texto final usa o <span class="font-mono">fg</span> do amarelo (carbon-900).</p>
+  <div class="dark rounded-lg p-stack-sm" data-test="nested-themes">
+    <p class="type-label-sm text-fg-muted">.dark</p>
+    <div class="theme-electric mt-2 rounded-md p-stack-sm">
+      <p class="type-label-sm text-fg-muted">.theme-electric</p>
+      <div class="theme-signal mt-2 rounded-sm p-stack-sm">
+        <p class="text-fg type-body-md" data-test="nested-fg">.theme-signal — texto em fg</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="combinacoes" data-nav="Combinações">
+  <header>
+    <p class="eyebrow">02 · Combinações</p>
+    <h2>O que pode e o que não pode</h2>
+    <p>Texto precisa de 4.5:1; ícones, bordas e elementos de interface, 3:1. A razão abaixo de cada par é calculada das cores reais do CSS.</p>
+  </header>
+
+  <h3>Aprovadas</h3>
+  <div class="grid gap-stack-sm sm:grid-cols-2 lg:grid-cols-5">
+    <div class="rounded-lg bg-electric-600 p-stack-sm text-white" data-pair><p class="type-title-md">Aa Branco</p><p class="font-mono text-xs">sobre electric-600 · <span data-ratio></span></p></div>
+    <div class="rounded-lg bg-electric-600 p-stack-sm text-signal-300" data-pair><p class="type-title-md">Aa Sinal</p><p class="font-mono text-xs">signal-300 · <span data-ratio></span></p></div>
+    <div class="rounded-lg bg-electric-600 p-stack-sm text-electric-100" data-pair><p class="type-title-md">Aa Gelo</p><p class="font-mono text-xs">electric-100 · <span data-ratio></span></p></div>
+    <div class="rounded-lg bg-signal-300 p-stack-sm text-carbon-900" data-pair><p class="type-title-md">Aa Carbono</p><p class="font-mono text-xs">sobre signal-300 · <span data-ratio></span></p></div>
+    <div class="rounded-lg border border-border bg-white p-stack-sm text-carbon-900" data-pair><p class="type-title-md">Aa Carbono</p><p class="font-mono text-xs">sobre white · <span data-ratio></span></p></div>
+    <div class="rounded-lg border border-border bg-white p-stack-sm text-carbon-600" data-pair><p class="type-title-md">Aa Secundário</p><p class="font-mono text-xs">carbon-600 · <span data-ratio></span></p></div>
+    <div class="rounded-lg border border-border bg-white p-stack-sm text-electric-600" data-pair><p class="type-title-md">Aa Link</p><p class="font-mono text-xs">electric-600 · <span data-ratio></span></p></div>
+    <div class="rounded-lg bg-carbon-900 p-stack-sm text-carbon-100" data-pair><p class="type-title-md">Aa Frost</p><p class="font-mono text-xs">sobre carbon-900 · <span data-ratio></span></p></div>
+    <div class="rounded-lg bg-carbon-900 p-stack-sm text-electric-400" data-pair><p class="type-title-md">Aa Link dark</p><p class="font-mono text-xs">electric-400 · <span data-ratio></span></p></div>
+    <div class="rounded-lg bg-carbon-900 p-stack-sm text-signal-300" data-pair><p class="type-title-md">Aa Sinal</p><p class="font-mono text-xs">signal-300 · <span data-ratio></span></p></div>
+  </div>
+
+  <h3 class="mt-stack-xl">Proibidas</h3>
+  <p class="mb-stack-md max-w-text type-body-sm text-fg-muted">Exemplos do que não fazer — reprovados de propósito (e excluídos da auditoria automática de acessibilidade do site).</p>
+  <div class="grid gap-stack-sm sm:grid-cols-3">
+    <figure>
+      <div class="rounded-lg border border-border bg-white p-stack-sm text-signal-300" data-pair data-contrast-demo><p class="type-title-md">Aa Amarelo</p><p class="font-mono text-xs"><span data-ratio></span></p></div>
+      <figcaption class="mt-2 type-body-sm text-fg-muted"><b class="text-danger-fg">Não:</b> amarelo como texto ou ícone sobre claro.</figcaption>
+    </figure>
+    <figure>
+      <div class="rounded-lg bg-carbon-900 p-stack-sm text-electric-600" data-pair data-contrast-demo><p class="type-title-md">Aa Azul</p><p class="font-mono text-xs"><span data-ratio></span></p></div>
+      <figcaption class="mt-2 type-body-sm text-fg-muted"><b class="text-danger-fg">Não:</b> electric-600 como texto sobre escuro — use <span class="font-mono">link</span> (electric-400).</figcaption>
+    </figure>
+    <figure>
+      <div class="rounded-lg bg-carbon-900 p-stack-sm text-carbon-500" data-pair data-contrast-demo><p class="type-title-md">Aa Cinza</p><p class="font-mono text-xs"><span data-ratio></span></p></div>
+      <figcaption class="mt-2 type-body-sm text-fg-muted"><b class="text-danger-fg">Não:</b> carbon-500 é para bordas no dark, não para texto.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="tipografia" data-nav="Tipografia">
+  <header>
+    <p class="eyebrow">03 · Tipografia</p>
+    <h2>IBM Plex Sans e IBM Plex Mono — nenhuma outra</h2>
+    <p>Sans para texto e títulos; Mono para números comparáveis, metadados, código e rótulos técnicos. Cada token é um utilitário composto: <span class="font-mono">type-headline-md</span> aplica família, tamanho, entrelinha, peso e tracking.</p>
+  </header>
+
+  <div class="border-t border-border">
+    <div class="spec-row"><div><p class="spec-token">display-2xl</p><p class="spec-meta" data-type-meta></p></div><p class="type-display-2xl spec-sample" data-type-sample>Código que vira produto</p></div>
+    <div class="spec-row"><div><p class="spec-token">display-xl</p><p class="spec-meta" data-type-meta></p></div><p class="type-display-xl spec-sample" data-type-sample>Código que vira produto</p></div>
+    <div class="spec-row"><div><p class="spec-token">display-lg</p><p class="spec-meta" data-type-meta></p></div><p class="type-display-lg spec-sample" data-type-sample>Código que vira produto</p></div>
+    <div class="spec-row"><div><p class="spec-token">display-mono</p><p class="spec-meta" data-type-meta></p></div><p class="type-display-mono spec-sample" data-type-sample>./&gt; 2026</p></div>
+    <div class="spec-row"><div><p class="spec-token">headline-lg</p><p class="spec-meta" data-type-meta></p></div><p class="type-headline-lg spec-sample" data-type-sample>Sites, sistemas e apps</p></div>
+    <div class="spec-row"><div><p class="spec-token">headline-md</p><p class="spec-meta" data-type-meta></p></div><p class="type-headline-md spec-sample" data-type-sample>Sites, sistemas e apps</p></div>
+    <div class="spec-row"><div><p class="spec-token">headline-sm</p><p class="spec-meta" data-type-meta></p></div><p class="type-headline-sm spec-sample" data-type-sample>Sites, sistemas e apps</p></div>
+    <div class="spec-row"><div><p class="spec-token">title-lg</p><p class="spec-meta" data-type-meta></p></div><p class="type-title-lg spec-sample" data-type-sample>Painel de vendas — dezembro</p></div>
+    <div class="spec-row"><div><p class="spec-token">title-md</p><p class="spec-meta" data-type-meta></p></div><p class="type-title-md spec-sample" data-type-sample>Painel de vendas — dezembro</p></div>
+    <div class="spec-row"><div><p class="spec-token">body-lg</p><p class="spec-meta" data-type-meta></p></div><p class="type-body-lg spec-sample" data-type-sample>A LTCO desenha e desenvolve produtos digitais que funcionam bem e parecem certos.</p></div>
+    <div class="spec-row"><div><p class="spec-token">body-md</p><p class="spec-meta" data-type-meta></p></div><p class="type-body-md spec-sample" data-type-sample>A LTCO desenha e desenvolve produtos digitais que funcionam bem e parecem certos.</p></div>
+    <div class="spec-row"><div><p class="spec-token">body-sm</p><p class="spec-meta" data-type-meta></p></div><p class="type-body-sm spec-sample" data-type-sample>A LTCO desenha e desenvolve produtos digitais que funcionam bem e parecem certos.</p></div>
+    <div class="spec-row"><div><p class="spec-token">label-md</p><p class="spec-meta" data-type-meta></p></div><p class="type-label-md spec-sample" data-type-sample>Salvar alterações</p></div>
+    <div class="spec-row"><div><p class="spec-token">label-sm</p><p class="spec-meta" data-type-meta></p></div><p class="type-label-sm spec-sample" data-type-sample>Salvar alterações</p></div>
+    <div class="spec-row"><div><p class="spec-token">overline</p><p class="spec-meta" data-type-meta></p></div><p class="type-overline spec-sample" data-type-sample>Seção 03 · Tipografia</p></div>
+    <div class="spec-row"><div><p class="spec-token">code</p><p class="spec-meta" data-type-meta></p></div><p class="type-code spec-sample" data-type-sample>ltcoTheme.set('dark');</p></div>
+    <div class="spec-row"><div><p class="spec-token">data-xl</p><p class="spec-meta" data-type-meta></p></div><p class="type-data-xl spec-sample" data-type-sample>R$ 128.450</p></div>
+    <div class="spec-row"><div><p class="spec-token">data-lg</p><p class="spec-meta" data-type-meta></p></div><p class="type-data-lg spec-sample" data-type-sample>98,2%</p></div>
+    <div class="spec-row"><div><p class="spec-token">data-md</p><p class="spec-meta" data-type-meta></p></div><p class="type-data-md spec-sample" data-type-sample>1.204 pedidos</p></div>
+    <div class="spec-row"><div><p class="spec-token">slide-title</p><p class="spec-meta" data-type-meta></p></div><p class="type-slide-title spec-sample" data-type-sample>Proposta 2027</p></div>
+    <div class="spec-row"><div><p class="spec-token">slide-heading</p><p class="spec-meta" data-type-meta></p></div><p class="type-slide-heading spec-sample" data-type-sample>O que vamos construir</p></div>
+    <div class="spec-row"><div><p class="spec-token">slide-body</p><p class="spec-meta" data-type-meta></p></div><p class="type-slide-body spec-sample" data-type-sample>Três entregas em doze semanas.</p></div>
+    <div class="spec-row"><div><p class="spec-token">slide-caption</p><p class="spec-meta" data-type-meta></p></div><p class="type-slide-caption spec-sample" data-type-sample>Fonte: dados internos, nov/2026</p></div>
+  </div>
+  <p class="mt-stack-md type-body-sm text-fg-muted">Os tokens <span class="font-mono">data-*</span> e <span class="font-mono">code</span> usam algarismos tabulares (<span class="font-mono">tabular-nums</span>): números alinham em coluna.</p>
+</section>
+
+<section id="espacamento" data-nav="Espaçamento">
+  <header>
+    <p class="eyebrow">04 · Espaçamento</p>
+    <h2>Base de 4px, nomes para o ritmo</h2>
+    <p>A escala numérica do Tailwind continua valendo (<span class="font-mono">p-4</span>, <span class="font-mono">gap-6</span>). Os tokens semânticos viram utilitários: <span class="font-mono">p-gutter</span>, <span class="font-mono">py-section-md</span>, <span class="font-mono">gap-stack-sm</span>.</p>
+  </header>
+  <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Tokens de espaçamento">
+    <table class="ref-table">
+      <thead><tr><th scope="col">Token</th><th scope="col">Valor</th><th scope="col" class="w-full">Amostra</th></tr></thead>
+      <tbody>
+        <tr><td>stack-xs</td><td class="font-mono">8px</td><td><div class="h-3 rounded-xs bg-primary" style="width: var(--spacing-stack-xs)"></div></td></tr>
+        <tr><td>stack-sm</td><td class="font-mono">16px</td><td><div class="h-3 rounded-xs bg-primary" style="width: var(--spacing-stack-sm)"></div></td></tr>
+        <tr><td>stack-md</td><td class="font-mono">24px</td><td><div class="h-3 rounded-xs bg-primary" style="width: var(--spacing-stack-md)"></div></td></tr>
+        <tr><td>stack-lg</td><td class="font-mono">40px</td><td><div class="h-3 rounded-xs bg-primary" style="width: var(--spacing-stack-lg)"></div></td></tr>
+        <tr><td>stack-xl</td><td class="font-mono">64px</td><td><div class="h-3 rounded-xs bg-primary" style="width: var(--spacing-stack-xl)"></div></td></tr>
+        <tr><td>gutter-mobile</td><td class="font-mono">16px</td><td><div class="h-3 rounded-xs bg-primary" style="width: var(--spacing-gutter-mobile)"></div></td></tr>
+        <tr><td>gutter</td><td class="font-mono">24px</td><td><div class="h-3 rounded-xs bg-primary" style="width: var(--spacing-gutter)"></div></td></tr>
+        <tr><td>section-sm</td><td class="font-mono">64px</td><td><div class="h-3 rounded-xs bg-primary" style="width: var(--spacing-section-sm)"></div></td></tr>
+        <tr><td>section-md</td><td class="font-mono">96px</td><td><div class="h-3 rounded-xs bg-primary" style="width: var(--spacing-section-md)"></div></td></tr>
+        <tr><td>section-lg</td><td class="font-mono">128px</td><td><div class="h-3 rounded-xs bg-primary" style="width: var(--spacing-section-lg)"></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="mt-stack-xl">Containers e formatos</h3>
+  <table class="ref-table max-w-text">
+    <thead><tr><th scope="col">Token</th><th scope="col">Valor</th><th scope="col">Uso</th></tr></thead>
+    <tbody>
+      <tr><td>max-w-text</td><td class="font-mono">720px</td><td>texto corrido (~70 caracteres)</td></tr>
+      <tr><td>max-w-content</td><td class="font-mono">1280px</td><td>páginas e dashboards</td></tr>
+      <tr><td>max-w-wide</td><td class="font-mono">1440px</td><td>telas cheias, vitrines</td></tr>
+      <tr><td>w-sidebar · h-topbar</td><td class="font-mono">256 · 56px</td><td>estrutura de dashboard (sidebar recolhida: 64px)</td></tr>
+      <tr><td>slide-margin-x · -y</td><td class="font-mono">96 · 80px</td><td>margens do slide 1920×1080 (gutter 32px)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="formas" data-nav="Formas">
+  <header>
+    <p class="eyebrow">05 · Formas</p>
+    <h2>Controles levemente arredondados, marca reta</h2>
+    <p>O logo e os blocos de marca são retos; botões e campos usam 6px; cards, 8px. Não misture cantos retos e arredondados no mesmo componente.</p>
+  </header>
+  <div class="grid grid-cols-2 gap-stack-md sm:grid-cols-4 lg:grid-cols-8">
+    <figure><div class="aspect-square rounded-none border-2 border-primary bg-bg-subtle" aria-hidden="true"></div><figcaption class="mt-2 font-mono text-xs"><b class="font-medium">none</b> · 0</figcaption></figure>
+    <figure><div class="aspect-square rounded-xs border-2 border-primary bg-bg-subtle" aria-hidden="true"></div><figcaption class="mt-2 font-mono text-xs"><b class="font-medium">xs</b> · 2px</figcaption></figure>
+    <figure><div class="aspect-square rounded-sm border-2 border-primary bg-bg-subtle" aria-hidden="true"></div><figcaption class="mt-2 font-mono text-xs"><b class="font-medium">sm</b> · 4px</figcaption></figure>
+    <figure><div class="aspect-square rounded-md border-2 border-primary bg-bg-subtle" aria-hidden="true"></div><figcaption class="mt-2 font-mono text-xs"><b class="font-medium">md</b> · 6px</figcaption></figure>
+    <figure><div class="aspect-square rounded-lg border-2 border-primary bg-bg-subtle" aria-hidden="true"></div><figcaption class="mt-2 font-mono text-xs"><b class="font-medium">lg</b> · 8px</figcaption></figure>
+    <figure><div class="aspect-square rounded-xl border-2 border-primary bg-bg-subtle" aria-hidden="true"></div><figcaption class="mt-2 font-mono text-xs"><b class="font-medium">xl</b> · 12px</figcaption></figure>
+    <figure><div class="aspect-square rounded-2xl border-2 border-primary bg-bg-subtle" aria-hidden="true"></div><figcaption class="mt-2 font-mono text-xs"><b class="font-medium">2xl</b> · 16px</figcaption></figure>
+    <figure><div class="aspect-square rounded-full border-2 border-primary bg-bg-subtle" aria-hidden="true"></div><figcaption class="mt-2 font-mono text-xs"><b class="font-medium">full</b> · pill</figcaption></figure>
+  </div>
+</section>
+
+<section id="elevacao" data-nav="Elevação">
+  <header>
+    <p class="eyebrow">06 · Elevação</p>
+    <h2>Borda antes de sombra</h2>
+    <p>A hierarquia vem da superfície (<span class="font-mono">bg → surface → surface-raised</span>) e da borda. Sombra só quando algo flutua. O <span class="font-mono">glow</span> é a assinatura: bloco de marca ou, no máximo, um CTA por tela.</p>
+  </header>
+  <div class="grid gap-stack-md rounded-lg bg-bg-subtle p-stack-lg sm:grid-cols-2 lg:grid-cols-5">
+    <div class="rounded-lg bg-surface-raised p-stack-sm shadow-xs"><p class="type-label-md">shadow-xs</p><p class="type-body-sm text-fg-muted">campos, botões</p></div>
+    <div class="rounded-lg bg-surface-raised p-stack-sm shadow-sm"><p class="type-label-md">shadow-sm</p><p class="type-body-sm text-fg-muted">card no hover</p></div>
+    <div class="rounded-lg bg-surface-raised p-stack-sm shadow-md"><p class="type-label-md">shadow-md</p><p class="type-body-sm text-fg-muted">menus, tooltips</p></div>
+    <div class="rounded-lg bg-surface-raised p-stack-sm shadow-lg"><p class="type-label-md">shadow-lg</p><p class="type-body-sm text-fg-muted">modais, toasts</p></div>
+    <div class="theme-electric p-stack-sm shadow-glow"><p class="type-label-md">shadow-glow</p><p class="type-body-sm text-fg-muted">bloco de marca</p></div>
+  </div>
+</section>
+
+<section id="movimento" data-nav="Movimento">
+  <header>
+    <p class="eyebrow">07 · Movimento</p>
+    <h2>Movimento explica mudança — nunca decora</h2>
+    <p>Durações curtas e curvas que desaceleram no fim. Com <span class="font-mono">prefers-reduced-motion</span>, tudo vira corte seco.</p>
+  </header>
+
+  <div class="grid gap-stack-xl lg:grid-cols-2">
+    <div id="demo-curvas" data-demo>
+      <div class="mb-stack-sm flex items-center justify-between"><h3 class="mb-0">Curvas · 640ms</h3><button type="button" class="replay" data-replay="demo-curvas">Repetir</button></div>
+      <div class="grid gap-stack-sm">
+        <div><p class="mb-1 font-mono text-xs text-fg-muted">ease-standard · cubic-bezier(0.2, 0, 0, 1)</p><div class="track" style="--demo-ease: var(--ease-standard)"><div class="track-dot"></div></div></div>
+        <div><p class="mb-1 font-mono text-xs text-fg-muted">ease-enter · cubic-bezier(0, 0, 0, 1)</p><div class="track" style="--demo-ease: var(--ease-enter)"><div class="track-dot"></div></div></div>
+        <div><p class="mb-1 font-mono text-xs text-fg-muted">ease-exit · cubic-bezier(0.3, 0, 1, 1)</p><div class="track" style="--demo-ease: var(--ease-exit)"><div class="track-dot"></div></div></div>
+        <div><p class="mb-1 font-mono text-xs text-fg-muted">ease-emphasized · cubic-bezier(0.2, 0, 0, 1.2)</p><div class="track" style="--demo-ease: var(--ease-emphasized)"><div class="track-dot"></div></div></div>
+      </div>
+    </div>
+
+    <div id="demo-duracoes" data-demo>
+      <div class="mb-stack-sm flex items-center justify-between"><h3 class="mb-0">Durações</h3><button type="button" class="replay" data-replay="demo-duracoes">Repetir</button></div>
+      <div class="grid gap-stack-sm">
+        <div><p class="mb-1 font-mono text-xs text-fg-muted">instant · 80ms</p><div class="duration-bar" style="--demo-duration: var(--duration-instant)"></div></div>
+        <div><p class="mb-1 font-mono text-xs text-fg-muted">fast · 150ms — hover, toggle</p><div class="duration-bar" style="--demo-duration: var(--duration-fast)"></div></div>
+        <div><p class="mb-1 font-mono text-xs text-fg-muted">base · 240ms — menus, modais entrando</p><div class="duration-bar" style="--demo-duration: var(--duration-base)"></div></div>
+        <div><p class="mb-1 font-mono text-xs text-fg-muted">slow · 400ms — troca de página ou slide</p><div class="duration-bar" style="--demo-duration: var(--duration-slow)"></div></div>
+        <div><p class="mb-1 font-mono text-xs text-fg-muted">slower · 640ms — movimentos de marca</p><div class="duration-bar" style="--demo-duration: var(--duration-slower)"></div></div>
+      </div>
+    </div>
+
+    <div id="demo-marca" data-demo>
+      <div class="mb-stack-sm flex items-center justify-between"><h3 class="mb-0">Movimentos de marca</h3><button type="button" class="replay" data-replay="demo-marca">Repetir</button></div>
+      <div class="grid gap-stack-sm sm:grid-cols-2">
+        <div class="theme-electric flex aspect-square items-center justify-center p-stack-md">
+          <svg class="w-3/4" viewBox="0 0 300 300" role="img" aria-label="Entrada do símbolo ./&gt;">
+            <path class="brand-dot" fill="currentColor" d="M54.4 197.65C49.2 197.65 45.5 196.55 43.3 194.35C41.1 192.15 40 189.45 40 186.25V181.75C40 178.55 41.1 175.85 43.3 173.65C45.5 171.45 49.2 170.35 54.4 170.35C59.6 170.35 63.3 171.45 65.5 173.65C67.7 175.85 68.8 178.55 68.8 181.75V186.25C68.8 189.45 67.7 192.15 65.5 194.35C63.3 196.55 59.6 197.65 54.4 197.65Z"/>
+            <path class="brand-slash" fill="currentColor" d="M111.041 216.7L160.391 82H177.641L128.291 216.7H111.041Z"/>
+            <path class="brand-chevron" fill="currentColor" d="M202.033 176.35L249.133 150.85V149.65L202.033 124.15V105.85L266.533 141.25V159.25L202.033 194.65V176.35Z"/>
+          </svg>
+        </div>
+        <div class="flex flex-col justify-between gap-stack-sm">
+          <div class="rounded-lg bg-inset p-stack-sm type-code" data-type-on="./&gt; construindo o que funciona"><span data-type-out></span><span class="cursor" aria-hidden="true">▍</span></div>
+          <div class="relative h-24 overflow-hidden">
+            <div class="brand-block absolute inset-0 origin-left bg-electric-600" aria-hidden="true"></div>
+            <p class="brand-block-text relative p-stack-sm type-title-md text-white">Bloco de marca</p>
+          </div>
+          <p class="type-body-sm text-fg-muted">Type-on: 40ms por caractere, cursor <span class="font-mono">▍</span> a cada 530ms. Bloco: cresce da esquerda com <span class="font-mono">ease-enter</span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3>Frames para motion graphics</h3>
+      <table class="ref-table">
+        <thead><tr><th scope="col">Duração</th><th scope="col">30 fps</th><th scope="col">60 fps</th></tr></thead>
+        <tbody>
+          <tr><td>80ms</td><td class="font-mono">2</td><td class="font-mono">5</td></tr>
+          <tr><td>150ms</td><td class="font-mono">5</td><td class="font-mono">9</td></tr>
+          <tr><td>240ms</td><td class="font-mono">7</td><td class="font-mono">14</td></tr>
+          <tr><td>400ms</td><td class="font-mono">12</td><td class="font-mono">24</td></tr>
+          <tr><td>530ms (cursor)</td><td class="font-mono">16</td><td class="font-mono">32</td></tr>
+          <tr><td>640ms</td><td class="font-mono">19</td><td class="font-mono">38</td></tr>
+        </tbody>
+      </table>
+      <p class="mt-stack-sm type-body-sm text-fg-muted">Papéis: <span class="font-mono">state-change</span> (fast + standard), <span class="font-mono">surface-enter</span> (base + enter), <span class="font-mono">surface-exit</span> (fast + exit), <span class="font-mono">page-transition</span> (slow + standard).</p>
+    </div>
+  </div>
+</section>
+
+<section id="grid" data-nav="Grid">
+  <header>
+    <p class="eyebrow">08 · Grid</p>
+    <h2>12 colunas em tudo</h2>
+    <p>Gutter de 16px até <span class="font-mono">md</span>, 24px a partir de <span class="font-mono">lg</span>. Breakpoints padrão do Tailwind: sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536.</p>
+  </header>
+  <div class="grid grid-cols-12 gap-gutter-mobile lg:gap-gutter" aria-hidden="true">
+    <div class="grid-col">1</div><div class="grid-col">2</div><div class="grid-col">3</div><div class="grid-col">4</div><div class="grid-col">5</div><div class="grid-col">6</div><div class="grid-col">7</div><div class="grid-col">8</div><div class="grid-col">9</div><div class="grid-col">10</div><div class="grid-col">11</div><div class="grid-col">12</div>
+  </div>
+  <div class="mt-stack-sm grid grid-cols-12 gap-gutter-mobile lg:gap-gutter" aria-hidden="true">
+    <div class="grid-span col-span-12 md:col-span-8">8</div><div class="grid-span col-span-12 md:col-span-4">4</div>
+    <div class="grid-span col-span-6 md:col-span-3">3</div><div class="grid-span col-span-6 md:col-span-3">3</div><div class="grid-span col-span-12 md:col-span-6">6</div>
+  </div>
+  <table class="ref-table mt-stack-xl max-w-text">
+    <thead><tr><th scope="col">Formato</th><th scope="col">Medidas</th></tr></thead>
+    <tbody>
+      <tr><td>Dashboard</td><td>sidebar 256px (64px recolhida), topbar 56px, conteúdo em 12 colunas</td></tr>
+      <tr><td>Slide</td><td>1920×1080, margens 96px / 80px, 12 colunas com gutter 32px</td></tr>
+      <tr><td>Social / motion</td><td>1080×1080, 1080×1350 e 1080×1920; área segura de 96px nas bordas (240px no topo e na base do 1080×1920)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="logo" data-nav="Logo">
+  <header>
+    <p class="eyebrow">09 · Logo</p>
+    <h2>Wordmark e símbolo <span class="font-mono">./&gt;</span></h2>
+    <p>O logo é um bloco reto azul. Respiro mínimo em volta igual à altura do <span class="font-mono">&gt;</span>; largura mínima de 96px para o wordmark e 24px para o símbolo. Só sobre white, carbon-900 ou electric-600.</p>
+  </header>
+  <div class="grid gap-stack-sm md:grid-cols-3">
+    <figure><div class="flex h-48 items-center justify-center rounded-lg border border-border bg-white"><img class="w-40" src="assets/logo/ltco-wordmark.svg" alt="Wordmark LTCO sobre branco"></div><figcaption class="mt-2 font-mono text-xs text-fg-muted">sobre white</figcaption></figure>
+    <figure><div class="flex h-48 items-center justify-center rounded-lg bg-carbon-900"><img class="w-40" src="assets/logo/ltco-wordmark.svg" alt="Wordmark LTCO sobre carbon-900"></div><figcaption class="mt-2 font-mono text-xs text-fg-muted">sobre carbon-900</figcaption></figure>
+    <figure><div class="flex h-48 items-center justify-center rounded-lg bg-electric-600"><img class="w-40" src="assets/logo/ltco-wordmark.svg" alt="Wordmark LTCO sobre electric-600"></div><figcaption class="mt-2 font-mono text-xs text-fg-muted">sobre electric-600 (o bloco se funde ao fundo)</figcaption></figure>
+  </div>
+  <div class="mt-stack-md grid gap-stack-sm md:grid-cols-3">
+    <figure>
+      <div class="flex h-48 items-center justify-center rounded-lg border border-border bg-bg-subtle">
+        <div class="logo-clearspace"><img class="w-40" src="assets/logo/ltco-wordmark.svg" alt="Wordmark LTCO com área de respiro marcada"></div>
+      </div>
+      <figcaption class="mt-2 font-mono text-xs text-fg-muted">respiro = altura do &gt;</figcaption>
+    </figure>
+    <figure>
+      <div class="flex h-48 items-center justify-center gap-stack-md rounded-lg border border-border bg-bg-subtle">
+        <img style="width: 96px" src="assets/logo/ltco-wordmark.svg" alt="Wordmark LTCO no tamanho mínimo, 96px">
+        <img style="width: 24px" src="assets/logo/ltco-symbol.svg" alt="Símbolo LTCO no tamanho mínimo, 24px">
+      </div>
+      <figcaption class="mt-2 font-mono text-xs text-fg-muted">mínimos · 96px · 24px</figcaption>
+    </figure>
+    <figure>
+      <div class="flex h-48 items-center justify-center rounded-lg border border-border bg-bg-subtle"><img class="w-28" src="assets/logo/ltco-symbol.svg" alt="Símbolo LTCO"></div>
+      <figcaption class="mt-2 font-mono text-xs text-fg-muted">símbolo · avatar, favicon, app</figcaption>
+    </figure>
+  </div>
+  <p class="mt-stack-md type-body-sm text-fg-muted">Arquivos: <a href="assets/logo/ltco-wordmark.svg">wordmark.svg</a>, <a href="assets/logo/ltco-symbol.svg">symbol.svg</a>, <a href="assets/logo/ltco-symbol-1200.png">symbol-1200.png</a>, <a href="assets/logo/ltco-icon.png">icon.png</a>.</p>
+</section>
+
+    </main>
+  </div>
+
+  <footer class="border-t border-border">
+    <div class="mx-auto flex max-w-wide flex-wrap items-center justify-between gap-4 px-gutter py-stack-lg type-body-sm text-fg-muted">
+      <p>LTCO Design System · gerado a partir do <a href="assets/ltco/DESIGN.md">DESIGN.md</a></p>
+      <p class="font-mono">IBM Plex Sans + IBM Plex Mono · Tailwind v4 · <a href="https://ltco.com.br" rel="external">ltco.com.br</a></p>
+    </div>
+  </footer>
+</body>
+</html>

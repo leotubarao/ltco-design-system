@@ -1,0 +1,115 @@
+/* Site de documentação do LTCO Design System (GitHub Pages). */
+@import "../dist/ltco.css";
+@source "../site-src";
+@source "./site.js";
+
+@layer base {
+  html { scroll-padding-top: 5rem; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+}
+
+@layer components {
+  .skip-link {
+    @apply absolute left-4 -top-16 z-50 rounded-md bg-primary px-4 py-2 type-label-md text-on-primary;
+    &:focus { @apply top-4; }
+  }
+
+  /* Navegação superior */
+  .nav-link {
+    @apply shrink-0 rounded-md px-3 py-1.5 type-label-md text-fg-muted transition-colors duration-fast ease-standard;
+    &:hover { @apply bg-bg-subtle text-fg; }
+    &[aria-current="page"] { @apply bg-bg-subtle text-fg; }
+  }
+
+  /* Seletor de tema */
+  .theme-toggle {
+    @apply flex shrink-0 rounded-md border border-border-strong p-0.5;
+    & button {
+      @apply rounded-sm px-2.5 py-1 font-mono text-xs text-fg-muted transition-colors duration-fast ease-standard;
+      &:hover { @apply text-fg; }
+      &[aria-pressed="true"] { @apply bg-primary text-on-primary; }
+    }
+  }
+
+  /* Sumário lateral */
+  .sidebar > nav {
+    @apply sticky top-14 max-h-[calc(100vh-3.5rem)] overflow-y-auto py-stack-lg pr-6 pl-gutter;
+  }
+  .toc { @apply mt-stack-sm space-y-0.5 border-l border-border; }
+  .toc-link {
+    @apply -ml-px block border-l-2 border-transparent py-1 pl-4 type-body-sm text-fg-muted transition-colors duration-fast ease-standard;
+    &:hover { @apply text-fg; }
+    &[aria-current="true"] { @apply border-primary text-fg; }
+  }
+
+  /* Conteúdo */
+  .doc > section { @apply border-b border-border py-section-sm; }
+  .doc > section:last-child { @apply border-b-0; }
+  .doc > section > header { @apply mb-stack-lg max-w-text; }
+  .doc > section > header > .eyebrow { @apply type-overline text-fg-brand; }
+  .doc > section > header > h2 { @apply mt-stack-xs type-headline-sm; }
+  .doc > section > header > p { @apply mt-stack-sm text-fg-muted; }
+  .doc h3 { @apply mb-stack-sm type-title-md; }
+  .doc :is(p, li, td, dd) a:not([class]) {
+    @apply text-link underline decoration-1 underline-offset-[3px];
+    &:hover { @apply decoration-2; }
+  }
+  footer a { @apply underline underline-offset-[3px]; }
+
+  /* Blocos de código */
+  .code {
+    @apply overflow-x-auto rounded-lg border border-border bg-inset p-stack-sm type-code text-fg;
+  }
+
+  /* Tabelas de referência */
+  .ref-table { @apply w-full border-collapse text-left type-body-sm; }
+  .ref-table th { @apply border-b border-border-strong py-2 pr-4 font-mono text-xs font-medium tracking-[0.08em] text-fg-muted uppercase; }
+  .ref-table td { @apply border-b border-border py-2.5 pr-4 align-top; }
+  .ref-table td:first-child { @apply font-mono whitespace-nowrap text-fg; }
+
+  /* Amostras de cor (montadas pelo site.js) */
+  .ramp { @apply grid grid-cols-3 gap-x-3 gap-y-stack-sm sm:grid-cols-4 md:grid-cols-6 xl:auto-cols-fr xl:grid-flow-col xl:grid-cols-none; }
+  .swatch-chip { @apply h-14 rounded-md border border-black/5 dark:border-white/10; }
+  .swatch-meta { @apply mt-2 font-mono text-xs leading-5 text-fg-muted; }
+  .swatch-meta b { @apply font-medium text-fg; }
+  .swatch-official { @apply ring-2 ring-ring ring-offset-2 ring-offset-bg; }
+
+  /* Espécime tipográfico */
+  .spec-row { @apply grid gap-1 border-b border-border py-stack-sm md:grid-cols-[13rem_minmax(0,1fr)] md:items-baseline md:gap-6; }
+  .spec-token { @apply font-mono text-sm text-fg; }
+  .spec-meta { @apply font-mono text-xs text-fg-muted; }
+  .spec-sample { @apply min-w-0 break-words; }
+
+  /* Grid */
+  .grid-col { @apply flex h-16 items-end justify-center rounded-xs bg-bg-subtle pb-1 font-mono text-xs text-fg-muted; }
+  .grid-span { @apply flex h-10 items-center rounded-xs border border-border-strong px-3 font-mono text-xs text-fg-muted; }
+
+  /* Logo: área de respiro */
+  .logo-clearspace { @apply relative p-[0.9rem] outline-1 outline-dashed outline-primary; }
+
+  /* Botão "Repetir" das demos */
+  .replay {
+    @apply rounded-md border border-border-strong px-3 py-1 type-label-sm text-fg-muted transition-colors duration-fast ease-standard;
+    &:hover { @apply bg-bg-subtle text-fg; }
+  }
+
+  /* Demonstrações de movimento */
+  .track { @apply relative h-8 rounded-md bg-bg-subtle; }
+  .track-dot { @apply absolute top-1 left-1 size-6 rounded-sm bg-primary; }
+  .is-playing .track-dot { animation: ltco-slide var(--duration-slower) var(--demo-ease, var(--ease-standard)) both; }
+  .duration-bar { @apply h-2 origin-left rounded-full bg-primary; }
+  .is-playing .duration-bar { animation: ltco-grow var(--demo-duration) var(--ease-standard) both; }
+  .cursor { @apply inline-block text-primary; animation: ltco-blink 1060ms steps(1) infinite; }
+  .is-playing .brand-dot { animation: ltco-fade var(--duration-base) var(--ease-enter) both; }
+  .is-playing .brand-slash { animation: ltco-slide-in var(--duration-slow) var(--ease-enter) 120ms both; }
+  .is-playing .brand-chevron { animation: ltco-snap var(--duration-slow) var(--ease-emphasized) 320ms both; }
+  .is-playing .brand-block { animation: ltco-grow var(--duration-slow) var(--ease-enter) both; }
+  .is-playing .brand-block-text { animation: ltco-fade var(--duration-base) var(--ease-enter) 280ms both; }
+}
+
+@keyframes ltco-slide { from { left: 0.25rem; } to { left: calc(100% - 1.75rem); } }
+@keyframes ltco-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes ltco-blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes ltco-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ltco-slide-in { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+@keyframes ltco-snap { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }

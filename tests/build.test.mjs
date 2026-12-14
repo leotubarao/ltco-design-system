@@ -92,7 +92,7 @@ test('buildTypeUtilities gera utilitários compostos type-*', () => {
 test('build gera o dist completo', async () => {
   rmSync(OUT, { recursive: true, force: true });
   await build({ designPath: 'DESIGN.md', outDir: OUT });
-  for (const f of ['tokens.json', 'theme.css', 'modes.css', 'base.css', 'fonts.css', 'ltco.css']) assert.ok(existsSync(join(OUT, f)), f);
+  for (const f of ['tokens.json', 'theme.css', 'modes.css', 'base.css', 'fonts.css', 'ltco.css', 'theme-init.js']) assert.ok(existsSync(join(OUT, f)), f);
   const fonts = readdirSync(join(OUT, 'fonts')).filter((f) => f.endsWith('.woff2'));
   assert.ok(fonts.length >= 18, `fontes: ${fonts.length}`);
   const dtcg = JSON.parse(readFileSync(join(OUT, 'tokens.json'), 'utf8'));

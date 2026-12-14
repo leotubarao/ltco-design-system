@@ -363,6 +363,39 @@ elevation:
   dark-shadow-sm: 0 1px 3px rgb(22 22 25 / 0.60), 0 1px 2px rgb(22 22 25 / 0.40)
   dark-shadow-md: 0 4px 12px -2px rgb(22 22 25 / 0.70), 0 2px 4px -2px rgb(22 22 25 / 0.50)
   dark-shadow-lg: 0 16px 32px -8px rgb(22 22 25 / 0.80), 0 4px 8px -4px rgb(22 22 25 / 0.60)
+components:
+  button-primary: { backgroundColor: "{colors.light-primary}", textColor: "{colors.light-on-primary}", typography: "{typography.label-md}", rounded: "{rounded.md}", height: 40px, padding: 16px }
+  button-primary-hover: { backgroundColor: "{colors.light-primary-hover}", textColor: "{colors.light-on-primary}" }
+  button-secondary: { backgroundColor: "{colors.light-bg-subtle}", textColor: "{colors.light-fg}", typography: "{typography.label-md}", rounded: "{rounded.md}", height: 40px, padding: 16px }
+  button-outline: { backgroundColor: "{colors.light-bg}", textColor: "{colors.light-fg}", typography: "{typography.label-md}", rounded: "{rounded.md}", height: 40px, padding: 16px }
+  button-ghost: { backgroundColor: "{colors.light-bg}", textColor: "{colors.light-fg-brand}", typography: "{typography.label-md}", rounded: "{rounded.md}", height: 40px, padding: 12px }
+  button-accent: { backgroundColor: "{colors.light-accent}", textColor: "{colors.light-on-accent}", typography: "{typography.label-md}", rounded: "{rounded.md}", height: 40px, padding: 16px }
+  button-danger: { backgroundColor: "{colors.light-danger-solid}", textColor: "{colors.light-on-danger}", typography: "{typography.label-md}", rounded: "{rounded.md}", height: 40px, padding: 16px }
+  button-sm: { typography: "{typography.label-sm}", height: 32px, padding: 12px }
+  button-lg: { typography: "{typography.body-md}", height: 48px, padding: 20px }
+  input: { backgroundColor: "{colors.light-bg}", textColor: "{colors.light-fg}", typography: "{typography.body-md}", rounded: "{rounded.md}", height: 40px, padding: 12px }
+  input-error: { backgroundColor: "{colors.light-bg}", textColor: "{colors.light-danger-fg}" }
+  checkbox: { backgroundColor: "{colors.light-primary}", textColor: "{colors.light-on-primary}", rounded: "{rounded.sm}", size: 18px }
+  switch: { backgroundColor: "{colors.light-primary}", textColor: "{colors.light-on-primary}", rounded: "{rounded.full}", width: 36px, height: 20px }
+  badge: { backgroundColor: "{colors.light-bg-subtle}", textColor: "{colors.light-fg}", typography: "{typography.label-sm}", rounded: "{rounded.full}", height: 22px, padding: 8px }
+  alert-success: { backgroundColor: "{colors.light-success-bg}", textColor: "{colors.light-success-fg}", typography: "{typography.body-sm}", rounded: "{rounded.lg}", padding: 16px }
+  alert-warning: { backgroundColor: "{colors.light-warning-bg}", textColor: "{colors.light-warning-fg}", typography: "{typography.body-sm}", rounded: "{rounded.lg}", padding: 16px }
+  alert-danger: { backgroundColor: "{colors.light-danger-bg}", textColor: "{colors.light-danger-fg}", typography: "{typography.body-sm}", rounded: "{rounded.lg}", padding: 16px }
+  alert-info: { backgroundColor: "{colors.light-info-bg}", textColor: "{colors.light-info-fg}", typography: "{typography.body-sm}", rounded: "{rounded.lg}", padding: 16px }
+  toast: { backgroundColor: "{colors.light-surface-raised}", textColor: "{colors.light-fg}", typography: "{typography.body-sm}", rounded: "{rounded.xl}", padding: 16px, width: 360px }
+  card: { backgroundColor: "{colors.light-surface}", textColor: "{colors.light-fg}", rounded: "{rounded.lg}", padding: 24px }
+  tabs: { backgroundColor: "{colors.light-bg}", textColor: "{colors.light-fg-muted}", typography: "{typography.label-md}", height: 40px }
+  nav-top: { backgroundColor: "{colors.light-bg}", textColor: "{colors.light-fg}", typography: "{typography.label-md}", height: 56px }
+  nav-sidebar: { backgroundColor: "{colors.light-bg-subtle}", textColor: "{colors.light-fg-muted}", typography: "{typography.label-md}", width: 256px }
+  table-header: { backgroundColor: "{colors.light-bg-subtle}", textColor: "{colors.light-fg-muted}", typography: "{typography.label-sm}", height: 40px, padding: 12px }
+  table-row: { backgroundColor: "{colors.light-surface}", textColor: "{colors.light-fg}", typography: "{typography.body-sm}", height: 48px, padding: 12px }
+  dialog: { backgroundColor: "{colors.light-surface-raised}", textColor: "{colors.light-fg}", rounded: "{rounded.xl}", padding: 24px, width: 480px }
+  menu: { backgroundColor: "{colors.light-surface-raised}", textColor: "{colors.light-fg}", typography: "{typography.body-sm}", rounded: "{rounded.lg}", padding: 4px }
+  tooltip: { backgroundColor: "{colors.light-fg}", textColor: "{colors.light-bg}", typography: "{typography.label-sm}", rounded: "{rounded.sm}", padding: 8px }
+  avatar: { backgroundColor: "{colors.light-primary}", textColor: "{colors.light-on-primary}", typography: "{typography.label-md}", rounded: "{rounded.full}", size: 40px }
+  kpi: { backgroundColor: "{colors.light-surface}", textColor: "{colors.light-fg}", typography: "{typography.data-lg}", rounded: "{rounded.lg}", padding: 24px }
+  code-block: { backgroundColor: "{colors.light-inset}", textColor: "{colors.light-fg}", typography: "{typography.code}", rounded: "{rounded.lg}", padding: 16px }
+  slide: { backgroundColor: "{colors.theme-electric-bg}", textColor: "{colors.theme-electric-fg}", typography: "{typography.slide-title}", rounded: "{rounded.none}", width: 1920px, height: 1080px }
 ---
 
 ## Overview
@@ -633,3 +666,60 @@ Movimento explica mudança de estado — nunca decora. Durações curtas, curvas
 - **Mono para metadados.** Datas, versões, stack e categorias aparecem em `overline` ou `label-sm font-mono`.
 - **Erros que ajudam.** Diga o que aconteceu e o que fazer: "O e-mail precisa de um @. Ex.: nome@empresa.com".
 - **Sem promessas vagas.** Nada de "soluções inovadoras" ou "experiências incríveis"; mostre o trabalho.
+
+## Components
+
+Os tokens de `components` descrevem o tema light: cada referência `light-<papel>` vira o papel equivalente no tema ativo (`bg-<papel>`, `text-<papel>`…), então o mesmo HTML funciona em light, dark, `.theme-electric` e `.theme-signal`. As receitas completas (HTML + classes Tailwind) estão no site de documentação. Ícones: **Lucide**, traço 1.5, 16–20px em controles.
+
+Todo componente interativo tem os estados **hover** (`state-change`), **focus-visible** (contorno de 2px em `ring`, offset de 2px), **disabled** (opacidade 50%, sem hover, `cursor-not-allowed`) e, quando couber, **loading** e **erro**.
+
+**Ação**
+
+- **Botão** — altura 40px (`button-sm` 32px, `button-lg` 48px), `rounded-md`, `type-label-md`. Variantes: `primary` (uma por tela, a ação principal), `secondary` (`bg-subtle`), `outline` (`border-strong`), `ghost` (texto `fg-brand`, sem fundo), `accent` (amarelo — destaque pontual, nunca ação destrutiva) e `danger`. Só ícone: quadrado com `aria-label`. Loading: spinner no lugar do ícone, largura mantida, `aria-busy="true"`.
+- **Link** — `text-link`, sublinhado no hover e sempre em texto corrido.
+
+**Formulário**
+
+- **Field** — label (`type-label-md`) acima do campo; ajuda em `type-body-sm text-fg-muted` abaixo; erro em `text-danger-fg` com ícone, ligado por `aria-describedby`.
+- **Input / textarea / select** — fundo `bg`, borda `border-strong`, `rounded-md`, altura 40px; foco troca a borda por `ring`; erro troca por `danger-solid`.
+- **Checkbox / radio** — 18px, marcado em `primary`. **Switch** — 36×20px, `role="switch"`, trilho `border-strong` → `primary`.
+
+**Feedback**
+
+- **Badge / tag** — pill `type-label-sm`; status usa `-bg`/`-fg` e sempre traz texto. Tags de metadados podem usar `font-mono`.
+- **Alert / callout** — `rounded-lg`, fundo `-bg`, borda `-border`, título e texto em `-fg`, ícone do status.
+- **Toast** — `surface-raised` + `shadow-lg`, 360px, canto inferior direito, entra com `surface-enter`; some sozinho em 5s, exceto erros.
+- **Progress, skeleton e empty state** — progress em `primary` sobre `bg-subtle`; skeleton em `bg-subtle` com pulso (desligado em reduced-motion); empty state com ícone, título, uma frase e uma ação.
+
+**Estrutura e navegação**
+
+- **Card** — `surface`, borda `border`, `rounded-lg`, padding 24px; interativo ganha `shadow-sm` no hover.
+- **Tabs** — sublinhado de 2px em `primary` na aba ativa; `role="tablist"`, setas navegam.
+- **Top nav** — 56px, `bg` com borda inferior; item ativo em `fg`, demais em `fg-muted`. **Sidebar** — 256px (64px recolhida), `bg-subtle`; item ativo com fundo `surface` e barra de 2px em `primary`.
+- **Breadcrumb e paginação** — `type-label-md`, separador `/` em Mono.
+- **Tabela** — cabeçalho `bg-subtle` com `type-label-sm` Mono em caixa alta; linhas de 48px com divisória `border`; números alinhados à direita com `tabular-nums`.
+- **Dialog** — `<dialog>` nativo, `surface-raised`, `rounded-xl`, `shadow-lg`, 480px; fecha com Esc e devolve o foco. **Menu** — `surface-raised`, `rounded-lg`, `shadow-md`, `aria-expanded` no gatilho. **Tooltip** — invertido (`fg` como fundo), `type-label-sm`, aparece após 400ms.
+- **Avatar** — circular, iniciais em `type-label-md` sobre `primary`, ou foto.
+
+**Dados e mídia**
+
+- **KPI** — rótulo `overline`, valor `type-data-lg` (ou `data-xl` em destaque), variação com ícone e cor de status.
+- **Gráficos** — moldura `card`, título `title-md`, legenda acima, paleta `chart-1…8` (ver *Colors*).
+- **Code block** — `inset`, `type-code`, `rounded-lg`, botão de copiar.
+- **Slide** — 1920×1080; capa em `.theme-electric`, seções em `.theme-signal`, conteúdo em `light`/`dark`; margens e grid em *Layout*.
+- **Logo** — área de respiro igual à altura do `>`; tamanho mínimo de 96px de largura (wordmark) e 24px (símbolo); só sobre white, carbon-900 ou electric-600.
+
+## Do's and Don'ts
+
+- **Faça:** use `primary` para uma única ação principal por tela.
+- **Faça:** use papéis (`bg-surface`, `text-fg-muted`) nos componentes; passos de rampa só em ilustração, gráficos e motion.
+- **Faça:** mantenha texto ≥ 4.5:1 e elementos de interface ≥ 3:1 — o build confere.
+- **Faça:** use Mono para números comparáveis, metadados e código; Sans para o resto.
+- **Faça:** escolha borda antes de sombra; reserve o `glow` ao bloco de marca.
+- **Não faça:** amarelo (`signal-300`) como texto, ícone ou linha sobre fundo claro — 1.26:1.
+- **Não faça:** azul oficial (`electric-600`) como texto ou foco sobre fundo escuro — 1.80:1; no dark use `link`/`ring`.
+- **Não faça:** gradientes decorativos, glassmorphism, sombras pesadas ou cantos muito arredondados.
+- **Não faça:** várias cores de destaque na mesma tela — o azul é a marca, o amarelo é o sinal, o resto é apoio.
+- **Não faça:** usar `warning` (laranja) como destaque de marca, nem o amarelo como alerta.
+- **Não faça:** fontes além de IBM Plex Sans e IBM Plex Mono.
+- **Não faça:** status só com cor — sempre ícone e rótulo.

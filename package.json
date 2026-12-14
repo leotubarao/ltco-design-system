@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test \"tests/**/*.test.mjs\"",
-    "lint": "node scripts/lint.mjs"
+    "lint": "node scripts/lint.mjs",
+    "palette": "node scripts/palette.mjs"
   },
   "devDependencies": {
     "@google/design.md": "0.4.0",

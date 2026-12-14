@@ -282,6 +282,87 @@ colors:
   theme-signal-info-border: "{colors.electric-200}"
   theme-signal-info-solid: "{colors.electric-600}"
   theme-signal-on-info: "{colors.white}"
+typography:
+  display-2xl: { fontFamily: IBM Plex Sans, fontSize: 6rem, fontWeight: 600, lineHeight: 6.5rem, letterSpacing: -0.03em }
+  display-xl: { fontFamily: IBM Plex Sans, fontSize: 4.5rem, fontWeight: 600, lineHeight: 5rem, letterSpacing: -0.03em }
+  display-lg: { fontFamily: IBM Plex Sans, fontSize: 3.75rem, fontWeight: 600, lineHeight: 4.25rem, letterSpacing: -0.025em }
+  display-mono: { fontFamily: IBM Plex Mono, fontSize: 3.75rem, fontWeight: 700, lineHeight: 4.25rem, letterSpacing: -0.02em }
+  headline-lg: { fontFamily: IBM Plex Sans, fontSize: 3rem, fontWeight: 600, lineHeight: 3.5rem, letterSpacing: -0.02em }
+  headline-md: { fontFamily: IBM Plex Sans, fontSize: 2.25rem, fontWeight: 600, lineHeight: 2.75rem, letterSpacing: -0.02em }
+  headline-sm: { fontFamily: IBM Plex Sans, fontSize: 1.875rem, fontWeight: 600, lineHeight: 2.375rem, letterSpacing: -0.015em }
+  title-lg: { fontFamily: IBM Plex Sans, fontSize: 1.5rem, fontWeight: 600, lineHeight: 2rem, letterSpacing: -0.01em }
+  title-md: { fontFamily: IBM Plex Sans, fontSize: 1.25rem, fontWeight: 600, lineHeight: 1.75rem, letterSpacing: -0.01em }
+  body-lg: { fontFamily: IBM Plex Sans, fontSize: 1.125rem, fontWeight: 400, lineHeight: 1.75rem, letterSpacing: 0em }
+  body-md: { fontFamily: IBM Plex Sans, fontSize: 1rem, fontWeight: 400, lineHeight: 1.5rem, letterSpacing: 0em }
+  body-sm: { fontFamily: IBM Plex Sans, fontSize: 0.875rem, fontWeight: 400, lineHeight: 1.25rem, letterSpacing: 0em }
+  label-md: { fontFamily: IBM Plex Sans, fontSize: 0.875rem, fontWeight: 500, lineHeight: 1.25rem, letterSpacing: 0em }
+  label-sm: { fontFamily: IBM Plex Sans, fontSize: 0.75rem, fontWeight: 500, lineHeight: 1rem, letterSpacing: 0.01em }
+  overline: { fontFamily: IBM Plex Mono, fontSize: 0.75rem, fontWeight: 500, lineHeight: 1rem, letterSpacing: 0.08em }
+  code: { fontFamily: IBM Plex Mono, fontSize: 0.875rem, fontWeight: 400, lineHeight: 1.375rem, letterSpacing: 0em }
+  data-xl: { fontFamily: IBM Plex Mono, fontSize: 3rem, fontWeight: 500, lineHeight: 3.25rem, letterSpacing: -0.02em, fontFeature: '"tnum"' }
+  data-lg: { fontFamily: IBM Plex Mono, fontSize: 1.875rem, fontWeight: 500, lineHeight: 2.25rem, letterSpacing: -0.01em, fontFeature: '"tnum"' }
+  data-md: { fontFamily: IBM Plex Mono, fontSize: 1.25rem, fontWeight: 500, lineHeight: 1.75rem, letterSpacing: 0em, fontFeature: '"tnum"' }
+  slide-title: { fontFamily: IBM Plex Sans, fontSize: 6rem, fontWeight: 600, lineHeight: 6.5rem, letterSpacing: -0.03em }
+  slide-heading: { fontFamily: IBM Plex Sans, fontSize: 4rem, fontWeight: 600, lineHeight: 4.5rem, letterSpacing: -0.02em }
+  slide-body: { fontFamily: IBM Plex Sans, fontSize: 2rem, fontWeight: 400, lineHeight: 2.75rem, letterSpacing: 0em }
+  slide-caption: { fontFamily: IBM Plex Sans, fontSize: 1.5rem, fontWeight: 400, lineHeight: 2rem, letterSpacing: 0em }
+rounded:
+  none: 0px
+  xs: 2px
+  sm: 4px
+  md: 6px
+  lg: 8px
+  xl: 12px
+  2xl: 16px
+  full: 9999px
+spacing:
+  gutter-mobile: 16px
+  gutter: 24px
+  section-sm: 64px
+  section-md: 96px
+  section-lg: 128px
+  stack-xs: 8px
+  stack-sm: 16px
+  stack-md: 24px
+  stack-lg: 40px
+  stack-xl: 64px
+  container-prose: 720px
+  container-content: 1280px
+  container-wide: 1440px
+  sidebar: 256px
+  sidebar-collapsed: 64px
+  topbar: 56px
+  slide-margin-x: 96px
+  slide-margin-y: 80px
+  slide-gutter: 32px
+# Chaves próprias da LTCO (o CLI 0.4.0 ignora; o build lê): duration, easing, motion, elevation
+duration:
+  instant: 80ms
+  fast: 150ms
+  base: 240ms
+  slow: 400ms
+  slower: 640ms
+  cursor-blink: 530ms
+easing:
+  standard: cubic-bezier(0.2, 0, 0, 1)
+  enter: cubic-bezier(0, 0, 0, 1)
+  exit: cubic-bezier(0.3, 0, 1, 1)
+  emphasized: cubic-bezier(0.2, 0, 0, 1.2)
+motion:
+  state-change: { duration: "{duration.fast}", delay: 0ms, timingFunction: "{easing.standard}" }
+  surface-enter: { duration: "{duration.base}", delay: 0ms, timingFunction: "{easing.enter}" }
+  surface-exit: { duration: "{duration.fast}", delay: 0ms, timingFunction: "{easing.exit}" }
+  page-transition: { duration: "{duration.slow}", delay: 0ms, timingFunction: "{easing.standard}" }
+elevation:
+  glow: 0 15px 26px -6px rgb(24 24 232 / 0.45)
+  light-shadow-xs: 0 1px 2px rgb(22 22 25 / 0.06)
+  light-shadow-sm: 0 1px 3px rgb(22 22 25 / 0.08), 0 1px 2px rgb(22 22 25 / 0.04)
+  light-shadow-md: 0 4px 12px -2px rgb(22 22 25 / 0.10), 0 2px 4px -2px rgb(22 22 25 / 0.06)
+  light-shadow-lg: 0 16px 32px -8px rgb(22 22 25 / 0.16), 0 4px 8px -4px rgb(22 22 25 / 0.08)
+  dark-shadow-xs: 0 1px 2px rgb(22 22 25 / 0.50)
+  dark-shadow-sm: 0 1px 3px rgb(22 22 25 / 0.60), 0 1px 2px rgb(22 22 25 / 0.40)
+  dark-shadow-md: 0 4px 12px -2px rgb(22 22 25 / 0.70), 0 2px 4px -2px rgb(22 22 25 / 0.50)
+  dark-shadow-lg: 0 16px 32px -8px rgb(22 22 25 / 0.80), 0 4px 8px -4px rgb(22 22 25 / 0.60)
 ---
 
 ## Overview
@@ -426,3 +507,129 @@ Resultado do validador (`validate_palette.js`, 2026-12-14): **todas as checagens
   })();
 </script>
 ```
+
+## Typography
+
+Duas famílias, nenhuma outra: **IBM Plex Sans** e **IBM Plex Mono** (licença OFL, auto-hospedadas em `dist/fonts/`, subsets latin e latin-ext).
+
+| Família | Pesos | Papel |
+|---|---|---|
+| `font-sans` — IBM Plex Sans | 400, 400 itálico, 500, 600, 700 | tudo o que se lê: títulos, texto, interface |
+| `font-mono` — IBM Plex Mono | 400, 500, 600, 700 | a assinatura técnica: eyebrows, rótulos de dados, números de KPI, código, metadados (datas, tags, versões) e frases de impacto ocasionais que ecoam o logo |
+
+Cada token vira um utilitário composto `type-<token>` (família, tamanho, entrelinha, tracking e peso de uma vez). A escala padrão do Tailwind (`text-xs` … `text-9xl`) continua disponível, mas os papéis abaixo são o caminho recomendado.
+
+| Grupo | Tokens (tamanho / entrelinha) | Família e peso |
+|---|---|---|
+| Display | `display-2xl` 96/104 · `display-xl` 72/80 · `display-lg` 60/68 | Sans 600, tracking −0.03 a −0.025em |
+| Display mono | `display-mono` 60/68 | Mono 700 — uso raro, para frases que ecoam o `ltco./>` |
+| Headline | `headline-lg` 48/56 · `headline-md` 36/44 · `headline-sm` 30/38 | Sans 600, tracking negativo |
+| Title | `title-lg` 24/32 · `title-md` 20/28 | Sans 600 |
+| Body | `body-lg` 18/28 · `body-md` 16/24 · `body-sm` 14/20 | Sans 400 |
+| Label | `label-md` 14/20 · `label-sm` 12/16 | Sans 500 |
+| Overline | `overline` 12/16 | Mono 500, caixa alta, tracking +0.08em |
+| Code | `code` 14/22 | Mono 400 |
+| Data | `data-xl` 48/52 · `data-lg` 30/36 · `data-md` 20/28 | Mono 500, números tabulares (`tnum`) |
+| Slides (1920×1080) | `slide-title` 96 · `slide-heading` 64 · `slide-body` 32 · `slide-caption` 24 | Sans 600 / 400 |
+
+**Regras**
+
+- Um título por bloco; no máximo três tamanhos de texto por tela.
+- Números que se comparam (tabelas, KPIs, eixos) sempre com `tnum` — use `type-data-*` ou `tabular-nums`.
+- Mono nunca em parágrafos longos.
+- Texto corrido com largura máxima de `container-prose` (720px, ~70 caracteres).
+
+## Layout
+
+**Base de espaçamento:** a do Tailwind, `--spacing: 0.25rem` (4px). A escala numérica (`p-4`, `gap-6`…) não é redefinida; o YAML guarda só espaçamentos semânticos, disponíveis como utilitários (`p-gutter`, `py-section-md`, `gap-stack-sm`).
+
+| Token | Valor | Uso |
+|---|---|---|
+| `gutter-mobile` / `gutter` | 16 / 24px | margens laterais e espaço entre colunas |
+| `section-sm` / `section-md` / `section-lg` | 64 / 96 / 128px | respiro vertical entre seções |
+| `stack-xs` … `stack-xl` | 8 · 16 · 24 · 40 · 64px | ritmo vertical dentro de um bloco |
+
+**Containers:** `max-w-prose` 720px · `max-w-content` 1280px · `max-w-wide` 1440px. **Breakpoints:** os padrões do Tailwind (`sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536).
+
+**Grid:** 12 colunas; gutter 16px até `md`, 24px a partir de `lg`.
+
+**Formatos**
+
+| Formato | Medidas |
+|---|---|
+| Dashboard | sidebar 256px (64px recolhida), topbar 56px, conteúdo em grid de 12 colunas |
+| Slide | 1920×1080, margens 96px (horizontal) / 80px (vertical), 12 colunas com gutter 32px |
+| Social / motion | 1080×1080, 1080×1350 e 1080×1920; área segura de 96px nas bordas e 240px no topo e na base do 1080×1920 |
+
+## Elevation & Depth
+
+**Borda antes de sombra.** A hierarquia vem primeiro da superfície (`bg` → `surface` → `surface-raised`) e da borda `border`; a sombra entra só quando algo flutua sobre o conteúdo.
+
+| Token | Uso |
+|---|---|
+| `shadow-xs` | botões e campos em repouso, quando precisam de relevo |
+| `shadow-sm` | cards interativos no hover |
+| `shadow-md` | menus, dropdowns, tooltips |
+| `shadow-lg` | modais e toasts |
+| `shadow-glow` | **assinatura** — `0 15px 26px -6px rgb(24 24 232 / .45)`, o brilho do site original |
+
+As sombras usam a cor do Graphite Ink; no dark o alfa é maior, mas a profundidade vem principalmente da superfície mais clara. O **glow** é reservado ao bloco de marca e, no máximo, a um CTA de destaque por tela.
+
+## Shapes
+
+Meio-termo entre o logo de cantos retos e o esboço arredondado: **controles levemente arredondados, blocos de marca retos.**
+
+| Token | Valor | Uso |
+|---|---|---|
+| `rounded-none` | 0 | logo, blocos de marca, faixas de slide |
+| `rounded-xs` | 2px | tags pequenas, marcações |
+| `rounded-sm` | 4px | checkbox, tooltip |
+| `rounded-md` | 6px | **botões e campos (padrão)** |
+| `rounded-lg` | 8px | cards, menus |
+| `rounded-xl` | 12px | modais, cards grandes |
+| `rounded-2xl` | 16px | painéis de destaque |
+| `rounded-full` | 9999px | pills, avatares, switch |
+
+Não misture cantos retos e arredondados no mesmo componente; um bloco de marca reto pode conviver com cards arredondados na mesma tela.
+
+## Motion & Micro-interaction
+
+Movimento explica mudança de estado — nunca decora. Durações curtas, curvas que desaceleram no fim.
+
+| Token | Valor |
+|---|---|
+| `duration-instant` / `fast` / `base` / `slow` / `slower` | 80 / 150 / 240 / 400 / 640ms |
+| `ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` |
+| `ease-enter` | `cubic-bezier(0, 0, 0, 1)` |
+| `ease-exit` | `cubic-bezier(0.3, 0, 1, 1)` |
+| `ease-emphasized` | `cubic-bezier(0.2, 0, 0, 1.2)` — snap leve |
+
+**Papéis:** `state-change` (hover, toggle; fast + standard) · `surface-enter` (menus, modais, toasts entrando; base + enter) · `surface-exit` (saindo; fast + exit) · `page-transition` (troca de página ou slide; slow + standard).
+
+**Motion graphics** — equivalência em frames:
+
+| Duração | 30 fps | 60 fps |
+|---|---|---|
+| 80ms | 2 | 5 |
+| 150ms | 5 | 9 |
+| 240ms | 7 | 14 |
+| 400ms | 12 | 24 |
+| 530ms (cursor) | 16 | 32 |
+| 640ms | 19 | 38 |
+
+**Movimentos de marca**
+
+- *Type-on:* texto em Plex Mono surgindo caractere a caractere (≈ 40ms por caractere), com cursor `▍` piscando a cada 530ms.
+- *Entrada do `./>`:* o ponto aparece, a barra desliza da esquerda e o `>` encaixa com `ease-emphasized`.
+- *Bloco de marca:* o retângulo azul cresce da esquerda (`ease-enter`), o texto entra em seguida.
+
+**Acessibilidade:** com `prefers-reduced-motion: reduce`, animações e transições são zeradas pelo CSS base; movimentos de marca viram corte seco ou fade de 80ms.
+
+## Voice & Content Strategy
+
+- **Português direto.** Frases curtas, voz ativa, sem jargão — técnico quando precisa, nunca para impressionar.
+- **Números concretos em vez de adjetivos.** "Carrega em 0,8s" vence "ultrarrápido".
+- **Verbo no botão.** "Enviar proposta", "Ver projeto" — nunca "Clique aqui" ou "Saiba mais" sozinho.
+- **Mono para metadados.** Datas, versões, stack e categorias aparecem em `overline` ou `label-sm font-mono`.
+- **Erros que ajudam.** Diga o que aconteceu e o que fazer: "O e-mail precisa de um @. Ex.: nome@empresa.com".
+- **Sem promessas vagas.** Nada de "soluções inovadoras" ou "experiências incríveis"; mostre o trabalho.

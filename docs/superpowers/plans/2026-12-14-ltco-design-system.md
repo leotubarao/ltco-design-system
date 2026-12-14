@@ -11,7 +11,7 @@
   - leem o mesmo YAML e completam o que o CLI não gera: line-height, papéis light/dark/temas, sombras, movimento e utilitários de tipografia;
   - verificam o contraste;
   - escrevem `dist/` de forma atômica.
-- **Showcase:** um HTML compilado com o próprio `dist/ltco.css`, testado com Playwright + axe.
+- **Site:** um site estático multipágina em `site/`, pronto para o GitHub Pages. É montado a partir de `site-src/`, usa o próprio `dist/ltco.css` e é testado com Playwright + axe.
 
 **Tech Stack:**
 - Node 24 (ESM), com `node:test` para testes;
@@ -53,7 +53,7 @@
 - Push só quando o usuário pedir.
 
 **Artefatos**
-- `dist/` e `showcase/showcase.build.css` são versionados.
+- `dist/` e `site/` são versionados. `site/` é a raiz do GitHub Pages: todos os links são relativos, porque o site roda em `/<repo>/`.
 
 ## Review Focus
 
@@ -90,8 +90,13 @@ src/base.css                      @font-face, variant dark, base, reduced-motion
 src/theme-init.js                 window.ltcoTheme (escrito à mão)
 dist/                             gerado: tokens.json, theme.css, modes.css, base.css, ltco.css, theme-init.js, fonts/
 assets/logo/                      ltco-wordmark.svg, ltco-symbol.svg, ltco-symbol-1200.png, ltco-icon.png
-showcase/index.html · showcase.css · showcase.js · showcase.build.css (gerado)
-scripts/snap.mjs                  Playwright + axe sobre o showcase
+site-src/layout.html              layout compartilhado ({{title}}, {{nav}}, {{toc}}, {{content}})
+site-src/pages/*.html             index, fundamentos, componentes, dados, slides
+src/site.css · src/site.js        entrada Tailwind do site · JS do site (tema, amostras, gráficos, slides, demos)
+scripts/build-site.mjs            buildSite(): monta site/ (páginas + assets) e compila o CSS
+site/                             GERADO e versionado: raiz do GitHub Pages
+.github/workflows/pages.yml       publica site/ no GitHub Pages a cada push em master
+scripts/snap.mjs                  Playwright + axe sobre as páginas de site/
 tests/*.test.mjs · tests/fixtures/*.md · tests/ui/sections.mjs
 README.md
 ```
@@ -505,67 +510,100 @@ Desvio consciente da spec §6.1: as fontes ficam em `dist/fonts/`, e não em `fo
 
 ---
 
-### Task 9: Showcase — estrutura, harness de UI e fundamentos
+### Task 9: Site — gerador, harness de UI e fundamentos
+
+**Ruling (pedido do usuário em 2026-12-14):** o showcase deixa de ser um único `showcase/index.html` e vira um site estático multipágina para o GitHub Pages. A spec §6.13 (navegação lateral, toggle de tema, amostras com hex/token/contraste) continua valendo em cada página.
 
 **Files:**
 - Create:
-  - `showcase/index.html`, `showcase/showcase.css` (`@import "../dist/ltco.css"; @source "./";`), `showcase/showcase.js`, `showcase/showcase.build.css`;
-  - `scripts/snap.mjs`, `tests/ui/sections.mjs`;
+  - `scripts/build-site.mjs`;
+  - `site-src/layout.html`, `site-src/pages/index.html`, `site-src/pages/fundamentos.html`;
+  - `src/site.css` (`@import "../site/assets/ltco/ltco.css"; @source "../site-src"; @source "./site.js";`);
+  - `src/site.js`, `scripts/snap.mjs`, `tests/ui/sections.mjs`;
+  - `tests/build-site.test.mjs`, `tests/fixtures/site-src/` (layout + 2 páginas mínimas);
   - `assets/logo/`, com:
     - `ltco-wordmark.svg` (de https://ltco.com.br/assets/ltco.svg);
     - `ltco-symbol.svg`, `ltco-symbol-1200.png` e `ltco-icon.png`, todos de `/mnt/c/Users/muril_/Documents/LTCO/`. Abra os PNGs para conferir antes.
 
   Os arquivos de logo ficam intactos (spec §9).
-- Modify: `package.json`, com os scripts `dev` (tailwind `--watch`) e `test:ui: node scripts/snap.mjs`, e `build:showcase` incluído em `build`.
+- Modify: `package.json`, com os scripts:
+  - `build: node scripts/build.mjs && node scripts/build-site.mjs`;
+  - `dev: node scripts/build-site.mjs && tailwindcss -i src/site.css -o site/assets/site.css --watch`;
+  - `test:ui: node scripts/snap.mjs`.
 
 **Interfaces:**
-- Consumes: `dist/ltco.css`, `dist/theme-init.js`, os utilitários `type-*`, papéis `bg-*`/`text-*` e as classes de tema.
+- Consumes: `dist/*`, os utilitários `type-*`, os papéis e as classes de tema.
 - Produces:
-  - **`tests/ui/sections.mjs`:** `export const SECTIONS = [...]`, a lista de `id`s de `<section>` que precisam existir. Cada task de showcase acrescenta os seus.
-  - **`snap.mjs`**, que para `mode` em `['light','dark']`:
-    - abre `file://…/showcase/index.html` no Chromium do Playwright;
+  - **`PAGES`**, exportado de `build-site.mjs`: `[{file:'index.html',label:'Visão geral'},{file:'fundamentos.html',label:'Fundamentos'},{file:'componentes.html',label:'Componentes'},{file:'dados.html',label:'Dados e gráficos'},{file:'slides.html',label:'Slides'}]`. Só entram páginas que existem em `pages/`.
+  - **`buildSite({ distDir='dist', srcDir='site-src', outDir='site', compileCss=true } = {}): Promise<{ pages: string[] }>`**
+    1. Copia `dist/**` para `site/assets/ltco/`, `DESIGN.md` para `site/assets/ltco/DESIGN.md`, `assets/logo/*` para `site/assets/logo/` e `src/site.js` para `site/assets/site.js`.
+    2. Para cada `pages/<f>.html`, cuja primeira linha é `<!-- title: … -->`, renderiza o layout:
+       - `{{title}}`;
+       - `{{nav}}`: links de `PAGES`, com `aria-current="page"` na página ativa;
+       - `{{toc}}`: lista de âncoras gerada das tags `<section id="…" data-nav="Rótulo">` da página;
+       - `{{content}}`.
+    3. Escreve `site/.nojekyll`.
+    4. Se `compileCss`, roda `tailwindcss -i src/site.css -o site/assets/site.css --minify`.
+  - **Layout:**
+    - O `<head>` carrega `assets/ltco/theme-init.js` antes de `assets/site.css`.
+    - A topbar tem o wordmark, o `{{nav}}` e o toggle light/dark/auto.
+    - A sidebar tem o `{{toc}}`.
+    - Todos os `href`/`src` são relativos.
+  - **`tests/ui/sections.mjs`:** `export const PAGE_SECTIONS = { 'index.html': [...], 'fundamentos.html': [...], … }`. Cada task de site acrescenta os seus ids.
+  - **`snap.mjs`:** para cada página de `PAGE_SECTIONS` e cada `mode` em `['light','dark']`:
+    - abre `file://…/site/<página>` no Chromium do Playwright;
     - grava `ltco-theme=<mode>` e recarrega;
-    - falha se houver erro de console;
-    - falha se algum id de `SECTIONS` faltar;
+    - falha com erro de console ou id ausente;
     - roda o axe (`withTags(['wcag2a','wcag2aa'])`) e falha com qualquer violação;
-    - salva `.snaps/<mode>.png` (página inteira).
-  - Também verifica o **RF5**: dentro de `[data-test="nested-themes"]` (`.dark` > `.theme-electric` > `.theme-signal` > `p.text-fg[data-test="nested-fg"]`), a cor computada é `rgb(32, 32, 39)`.
-  - **`showcase.js`:**
-    - liga o toggle de tema (`ltcoTheme.set`);
-    - monta as amostras de cor lendo `getComputedStyle(documentElement).getPropertyValue('--color-<ramp>-<step>')` para todas as rampas, mostrando token, hex e contraste contra white e carbon-900.
+    - salva `.snaps/<página>-<mode>.png`.
+  - Também verifica o **RF5** em `fundamentos.html`: dentro de `[data-test="nested-themes"]` (`.dark` > `.theme-electric` > `.theme-signal` > `p.text-fg[data-test="nested-fg"]`), a cor computada é `rgb(32, 32, 39)`.
+  - **`site.js`:**
+    - liga o toggle (`ltcoTheme.set`);
+    - monta as amostras de cor lendo `getComputedStyle(documentElement).getPropertyValue('--color-<ramp>-<step>')`, com token, hex e contraste contra white e carbon-900.
 
-- [ ] **Step 1: Preparar o harness.**
+- [ ] **Step 1: Escrever os testes que devem falhar** (`tests/build-site.test.mjs`).
+  - Rode `buildSite({ srcDir:'tests/fixtures/site-src', outDir:'tests/.tmp/site', compileCss:false })`. Ele gera as duas páginas.
+  - Na página A, o link para A tem `aria-current="page"`, e o de B não tem.
+  - O `{{toc}}` de A lista os `data-nav` das suas sections, na ordem.
+  - Existem `assets/ltco/ltco.css`, `assets/ltco/tokens.json`, `assets/ltco/DESIGN.md`, `assets/logo/ltco-symbol.svg` e `.nojekyll`.
+  - Todo `href`/`src` das páginas geradas não começa com `/` nem com `http`, exceto links externos marcados com `rel="external"`, e resolve para um arquivo existente dentro de `outDir`.
+- [ ] **Step 2: Preparar o harness.**
   - `npm i -D playwright @axe-core/playwright lucide-static` e `npx playwright install chromium`.
-  - Defina `SECTIONS = ['visao-geral','cores','combinacoes','tipografia','espacamento','formas','elevacao','movimento','grid','logo']`.
-- [ ] **Step 2:** `npm run test:ui` deve FALHAR (sem showcase).
-- [ ] **Step 3: Construir o layout e as seções.**
-  - **Layout:** sidebar fixa com os grupos Fundamentos, Componentes, Dados e Slides; topbar com o logo e o toggle light/dark/auto. A estética segue a spec: minimalista, Mono para metadados e nenhum gradiente decorativo.
-  - **Seções:**
-    - `cores`: rampas geradas pelo JS, papéis por tema e o bloco RF5;
-    - `combinacoes`: tabela com amostras reais;
+  - Defina `PAGE_SECTIONS` com `'index.html': ['visao-geral','como-usar']` e `'fundamentos.html': ['cores','combinacoes','tipografia','espacamento','formas','elevacao','movimento','grid','logo']`.
+  - `npm test` e `npm run test:ui` devem FALHAR.
+- [ ] **Step 3: Implementar e construir as páginas.**
+  - **`buildSite`** conforme a interface.
+  - **Layout:** minimalista, Mono para metadados e nenhum gradiente decorativo.
+  - **`index.html`:**
+    - `visao-geral`: o que é e os princípios;
+    - `como-usar`: Tailwind, `theme-init.js` e links de download de `assets/ltco/tokens.json`, `assets/ltco/DESIGN.md` e `assets/ltco/ltco.css`.
+  - **`fundamentos.html`:**
+    - `cores`: rampas pelo JS, papéis por tema e o bloco RF5;
+    - `combinacoes`;
     - `tipografia`: todos os `type-*`;
     - `espacamento`;
     - `formas`;
     - `elevacao`, incluindo o glow;
-    - `movimento`: demos de cada papel com botão de "replay", type-on com cursor a 530ms e a tabela de frames;
-    - `grid`: 12 colunas, dashboard, slide e formatos sociais;
-    - `logo`: área de respiro, tamanho mínimo e o logo sobre white, carbon e electric.
+    - `movimento`: demos com "replay", type-on com cursor a 530ms e a tabela de frames;
+    - `grid`;
+    - `logo`: respiro, tamanho mínimo e o logo sobre white, carbon e electric.
   - Rode `npm run build`.
-- [ ] **Step 4:** `npm run test:ui` deve PASSAR. Abra `.snaps/light.png` e `.snaps/dark.png` e corrija o que estiver visualmente errado.
-- [ ] **Step 5:** `git add -A && git commit -m "feat: showcase com fundamentos e harness de UI"`
+- [ ] **Step 4:** `npm test` e `npm run test:ui` devem PASSAR. Abra os snaps de light e dark e corrija o que estiver visualmente errado.
+- [ ] **Step 5:** `git add -A && git commit -m "feat: site do design system com fundamentos e harness de UI"`
 
 ---
 
-### Task 10: Showcase — ação, formulário e feedback
+### Task 10: Site — componentes de ação, formulário e feedback
 
 **Files:**
-- Modify: `showcase/index.html`, `showcase/showcase.js`, `tests/ui/sections.mjs`, `showcase/showcase.build.css`
+- Create: `site-src/pages/componentes.html`
+- Modify: `src/site.js`, `tests/ui/sections.mjs`, `site/` (gerado)
 
 **Interfaces:**
 - Consumes: os tokens `button-*`, `input*`, `checkbox`, `switch`, `badge`, `alert-*` e `toast` (Task 6), e os papéis.
-- Produces: as seções `botoes`, `formularios` e `feedback`.
+- Produces: em `componentes.html`, as seções `botoes`, `formularios` e `feedback`.
 
-- [ ] **Step 1:** Acrescente os três ids a `SECTIONS`. `npm run test:ui` deve FALHAR.
+- [ ] **Step 1:** Acrescente `'componentes.html': ['botoes','formularios','feedback']`. `npm run test:ui` deve FALHAR.
 - [ ] **Step 2: Construir as seções.**
   - **Receitas HTML + Tailwind:**
     - **botões:** todas as variantes e tamanhos, só ícone, loading e disabled;
@@ -574,60 +612,65 @@ Desvio consciente da spec §6.1: as fontes ficam em `dist/fonts/`, e não em `fo
     - **controles:** input, textarea, select, checkbox, radio e switch (`role="switch"`);
     - **status:** badges e tags; alerts dos 4 status; toast acionado por botão; progress; skeleton; empty state.
   - Cada receita mostra o código num `<pre class="type-code">`.
-  - Ícones: SVG inline copiado de `node_modules/lucide-static/icons/` com `stroke-width="1.5"`.
+  - Ícones: SVG inline de `node_modules/lucide-static/icons/` com `stroke-width="1.5"`.
   - Rode `npm run build`.
-- [ ] **Step 3:** `npm run test:ui` deve PASSAR (sem violações do axe nos dois modos). Confira os snaps.
-- [ ] **Step 4:** `git add -A && git commit -m "feat: showcase de ação, formulário e feedback"`
+- [ ] **Step 3:** `npm run test:ui` deve PASSAR. Confira os snaps.
+- [ ] **Step 4:** `git add -A && git commit -m "feat: componentes de ação, formulário e feedback"`
 
 ---
 
-### Task 11: Showcase — estrutura, navegação, tabela e sobreposições
+### Task 11: Site — estrutura, navegação, tabela e sobreposições
 
-**Files:** os mesmos da Task 10.
+**Files:**
+- Modify: `site-src/pages/componentes.html`, `src/site.js`, `tests/ui/sections.mjs`, `site/`
 
 **Interfaces:**
-- Produces: as seções `estrutura` (card, tabs, avatar), `navegacao` (top nav, sidebar nav, breadcrumb, pagination), `tabela` e `sobreposicoes` (dialog nativo `<dialog>`, dropdown menu, tooltip).
+- Produces: em `componentes.html`, as seções `estrutura` (card, tabs, avatar), `navegacao` (top nav, sidebar nav, breadcrumb, pagination), `tabela` e `sobreposicoes` (`<dialog>` nativo, dropdown menu, tooltip).
 
-- [ ] **Step 1:** Acrescente os quatro ids a `SECTIONS`. `npm run test:ui` deve FALHAR.
+- [ ] **Step 1:** Acrescente os quatro ids a `componentes.html`. `npm run test:ui` deve FALHAR.
 - [ ] **Step 2: Construir as seções.**
   - **Interação:**
     - tabs com `role="tablist"` e navegação por setas;
     - dialog que abre com botão e fecha com Esc;
     - menu com `aria-expanded`.
-  - **Tabela:** cabeçalho Mono `label-sm`, números com `tabular-nums` e estado vazio.
+  - **Tabela:** cabeçalho Mono `label-sm`, `tabular-nums` e estado vazio.
   - Rode `npm run build`.
 - [ ] **Step 3:** `npm run test:ui` deve PASSAR. Confira os snaps.
-- [ ] **Step 4:** `git add -A && git commit -m "feat: showcase de estrutura, navegação, tabela e sobreposições"`
+- [ ] **Step 4:** `git add -A && git commit -m "feat: componentes de estrutura, navegação, tabela e sobreposições"`
 
 ---
 
-### Task 12: Showcase — dados e gráficos
+### Task 12: Site — dados e gráficos
 
-**Files:** os mesmos da Task 10.
+**Files:**
+- Create: `site-src/pages/dados.html`
+- Modify: `src/site.js`, `tests/ui/sections.mjs`, `site/`
 
 **Interfaces:**
 - Consumes: `--color-chart-1…8`, a rampa electric e os tokens `kpi` e `code-block`.
-- Produces: as seções `dados` (tiles de KPI com `type-data-*`, gráfico de linha, gráfico de barras e code block) e `paleta-dados` (categórica light/dark, sequencial e divergente).
+- Produces: em `dados.html`, as seções `dados` (tiles de KPI com `type-data-*`, gráfico de linha, gráfico de barras e code block) e `paleta-dados` (categórica light/dark, sequencial e divergente).
 
-- [ ] **Step 1:** Invoque a skill **dataviz** antes de escrever os gráficos. Acrescente os dois ids a `SECTIONS`. `npm run test:ui` deve FALHAR.
+- [ ] **Step 1:** Invoque a skill **dataviz** antes de escrever os gráficos. Acrescente `'dados.html': ['dados','paleta-dados']`. `npm run test:ui` deve FALHAR.
 - [ ] **Step 2: Construir as seções.**
-  - Gráficos em SVG inline, desenhados pelo `showcase.js` a partir de um dataset pequeno no próprio arquivo.
-  - Estilo: cores de `var(--color-chart-N)`, grade em `--color-border`, rótulos em `type-label-sm font-mono` com `text-fg-muted`, legenda e título acessível (`<title>`/`aria-label`).
+  - Gráficos em SVG inline, desenhados pelo `site.js` a partir de um dataset pequeno.
+  - Estilo: cores de `var(--color-chart-N)`, grade em `--color-border`, rótulos em `type-label-sm font-mono` com `text-fg-muted`, legenda e título acessível.
   - Rode `npm run build`.
 - [ ] **Step 3:** `npm run test:ui` deve PASSAR, e os gráficos devem ser legíveis nos snaps light e dark.
-- [ ] **Step 4:** `git add -A && git commit -m "feat: showcase de dados e gráficos"`
+- [ ] **Step 4:** `git add -A && git commit -m "feat: página de dados e gráficos"`
 
 ---
 
-### Task 13: Showcase — slides
+### Task 13: Site — slides
 
-**Files:** os mesmos da Task 10.
+**Files:**
+- Create: `site-src/pages/slides.html`
+- Modify: `src/site.js`, `tests/ui/sections.mjs`, `site/`
 
 **Interfaces:**
-- Consumes: `type-slide-*`, `spacing.slide-*` e as classes `.theme-electric`/`.theme-signal`.
-- Produces: a seção `slides`, com 5 layouts (capa, seção, conteúdo, métrica, citação). Cada um é um frame de 1920×1080 escalado por `transform: scale()` calculado no `showcase.js` (no resize) para caber na coluna.
+- Consumes: `type-slide-*`, `spacing.slide-*` e `.theme-electric`/`.theme-signal`.
+- Produces: em `slides.html`, a seção `slides`, com 5 layouts (capa, seção, conteúdo, métrica, citação). Cada um é um frame de 1920×1080 escalado por `transform: scale()` calculado no `site.js` (no resize).
 
-- [ ] **Step 1:** Acrescente `slides` a `SECTIONS`. `npm run test:ui` deve FALHAR.
+- [ ] **Step 1:** Acrescente `'slides.html': ['slides']`. `npm run test:ui` deve FALHAR.
 - [ ] **Step 2: Construir os layouts.**
   - A capa usa `.theme-electric` com o wordmark.
   - A seção usa `.theme-signal`.
@@ -635,19 +678,26 @@ Desvio consciente da spec §6.1: as fontes ficam em `dist/fonts/`, e não em `fo
   - As margens e o grid seguem a spec §6.6.
   - Rode `npm run build`.
 - [ ] **Step 3:** `npm run test:ui` deve PASSAR. Confira os snaps.
-- [ ] **Step 4:** `git add -A && git commit -m "feat: showcase de slides"`
+- [ ] **Step 4:** `git add -A && git commit -m "feat: página de slides"`
 
 ---
 
-### Task 14: README, verificação final e encerramento do feature
+### Task 14: GitHub Pages, README e verificação final
 
 **Files:**
-- Create: `README.md`
+- Create: `.github/workflows/pages.yml`, `README.md`, `tests/pages-workflow.test.mjs`
 
 **Interfaces:**
 - Consumes: tudo o que veio antes.
+- Produces: o workflow `pages.yml`.
+  - Dispara em `push` para `master` e em `workflow_dispatch`.
+  - Tem `permissions: { pages: write, id-token: write, contents: read }`.
+  - O job usa `actions/configure-pages`, `actions/upload-pages-artifact` com `path: site` e `actions/deploy-pages`.
+  - Não roda build no CI, porque `site/` é versionado.
 
-- [ ] **Step 1: Escrever o `README.md` (pt-BR).**
+- [ ] **Step 1: Escrever o teste que deve falhar.** O `pages.yml`, parseado com `yaml`, dispara em `master`, tem o `path: site` no upload e usa `deploy-pages`. `npm test` deve FALHAR.
+- [ ] **Step 2: Criar o workflow.** `npm test` deve PASSAR.
+- [ ] **Step 3: Escrever o `README.md` (pt-BR).**
   - O que é o projeto, e que o DESIGN.md é a fonte única.
   - **Como consumir:**
     - Tailwind v4: `@import "…/dist/ltco.css"` e `theme-init.js` no `<head>`;
@@ -655,10 +705,14 @@ Desvio consciente da spec §6.1: as fontes ficam em `dist/fonts/`, e não em `fo
     - repositório como dependência git.
   - **Scripts:** `lint`, `palette`, `contrast`, `build`, `dev`, `test` e `test:ui`.
   - **Fluxo de mudança:** editar o DESIGN.md → `npm run build` → `npm test` → `npm run test:ui`.
+  - **Publicar no GitHub Pages:**
+    - em Settings → Pages → Source, escolha "GitHub Actions";
+    - o site sobe a cada push em `master`;
+    - em repositório privado, o Pages exige plano pago do GitHub.
   - **Git flow:** `master`, `develop` e `feature/*`.
-- [ ] **Step 2: Rodar a verificação completa.**
+- [ ] **Step 4: Rodar a verificação completa.**
   - `npm run lint && npm test && npm run build && npm run test:ui` deve passar.
   - `git status` só deve mostrar o que é esperado.
   - Revise os snaps finais de light e dark.
-- [ ] **Step 3:** `git add -A && git commit -m "docs: README do design system"`
-- [ ] **Step 4:** `git flow feature finish design-system`. Isso faz o merge `--no-ff` em `develop` e apaga o branch. Release para `master` e push só com pedido do usuário.
+- [ ] **Step 5:** `git add -A && git commit -m "docs: README e publicação no GitHub Pages"`
+- [ ] **Step 6:** Faça a revisão final e o encerramento conforme `superpowers:executing-plans`. Um `git flow feature finish design-system` faz o merge `--no-ff` em `develop`. Release para `master` e push só com pedido do usuário.

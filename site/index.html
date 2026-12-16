@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visão geral · LTCO Design System</title>
+  <meta name="description" content="Design system da LTCO: tokens, componentes, dados e slides em light e dark, sobre Tailwind v4.">
+  <script src="assets/ltco/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/ltco/fonts.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/logo/ltco-icon.png">
+  <script src="assets/site.js" defer></script>
+</head>
+<body class="bg-bg text-fg type-body-md">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="sticky top-0 z-40 border-b border-border bg-bg">
+    <div class="mx-auto flex h-14 max-w-wide items-center gap-6 px-gutter">
+      <a class="flex shrink-0 items-center gap-3" href="index.html">
+        <img class="h-7 w-auto" src="assets/logo/ltco-wordmark.svg" alt="LTCO" width="81" height="28">
+        <span class="hidden type-overline text-fg-muted sm:inline">Design System</span>
+      </a>
+      <nav class="site-nav flex min-w-0 flex-1 gap-1 overflow-x-auto" aria-label="Páginas">
+<a class="nav-link" href="index.html" aria-current="page">Visão geral</a>
+<a class="nav-link" href="fundamentos.html">Fundamentos</a>
+<a class="nav-link" href="componentes.html">Componentes</a>
+<a class="nav-link" href="dados.html">Dados e gráficos</a>
+<a class="nav-link" href="slides.html">Slides</a>
+      </nav>
+      <div class="theme-toggle" role="group" aria-label="Tema">
+        <button type="button" data-theme-set="auto" aria-pressed="false">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mx-auto flex max-w-wide">
+    <aside class="sidebar hidden w-60 shrink-0 lg:block">
+      <nav aria-label="Nesta página">
+        <p class="type-overline text-fg-muted">Nesta página</p>
+<ol class="toc">
+<li><a class="toc-link" href="#visao-geral">Visão geral</a></li>
+<li><a class="toc-link" href="#como-usar">Como usar</a></li>
+</ol>
+      </nav>
+    </aside>
+
+    <main id="conteudo" class="doc min-w-0 flex-1 px-gutter pb-section-md">
+<section id="visao-geral" data-nav="Visão geral">
+  <div class="grid items-center gap-stack-lg py-stack-lg lg:grid-cols-[1fr_auto]">
+    <div class="max-w-text">
+      <p class="type-overline text-fg-brand">LTCO · Design System · v0.1</p>
+      <h1 class="mt-stack-sm type-headline-lg md:type-display-lg">Sites, sistemas e apps que funcionam — com a mesma cara.</h1>
+      <p class="mt-stack-md type-body-lg text-fg-muted">
+        Tokens, componentes, gráficos e slides da LTCO em light e dark. Uma única fonte — o
+        <a href="assets/ltco/DESIGN.md">DESIGN.md</a> — gera o tema do Tailwind v4, os tokens DTCG e este site.
+      </p>
+      <div class="mt-stack-lg flex flex-wrap gap-3">
+        <a class="inline-flex h-10 items-center rounded-md bg-primary px-4 type-label-md text-on-primary transition-colors duration-fast ease-standard hover:bg-primary-hover" href="fundamentos.html">Ver fundamentos</a>
+        <a class="inline-flex h-10 items-center rounded-md border border-border-strong px-4 type-label-md text-fg transition-colors duration-fast ease-standard hover:bg-bg-subtle" href="#como-usar">Como usar</a>
+      </div>
+    </div>
+    <div class="theme-electric flex aspect-square w-full max-w-72 items-end justify-start p-stack-md shadow-glow" aria-hidden="true">
+      <img class="w-full" src="assets/logo/ltco-symbol.svg" alt="">
+    </div>
+  </div>
+
+  <div class="mt-stack-xl grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 xl:grid-cols-4">
+    <div class="bg-bg p-stack-md">
+      <p class="type-overline text-fg-muted">01</p>
+      <h2 class="mt-stack-xs type-title-md">Tecnológico</h2>
+      <p class="mt-stack-xs type-body-sm text-fg-muted">Plex Mono para dados, metadados e código; grid firme; o <span class="font-mono">./&gt;</span> como assinatura.</p>
+    </div>
+    <div class="bg-bg p-stack-md">
+      <p class="type-overline text-fg-muted">02</p>
+      <h2 class="mt-stack-xs type-title-md">Confiante</h2>
+      <p class="mt-stack-xs type-body-sm text-fg-muted">Azul elétrico sem medo, uma ação principal por tela, contraste conferido no build.</p>
+    </div>
+    <div class="bg-bg p-stack-md">
+      <p class="type-overline text-fg-muted">03</p>
+      <h2 class="mt-stack-xs type-title-md">Minimalista</h2>
+      <p class="mt-stack-xs type-body-sm text-fg-muted">Borda antes de sombra, sem gradientes decorativos, movimento só para explicar mudança.</p>
+    </div>
+    <div class="bg-bg p-stack-md">
+      <p class="type-overline text-fg-muted">04</p>
+      <h2 class="mt-stack-xs type-title-md">Light e dark</h2>
+      <p class="mt-stack-xs type-body-sm text-fg-muted">Papéis semânticos que trocam de valor com o tema — o mesmo HTML serve aos dois.</p>
+    </div>
+  </div>
+
+  <h2 class="mt-section-sm type-title-lg">Onde está cada coisa</h2>
+  <ul class="mt-stack-md grid gap-stack-sm sm:grid-cols-2">
+    <li class="rounded-lg border border-border p-stack-md"><h3 class="type-title-md"><a class="text-fg-brand hover:underline" href="fundamentos.html">Fundamentos →</a></h3><p class="mt-1 type-body-sm text-fg-muted">Cores, combinações, tipografia, espaço, formas, elevação, movimento, grid e logo.</p></li>
+    <li class="rounded-lg border border-border p-stack-md"><h3 class="type-title-md"><a class="text-fg-brand hover:underline" href="componentes.html">Componentes →</a></h3><p class="mt-1 type-body-sm text-fg-muted">Botões, formulários, feedback, navegação, tabelas e sobreposições, com HTML pronto.</p></li>
+    <li class="rounded-lg border border-border p-stack-md"><h3 class="type-title-md"><a class="text-fg-brand hover:underline" href="dados.html">Dados e gráficos →</a></h3><p class="mt-1 type-body-sm text-fg-muted">KPIs, gráficos e a paleta categórica validada para daltonismo em light e dark.</p></li>
+    <li class="rounded-lg border border-border p-stack-md"><h3 class="type-title-md"><a class="text-fg-brand hover:underline" href="slides.html">Slides →</a></h3><p class="mt-1 type-body-sm text-fg-muted">Capa, seção, conteúdo, métrica e citação em 1920×1080, prontos para apresentar.</p></li>
+  </ul>
+</section>
+
+<section id="como-usar" data-nav="Como usar">
+  <header>
+    <p class="eyebrow">Como usar</p>
+    <h2>Três arquivos e um script</h2>
+    <p>O design system é um tema para Tailwind v4. Importe o CSS, carregue as fontes e o script de tema, e use as classes — <span class="font-mono">bg-surface</span>, <span class="font-mono">text-fg-muted</span>, <span class="font-mono">type-headline-md</span>.</p>
+  </header>
+
+  <ol class="grid max-w-text gap-stack-lg">
+    <li>
+      <h3>1. No CSS de entrada do projeto</h3>
+      <div class="flex items-start gap-2">
+        <pre class="code min-w-0 flex-1" tabindex="0"><code id="snippet-css">@import "./ltco/ltco.css"; /* Tailwind + tema + modos + base */
+@source "./src";           /* onde estão suas classes */</code></pre>
+        <button type="button" class="rounded-md border border-border-strong px-3 py-1.5 type-label-sm text-fg-muted hover:text-fg" data-copy="snippet-css">Copiar</button>
+      </div>
+    </li>
+    <li>
+      <h3>2. No <span class="font-mono">&lt;head&gt;</span>, antes do CSS</h3>
+      <div class="flex items-start gap-2">
+        <pre class="code min-w-0 flex-1" tabindex="0"><code id="snippet-head">&lt;script src="ltco/theme-init.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="ltco/fonts.css"&gt;
+&lt;link rel="stylesheet" href="app.css"&gt;</code></pre>
+        <button type="button" class="rounded-md border border-border-strong px-3 py-1.5 type-label-sm text-fg-muted hover:text-fg" data-copy="snippet-head">Copiar</button>
+      </div>
+      <p class="mt-stack-sm type-body-sm text-fg-muted">O <span class="font-mono">theme-init.js</span> aplica o tema antes da pintura (sem piscar) e expõe <span class="font-mono">ltcoTheme.set('auto' | 'light' | 'dark')</span>. As fontes ficam em arquivo próprio porque o caminho dos <span class="font-mono">.woff2</span> é relativo ao <span class="font-mono">fonts.css</span>.</p>
+    </li>
+    <li>
+      <h3>3. Use papéis, não cores cruas</h3>
+      <pre class="code" tabindex="0"><code>&lt;article class="rounded-lg border border-border bg-surface p-6"&gt;
+  &lt;p class="type-overline text-fg-muted"&gt;Projeto&lt;/p&gt;
+  &lt;h2 class="type-title-lg"&gt;Painel de vendas&lt;/h2&gt;
+  &lt;a class="text-link underline" href="#"&gt;Abrir&lt;/a&gt;
+&lt;/article&gt;
+
+&lt;!-- Superfícies de marca --&gt;
+&lt;div class="theme-electric p-12"&gt;…&lt;/div&gt;  &lt;!-- fundo azul --&gt;
+&lt;div class="theme-signal p-12"&gt;…&lt;/div&gt;    &lt;!-- fundo amarelo --&gt;</code></pre>
+    </li>
+  </ol>
+
+  <h3 class="mt-stack-xl">Downloads</h3>
+  <table class="ref-table max-w-text">
+    <thead><tr><th scope="col">Arquivo</th><th scope="col">O que é</th></tr></thead>
+    <tbody>
+      <tr><td><a href="assets/ltco/DESIGN.md">DESIGN.md</a></td><td>Fonte única: tokens em YAML e regras de uso em Markdown (formato DESIGN.md do Google).</td></tr>
+      <tr><td><a href="assets/ltco/ltco.css">ltco.css</a></td><td>Entrada do Tailwind v4 — importa <span class="font-mono">theme.css</span>, <span class="font-mono">modes.css</span> e <span class="font-mono">base.css</span>.</td></tr>
+      <tr><td><a href="assets/ltco/fonts.css">fonts.css</a></td><td>IBM Plex Sans e Mono auto-hospedadas (latin e latin-ext).</td></tr>
+      <tr><td><a href="assets/ltco/theme-init.js">theme-init.js</a></td><td>Tema light, dark ou auto, salvo no navegador.</td></tr>
+      <tr><td><a href="assets/ltco/tokens.json">tokens.json</a></td><td>Tokens no formato DTCG para Figma, motion e outras ferramentas.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+    </main>
+  </div>
+
+  <footer class="border-t border-border">
+    <div class="mx-auto flex max-w-wide flex-wrap items-center justify-between gap-4 px-gutter py-stack-lg type-body-sm text-fg-muted">
+      <p>LTCO Design System · gerado a partir do <a href="assets/ltco/DESIGN.md">DESIGN.md</a></p>
+      <p class="font-mono">IBM Plex Sans + IBM Plex Mono · Tailwind v4 · <a href="https://ltco.com.br" rel="external">ltco.com.br</a></p>
+    </div>
+  </footer>
+</body>
+</html>

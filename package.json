@@ -1,0 +1,28 @@
+{
+  "name": "@ltco/design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Design system da LTCO — DESIGN.md como fonte única de tokens, exportado para Tailwind v4 e DTCG.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "lint": "node scripts/lint.mjs",
+    "palette": "node scripts/palette.mjs",
+    "contrast": "node scripts/check-contrast.mjs",
+    "build": "node scripts/build.mjs && node scripts/build-site.mjs",
+    "test:ui": "node scripts/snap.mjs",
+    "dev": "node scripts/build-site.mjs && tailwindcss -i src/site.css -o site/assets/site.css --watch"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@google/design.md": "0.4.0",
+    "@tailwindcss/cli": "^4.3.5",
+    "culori": "4.0.2",
+    "lucide-static": "^1.88.0",
+    "playwright": "^1.65.2",
+    "tailwindcss": "^4.3.5",
+    "yaml": "2.9.1"
+  }
+}

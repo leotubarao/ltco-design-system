@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { buildToc } from '../src/lib/toc.ts';
-import { builtSite, internalRefs, mainHtml, mainText, page, routeFile, SITE_OUT, v1Page, V1_ROUTES } from './helpers/site.ts';
+import { builtSite, exampleCodes, internalRefs, v1Paths, mainHtml, mainText, page, routeFile, SITE_OUT, v1Page, V1_ROUTES } from './helpers/site.ts';
 
 /** Rotas geradas: cada index.html vira `/`, `/x/`… */
 function generatedRoutes(): string[] {
@@ -32,6 +32,24 @@ test('fundamentos: mesmo texto e mesmo sumário da v1', async () => {
   await builtSite();
   assert.equal(mainText(page('/fundamentos/')), mainText(v1Page('fundamentos')));
   assert.deepEqual(buildToc(mainHtml(page('/fundamentos/'))), buildToc(mainHtml(v1Page('fundamentos'))));
+});
+
+test('componentes: mesmo texto, mesmo sumário e mesmos exemplos da v1', async () => {
+  await builtSite();
+  const html = page('/componentes/');
+  assert.equal(mainText(html), mainText(v1Page('componentes')));
+  assert.deepEqual(buildToc(mainHtml(html)), buildToc(mainHtml(v1Page('componentes'))));
+  assert.equal(html.match(/class="example"/g)?.length, v1Page('componentes').match(/class="example"/g)?.length);
+  for (const code of exampleCodes(html)) assert.ok(code.trim(), 'exemplo com código vazio');
+  assert.ok(!html.includes('{{'), 'sobrou marcador {{ na página');
+});
+
+test('componentes: o código de cada exemplo é o mesmo da v1', async () => {
+  await builtSite();
+  const v2 = exampleCodes(page('/componentes/'));
+  const v1 = exampleCodes(v1Page('componentes')).map(v1Paths);
+  assert.equal(v2.length, v1.length);
+  v2.forEach((code, i) => assert.equal(code, v1[i], `exemplo ${i + 1}`));
 });
 
 test('layout: theme-init inline antes de qualquer CSS e menu marcando só a página atual', async () => {

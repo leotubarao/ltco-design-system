@@ -58,12 +58,26 @@ export function mainText(html: string): string {
     .replace(/<style\b[\s\S]*?<\/style>/g, '')
     .replace(/<svg\b[\s\S]*?<\/svg>/g, '')
     .replace(/<pre class="code example-code"[\s\S]*?<\/pre>/g, '')
-    .replace(/<[^>]+>/g, ' ')
+    .replace(/<(?:[^>"']|"[^"]*"|'[^']*')*>/g, ' ')
     .replace(/&(lt|gt|amp|quot|#39|nbsp);/g, (_, e: string) => ENTITIES[e])
     .replace(/&#x([0-9a-f]+);/gi, (_, h: string) => String.fromCodePoint(Number.parseInt(h, 16)))
     .replace(/&#(\d+);/g, (_, d: string) => String.fromCodePoint(Number(d)))
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+/** Texto (decodificado) do código de cada exemplo, na ordem da página. */
+export function exampleCodes(html: string): string[] {
+  return [...mainHtml(html).matchAll(/<pre class="code example-code"[^>]*><code>([\s\S]*?)<\/code><\/pre>/g)]
+    .map((m) => m[1].replace(/&(lt|gt|amp|quot|#39|nbsp);/g, (_, e: string) => ENTITIES[e]));
+}
+
+/** Aplica à v1 a mesma troca de caminhos da conversão das páginas (assets/ e X.html → rotas). */
+export function v1Paths(text: string): string {
+  return text
+    .replace(/assets\/(logo|ltco)\//g, '/$1/')
+    .replace(/(href=")index\.html/g, '$1/')
+    .replace(/(href=")([a-z-]+)\.html/g, '$1/$2/');
 }
 
 /** `href`/`src` internos (começam com `/` ou `#`, mas não `//`). */

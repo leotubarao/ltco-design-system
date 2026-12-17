@@ -1,4 +1,5 @@
 import type { Page } from 'playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 
 export type Mode = 'light' | 'dark';
 
@@ -19,6 +20,57 @@ export const CHECKS: Record<string, (page: Page, mode: Mode) => Promise<string[]
     if (state.stored !== 'dark') problems.push(`seletor de tema: localStorage = ${state.stored}, esperado dark`);
     if (!state.dark) problems.push('seletor de tema: <html> sem a classe dark depois de clicar Dark');
     if (state.pressed !== 'true') problems.push('seletor de tema: botão Dark sem aria-pressed="true"');
+    return problems;
+  },
+
+  '/componentes/': async (page, mode) => {
+    if (mode !== 'light') return [];
+    const problems: string[] = [];
+    const focused = () => page.evaluate(() => document.activeElement?.id || document.activeElement?.textContent?.trim() || '');
+
+    // Toast: o botão põe um aviso na região aria-live; o X do aviso o remove.
+    await page.click('[data-toast="toast-salvo"]');
+    if ((await page.locator('#toast-region > *').count()) !== 1) problems.push('toast: clicar o botão não pôs 1 aviso em #toast-region');
+    await page.click('#toast-region [data-toast-close]').catch(() => problems.push('toast: aviso sem botão de fechar'));
+    if ((await page.locator('#toast-region > *').count()) !== 0) problems.push('toast: fechar não removeu o aviso');
+
+    // Switch: clique inverte aria-checked.
+    const sw = page.locator('[role="switch"]').first();
+    const before = await sw.getAttribute('aria-checked');
+    await sw.click();
+    if ((await sw.getAttribute('aria-checked')) === before) problems.push('switch: clique não inverteu aria-checked');
+
+    // Abas: End leva a seleção e o foco para a última aba.
+    await page.focus('#tab-resumo');
+    await page.keyboard.press('End');
+    if ((await page.getAttribute('#tab-arquivos', 'aria-selected')) !== 'true') problems.push('abas: End não selecionou #tab-arquivos');
+    if ((await focused()) !== 'tab-arquivos') problems.push('abas: End não levou o foco para #tab-arquivos');
+
+    // Diálogo: abre modal, passa no axe aberto, Esc fecha e devolve o foco ao botão.
+    await page.click('[data-dialog-open="dlg-excluir"]');
+    if (!(await page.$eval('#dlg-excluir', (d) => (d as HTMLDialogElement).open))) problems.push('diálogo: botão não abriu #dlg-excluir');
+    const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).exclude('[data-contrast-demo]').analyze();
+    for (const v of axe.violations) problems.push(`diálogo aberto: axe ${v.id} — ${v.help}`);
+    await page.keyboard.press('Escape');
+    if (await page.$eval('#dlg-excluir', (d) => (d as HTMLDialogElement).open)) problems.push('diálogo: Esc não fechou');
+    if ((await page.evaluate(() => document.activeElement?.getAttribute('data-dialog-open'))) !== 'dlg-excluir') problems.push('diálogo: foco não voltou ao botão');
+
+    // Menu: abre focando o 1º item, setas navegam, Esc fecha e devolve o foco.
+    const trigger = page.locator('[data-menu] [aria-haspopup="menu"]');
+    await trigger.click();
+    if ((await trigger.getAttribute('aria-expanded')) !== 'true') problems.push('menu: clique não abriu (aria-expanded)');
+    if ((await focused()) !== 'Renomear') problems.push(`menu: foco ao abrir em "${await focused()}", esperado Renomear`);
+    await page.keyboard.press('ArrowDown');
+    if ((await focused()) !== 'Duplicar') problems.push(`menu: ArrowDown levou o foco a "${await focused()}", esperado Duplicar`);
+    await page.keyboard.press('Escape');
+    if ((await trigger.getAttribute('aria-expanded')) !== 'false') problems.push('menu: Esc não fechou');
+    if (!(await trigger.evaluate((t) => t === document.activeElement))) problems.push('menu: Esc não devolveu o foco ao botão');
+
+    // Tooltip: aparece com foco no botão descrito por ele.
+    await page.focus('[aria-describedby="tip-prazo"]');
+    await page.waitForTimeout(400);
+    const opacity = await page.$eval('#tip-prazo', (t) => getComputedStyle(t).opacity);
+    if (opacity !== '1') problems.push(`tooltip: opacidade ${opacity} com foco, esperado 1`);
     return problems;
   },
 

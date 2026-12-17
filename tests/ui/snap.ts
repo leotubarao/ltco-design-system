@@ -65,7 +65,10 @@ for (const [route, sections] of Object.entries(PAGE_SECTIONS)) {
 
     // Depois da captura: as checagens podem mexer na página (tema, diálogos, foco).
     const check = CHECKS[route];
-    if (check) for (const p of await check(page, mode)) problems.push(`${where}: ${p}`);
+    if (check) {
+      const found = await check(page, mode).catch((e: Error) => [`checagem lançou erro — ${e.message.split('\n')[0]}`]);
+      for (const p of found) problems.push(`${where}: ${p}`);
+    }
     for (const e of errors) problems.push(`${where}: erro de console — ${e}`);
     await context.close();
   }

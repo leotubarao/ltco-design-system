@@ -1,4 +1,7 @@
-<!-- title: Slides -->
+---
+import Docs from '../layouts/Docs.astro';
+---
+<Docs title="Slides">
 <div class="max-w-text pt-section-sm">
   <p class="type-overline text-fg-brand">Slides</p>
   <h1 class="mt-stack-sm type-headline-lg">Apresentações em 1920×1080</h1>
@@ -20,7 +23,7 @@
         <div class="slide theme-electric">
           <div class="slide-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           <div class="flex h-full flex-col justify-between px-slide-margin-x py-slide-margin-y">
-            <img src="assets/logo/ltco-wordmark.svg" alt="LTCO" class="h-16 w-auto self-start">
+            <img src="/logo/ltco-wordmark.svg" alt="LTCO" class="h-16 w-auto self-start">
             <div class="grid grid-cols-12 gap-slide-gutter">
               <div class="col-span-9">
                 <p class="font-mono type-slide-caption text-fg-muted">Proposta · dezembro de 2026</p>
@@ -138,3 +141,10 @@
     </tbody>
   </table>
 </section>
+
+<script>
+  import { initSlides } from '../scripts/slides.ts';
+
+  initSlides();
+</script>
+</Docs>

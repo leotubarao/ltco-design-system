@@ -1,4 +1,10 @@
-<!-- title: Dados e gráficos -->
+---
+import Docs from '../layouts/Docs.astro';
+import Chart from '../components/Chart.astro';
+import { horas, visitas } from '../data/charts.ts';
+import Icon from '../components/Icon.astro';
+---
+<Docs title="Dados e gráficos">
 <div class="max-w-text pt-section-sm">
   <p class="type-overline text-fg-brand">Dados e gráficos</p>
   <h1 class="mt-stack-sm type-headline-lg">Números que se leem de primeira</h1>
@@ -17,14 +23,14 @@
       <p class="type-label-md text-fg-muted">Receita do mês</p>
       <p class="mt-2 type-data-lg text-fg">R$ 128.450</p>
       <div class="mt-2 flex items-center justify-between gap-3">
-        <p class="flex items-center gap-1 type-body-sm text-success-fg">{{icon:trending-up size-4}} +12,4% <span class="text-fg-muted">vs. nov</span></p>
+        <p class="flex items-center gap-1 type-body-sm text-success-fg"><Icon name="trending-up" class="size-4" /> +12,4% <span class="text-fg-muted">vs. nov</span></p>
         <span data-sparkline="84,88,91,87,95,99,97,104,108,112,114,128"></span>
       </div>
     </article>
     <article class="rounded-lg border border-border bg-surface p-6">
       <p class="type-label-md text-fg-muted">Projetos ativos</p>
       <p class="mt-2 type-data-lg text-fg">14</p>
-      <p class="mt-2 flex items-center gap-1 type-body-sm text-success-fg">{{icon:trending-up size-4}} +2 <span class="text-fg-muted">vs. nov</span></p>
+      <p class="mt-2 flex items-center gap-1 type-body-sm text-success-fg"><Icon name="trending-up" class="size-4" /> +2 <span class="text-fg-muted">vs. nov</span></p>
     </article>
     <article class="rounded-lg border border-border bg-surface p-6">
       <p class="type-label-md text-fg-muted">Disponibilidade</p>
@@ -34,7 +40,7 @@
     <article class="rounded-lg border border-border bg-surface p-6">
       <p class="type-label-md text-fg-muted">Prazo médio de entrega</p>
       <p class="mt-2 type-data-lg text-fg">5,2 <span class="type-data-md text-fg-muted">sem.</span></p>
-      <p class="mt-2 flex items-center gap-1 type-body-sm text-success-fg">{{icon:trending-down size-4}} −0,8 sem. <span class="text-fg-muted">vs. 2025</span></p>
+      <p class="mt-2 flex items-center gap-1 type-body-sm text-success-fg"><Icon name="trending-down" class="size-4" /> −0,8 sem. <span class="text-fg-muted">vs. 2025</span></p>
     </article>
   </div>
 
@@ -44,44 +50,25 @@
         <h3 class="mb-0 type-title-md">Visitas por canal</h3>
         <p class="type-body-sm text-fg-muted">Visitas por mês em 2026</p>
       </figcaption>
-      <div class="mt-stack-sm" data-chart="line" data-source="dados-visitas" data-label="Gráfico de linhas: visitas por canal em 2026"></div>
+      <Chart kind="line" data={visitas} label="Gráfico de linhas: visitas por canal em 2026" />
     </figure>
     <figure class="min-w-0 rounded-lg border border-border bg-surface p-6">
       <figcaption>
         <h3 class="mb-0 type-title-md">Horas por tipo de projeto</h3>
         <p class="type-body-sm text-fg-muted">Horas trabalhadas, 2025 e 2026</p>
       </figcaption>
-      <div class="mt-stack-sm" data-chart="bar" data-source="dados-horas" data-label="Gráfico de colunas: horas por tipo de projeto, 2025 e 2026"></div>
+      <Chart kind="bar" data={horas} label="Gráfico de colunas: horas por tipo de projeto, 2025 e 2026" />
     </figure>
   </div>
 
-  <script type="application/json" id="dados-visitas">
-    {
-      "labels": ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
-      "series": [
-        { "name": "Busca orgânica", "values": [12400, 13100, 14800, 14200, 16900, 18300, 17600, 19800, 21400, 22900, 24100, 26300] },
-        { "name": "Redes sociais", "values": [8200, 9400, 8900, 11200, 10600, 12800, 14100, 13300, 15600, 16200, 17900, 18400] },
-        { "name": "Indicação", "values": [3100, 3400, 3900, 4200, 4100, 4800, 5200, 5600, 5900, 6400, 6800, 7300] }
-      ]
-    }
-  </script>
-  <script type="application/json" id="dados-horas">
-    {
-      "labels": ["Sites", "Sistemas", "Apps", "Manutenção", "Design", "Consultoria"],
-      "series": [
-        { "name": "2026", "values": [480, 820, 340, 240, 260, 140] },
-        { "name": "2025", "values": [420, 610, 180, 260, 210, 90] }
-      ]
-    }
-  </script>
 
   <h3 class="mt-stack-xl">Cores no código</h3>
   <p class="mb-stack-sm max-w-text type-body-sm text-fg-muted">Em SVG, use as classes <span class="font-mono">stroke-chart-N</span> e <span class="font-mono">fill-chart-N</span>: elas seguem o tema do elemento. Para canvas ou bibliotecas de gráfico, leia as variáveis do elemento onde o gráfico vive.</p>
   <div class="flex max-w-text items-start gap-2">
     <pre class="code min-w-0 flex-1" tabindex="0"><code id="snippet-chart">// Cores das 8 séries no tema do elemento (light, dark ou superfície de marca)
 const styles = getComputedStyle(chartElement);
-const series = Array.from({ length: 8 }, (_, i) =&gt;
-  styles.getPropertyValue(`--ltco-chart-${i + 1}`).trim(),
+const series = Array.from({'{'} length: 8 {'}'}, (_, i) =&gt;
+  styles.getPropertyValue(`--ltco-chart-${'{'}i + 1{'}'}`).trim(),
 );
 // light → ['#1818E8', '#A96600', '#DB479A', …]</code></pre>
     <button type="button" class="rounded-md border border-border-strong px-3 py-1.5 type-label-sm text-fg-muted hover:text-fg" data-copy="snippet-chart">Copiar</button>
@@ -146,3 +133,13 @@ const series = Array.from({ length: 8 }, (_, i) =&gt;
     </div>
   </div>
 </section>
+
+<script>
+  import { initCharts, initSparklines } from '../scripts/charts.ts';
+  import { initRoles } from '../scripts/foundations.ts';
+
+  initRoles();
+  initCharts();
+  initSparklines();
+</script>
+</Docs>

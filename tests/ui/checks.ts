@@ -74,6 +74,66 @@ export const CHECKS: Record<string, (page: Page, mode: Mode) => Promise<string[]
     return problems;
   },
 
+  '/dados/': async (page, mode) => {
+    const problems: string[] = [];
+    // Paleta categórica: cada painel lista seus papéis de gráfico com a cor do tema.
+    const roles = await page.$$eval('[data-roles]', (panels) => panels.map((p) => [
+      (p.getAttribute('data-roles') ?? '').split(/\s*,\s*/).length,
+      (p.querySelector('[data-role-list]') ?? p).querySelectorAll('li').length,
+    ]));
+    for (const [want, got] of roles) if (want !== got) problems.push(`paleta: ${got} de ${want} papéis listados`);
+    if (mode !== 'light') return problems;
+    if ((await page.locator('.chart-plot').count()) < 2) return [...problems, 'gráficos não desenhados (.chart-plot ausente)'];
+
+    const tooltip = (n: number) => page.$$eval('.chart-plot', (plots, i) => {
+      const tip = plots[i]?.querySelector<HTMLElement>('.chart-tooltip');
+      return tip && !tip.hidden ? (tip.textContent ?? '').replace(/\s+/g, ' ') : null;
+    }, n);
+
+    // Linha: teclado percorre os meses; julho mostra os três canais.
+    await page.focus('.chart-plot >> nth=0');
+    await page.keyboard.press('Home');
+    for (let i = 0; i < 6; i++) await page.keyboard.press('ArrowRight');
+    const line = await tooltip(0);
+    for (const want of ['jul', '17.600', '14.100', '5.200']) if (!line?.includes(want)) problems.push(`gráfico de linha: tooltip "${line}" sem ${want}`);
+    const rows = await page.locator('.chart-table').first().locator('tbody tr').count();
+    if (rows !== 12) problems.push(`gráfico de linha: tabela com ${rows} linha(s), esperado 12`);
+
+    // Colunas: Home + → mostra Sistemas nos dois anos.
+    await page.focus('.chart-plot >> nth=1');
+    await page.keyboard.press('Home');
+    await page.keyboard.press('ArrowRight');
+    const bars = await tooltip(1);
+    for (const want of ['Sistemas', '820', '610']) if (!bars?.includes(want)) problems.push(`gráfico de colunas: tooltip "${bars}" sem ${want}`);
+
+    // Sparklines desenhadas.
+    const sparks = await page.$$eval('[data-sparkline]', (all) => all.map((s) => !!s.querySelector('svg')));
+    if (!sparks.length || sparks.some((ok) => !ok)) problems.push('sparkline sem SVG');
+
+    // Redimensionar redesenha o gráfico na nova largura.
+    const width = () => page.$eval('.chart-plot svg', (svg) => svg.getAttribute('width'));
+    const before = await width();
+    await page.setViewportSize({ width: 900, height: 900 });
+    await page.waitForTimeout(300);
+    if ((await width()) === before) problems.push(`gráfico de linha: largura ${before} não mudou com a janela em 900px`);
+    return problems;
+  },
+
+  '/slides/': async (page, mode) => {
+    if (mode !== 'light') return [];
+    const problems: string[] = [];
+    const fit = await page.$eval('[data-slide]', (vp) => {
+      const slide = vp.firstElementChild as HTMLElement | null;
+      const scale = Number(slide?.style.transform.match(/scale\(([\d.]+)\)/)?.[1]);
+      return { scale, want: vp.clientWidth / 1920 };
+    });
+    if (!(Math.abs(fit.scale - fit.want) < 0.001)) problems.push(`slide: escala ${fit.scale}, esperado ${fit.want.toFixed(4)}`);
+    await page.click('[data-grid-toggle]');
+    if ((await page.getAttribute('[data-grid-toggle]', 'aria-pressed')) !== 'true') problems.push('grid: botão sem aria-pressed="true"');
+    if (!(await page.$eval('[data-slides]', (s) => s.classList.contains('show-grid')))) problems.push('grid: [data-slides] sem a classe show-grid');
+    return problems;
+  },
+
   '/fundamentos/': async (page, mode) => {
     const problems: string[] = [];
     // RF5: temas aninhados (.dark > .theme-electric > .theme-signal) seguem o tema mais próximo.

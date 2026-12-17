@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { buildToc } from '../src/lib/toc.ts';
+import { horas, visitas } from '../src/data/charts.ts';
 import { builtSite, exampleCodes, internalRefs, v1Paths, mainHtml, mainText, page, routeFile, SITE_OUT, v1Page, V1_ROUTES } from './helpers/site.ts';
 
 /** Rotas geradas: cada index.html vira `/`, `/x/`… */
@@ -50,6 +51,49 @@ test('componentes: o código de cada exemplo é o mesmo da v1', async () => {
   const v1 = exampleCodes(v1Page('componentes')).map(v1Paths);
   assert.equal(v2.length, v1.length);
   v2.forEach((code, i) => assert.equal(code, v1[i], `exemplo ${i + 1}`));
+});
+
+test('dados: mesmo texto e mesmo sumário da v1', async () => {
+  await builtSite();
+  assert.equal(mainText(page('/dados/')), mainText(v1Page('dados')));
+  assert.deepEqual(buildToc(mainHtml(page('/dados/'))), buildToc(mainHtml(v1Page('dados'))));
+});
+
+test('dados: séries dos gráficos iguais aos JSON da v1 e embutidas na página', async () => {
+  await builtSite();
+  const json = (id: string) => JSON.parse(v1Page('dados').match(new RegExp(`<script type="application/json" id="${id}">([\\s\\S]*?)</script>`))![1]);
+  assert.deepEqual(visitas, json('dados-visitas'));
+  assert.deepEqual(horas, json('dados-horas'));
+  const embedded = [...page('/dados/').matchAll(/<script type="application\/json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  assert.deepEqual(embedded, [visitas, horas]);
+});
+
+test('slides: mesmo texto e mesmo sumário da v1', async () => {
+  await builtSite();
+  assert.equal(mainText(page('/slides/')), mainText(v1Page('slides')));
+  assert.deepEqual(buildToc(mainHtml(page('/slides/'))), buildToc(mainHtml(v1Page('slides'))));
+});
+
+/** Gancho na marcação da página → init que precisa ser chamado no <script> dela (o layout cuida de data-copy e do tema). */
+const HOOKS: [RegExp, string][] = [
+  [/data-ramp=/, 'initRamps'], [/data-roles=/, 'initRoles'], [/data-pair\b/, 'initPairs'], [/data-type-sample\b/, 'initTypeMeta'],
+  [/data-demo\b|data-replay=/, 'initReplay'], [/role="switch"/, 'initSwitches'], [/data-toast=/, 'initToasts'],
+  [/role="tablist"/, 'initTabs'], [/data-dialog-open=/, 'initDialogs'], [/data-menu\b/, 'initMenus'],
+  [/<Chart\b|data-chart=/, 'initCharts'], [/data-sparkline=/, 'initSparklines'], [/data-slide\b|data-grid-toggle\b/, 'initSlides'],
+];
+
+test('cada gancho data-* das páginas tem o init correspondente chamado', () => {
+  for (const file of readdirSync('src/pages').filter((f) => f.endsWith('.astro'))) {
+    const source = readFileSync(join('src/pages', file), 'utf8');
+    for (const [hook, init] of HOOKS) {
+      if (hook.test(source)) assert.match(source, new RegExp(`\\b${init}\\(\\);`), `${file}: usa ${hook} mas não chama ${init}()`);
+    }
+  }
+});
+
+test('todas as rotas da v1 existem no site', async () => {
+  await builtSite();
+  for (const route of V1_ROUTES) assert.ok(existsSync(routeFile(route)), `rota ausente: ${route}`);
 });
 
 test('layout: theme-init inline antes de qualquer CSS e menu marcando só a página atual', async () => {

@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { buildToc } from '../src/lib/toc.ts';
 import { horas, visitas } from '../src/data/charts.ts';
+import { BASE } from '../src/lib/site.ts';
 import { builtSite, exampleCodes, internalRefs, v1Paths, mainHtml, mainText, page, routeFile, SITE_OUT, v1Page, V1_ROUTES } from './helpers/site.ts';
 
 /** Rotas geradas: cada index.html vira `/`, `/x/`… */
@@ -104,8 +105,16 @@ test('layout: theme-init inline antes de qualquer CSS e menu marcando só a pág
   const firstCss = head.search(/<link[^>]+rel="stylesheet"|<style\b/);
   assert.ok(init > 0, 'theme-init ausente do <head>');
   assert.ok(firstCss > 0 && init < firstCss, 'theme-init precisa vir antes de qualquer CSS');
-  assert.match(html, /<a class="nav-link" href="\/" aria-current="page">Visão geral<\/a>/);
+  assert.match(html, /<a class="nav-link" href="\/ltco-design-system\/" aria-current="page">Visão geral<\/a>/);
   assert.equal(html.match(/aria-current="page"/g)?.length, 1);
+});
+
+test('todo link e recurso interno começa com o caminho do site no GitHub Pages', async () => {
+  await builtSite();
+  for (const route of generatedRoutes()) {
+    const outside = internalRefs(page(route)).filter((ref) => ref.startsWith('/') && !ref.startsWith(`${BASE}/`));
+    assert.deepEqual(outside, [], `${route}: links fora de ${BASE}/`);
+  }
 });
 
 test('links e recursos internos resolvem; rota ausente só se for da v1 ainda não migrada', async () => {
@@ -114,7 +123,7 @@ test('links e recursos internos resolvem; rota ausente só se for da v1 ainda n�
     const html = page(route);
     for (const ref of internalRefs(html)) {
       const [path, hash] = ref.split('#');
-      const target = path === '' ? route : path;
+      const target = path === '' ? route : path.replace(BASE, '');
       if (target.endsWith('/')) {
         if (!existsSync(routeFile(target))) {
           assert.ok(V1_ROUTES.includes(target), `${route}: rota inexistente ${ref}`);

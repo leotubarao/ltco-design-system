@@ -9,6 +9,7 @@ import { PAGE_SECTIONS } from './sections.ts';
 import { CHECKS } from './checks.ts';
 import type { Mode } from './checks.ts';
 import { serve } from './serve.ts';
+import { BASE } from '../../src/lib/site.ts';
 
 const SITE = resolve('site');
 const SNAPS = resolve('.snaps');
@@ -22,7 +23,7 @@ const only = process.argv[2];
 /** Nome da captura: `index` para `/`, o segmento da rota nas demais. */
 const snapName = (route: string) => route.replace(/^\/|\/$/g, '') || 'index';
 
-const server = await serve(SITE);
+const server = await serve(SITE, BASE);
 const browser = await chromium.launch();
 const problems: string[] = [];
 for (const [route, sections] of Object.entries(PAGE_SECTIONS)) {
@@ -34,7 +35,7 @@ for (const [route, sections] of Object.entries(PAGE_SECTIONS)) {
     page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
     page.on('pageerror', (err) => errors.push(err.message));
     const where = `${route} [${mode}]`;
-    const response = await page.goto(server.url + route).catch((e: Error) => e);
+    const response = await page.goto(server.url + BASE + route).catch((e: Error) => e);
     if (response instanceof Error || !response?.ok()) {
       problems.push(`${where}: não abriu (${response instanceof Error ? response.message.split('\n')[0] : response?.status()})`);
       await context.close();

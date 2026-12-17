@@ -14,11 +14,16 @@ const TYPES: Record<string, string> = {
   '.md': 'text/markdown; charset=utf-8',
 };
 
-/** Servidor estático mínimo sobre uma pasta (porta livre): `/x/` serve `x/index.html`. */
-export function serve(dir: string): Promise<{ url: string; close(): Promise<void> }> {
+/**
+ * Servidor estático mínimo sobre uma pasta (porta livre), como o GitHub Pages: o site só existe
+ * debaixo de `base` (`base/x/` serve `x/index.html`); fora dele, 404.
+ */
+export function serve(dir: string, base = ''): Promise<{ url: string; close(): Promise<void> }> {
   const root = resolve(dir);
   const server = createServer((req, res) => {
-    const path = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname);
+    const full = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname);
+    if (!full.startsWith(`${base}/`)) { res.writeHead(404, { 'content-type': 'text/plain' }).end('fora do site'); return; }
+    const path = full.slice(base.length);
     let file = resolve(join(root, path));
     if (file !== root && !file.startsWith(root + sep)) { res.writeHead(403).end(); return; }
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');

@@ -1,6 +1,6 @@
 {
   "name": "@ltco/design-system",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Design system da LTCO — DESIGN.md como fonte única de tokens, exportado para Tailwind v4 e DTCG.",
   "type": "module",

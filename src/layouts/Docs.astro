@@ -4,6 +4,7 @@ import '../../dist/fonts.css';
 import '../styles/site.css';
 import { PAGES } from '../lib/nav.ts';
 import { buildToc } from '../lib/toc.ts';
+import { url } from '../lib/site.ts';
 
 interface Props {
   title: string;
@@ -22,20 +23,20 @@ const current = Astro.url.pathname.replace(/\/?$/, '/');
   <script is:inline set:html={themeInit}></script>
   <title>{title} · LTCO Design System</title>
   <meta name="description" content="Design system da LTCO: tokens, componentes, dados e slides em light e dark, sobre Tailwind v4.">
-  <link rel="icon" href="/logo/ltco-icon.png">
+  <link rel="icon" href={url('/logo/ltco-icon.png')}>
 </head>
 <body class="bg-bg text-fg type-body-md">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="sticky top-0 z-40 border-b border-border bg-bg">
     <div class="mx-auto flex h-14 max-w-wide items-center gap-6 px-gutter">
-      <a class="flex shrink-0 items-center gap-3" href="/">
-        <img class="h-7 w-auto" src="/logo/ltco-wordmark.svg" alt="LTCO" width="81" height="28">
+      <a class="flex shrink-0 items-center gap-3" href={url('/')}>
+        <img class="h-7 w-auto" src={url('/logo/ltco-wordmark.svg')} alt="LTCO" width="81" height="28">
         <span class="hidden type-overline text-fg-muted sm:inline">Design System</span>
       </a>
       <nav class="site-nav flex min-w-0 flex-1 gap-1 overflow-x-auto" aria-label="Páginas">
 {PAGES.map(({ href, label }) => (
-        <a class="nav-link" href={href} aria-current={href === current ? 'page' : undefined}>{label}</a>
+        <a class="nav-link" href={url(href)} aria-current={url(href) === current ? 'page' : undefined}>{label}</a>
 ))}
       </nav>
       <div class="theme-toggle" role="group" aria-label="Tema">
@@ -67,7 +68,7 @@ const current = Astro.url.pathname.replace(/\/?$/, '/');
 
   <footer class="border-t border-border">
     <div class="mx-auto flex max-w-wide flex-wrap items-center justify-between gap-4 px-gutter py-stack-lg type-body-sm text-fg-muted">
-      <p>LTCO Design System · gerado a partir do <a href="/ltco/DESIGN.md">DESIGN.md</a></p>
+      <p>LTCO Design System · gerado a partir do <a href={url('/ltco/DESIGN.md')}>DESIGN.md</a></p>
       <p class="font-mono">IBM Plex Sans + IBM Plex Mono · Tailwind v4 · <a href="https://ltco.com.br" rel="external">ltco.com.br</a></p>
     </div>
   </footer>

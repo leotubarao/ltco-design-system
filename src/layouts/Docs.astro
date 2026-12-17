@@ -1,0 +1,85 @@
+---
+import themeInit from '../../dist/theme-init.js?raw';
+import '../../dist/fonts.css';
+import '../styles/site.css';
+import { PAGES } from '../lib/nav.ts';
+import { buildToc } from '../lib/toc.ts';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const content = await Astro.slots.render('default');
+const toc = buildToc(content);
+const current = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script is:inline set:html={themeInit}></script>
+  <title>{title} · LTCO Design System</title>
+  <meta name="description" content="Design system da LTCO: tokens, componentes, dados e slides em light e dark, sobre Tailwind v4.">
+  <link rel="icon" href="/logo/ltco-icon.png">
+</head>
+<body class="bg-bg text-fg type-body-md">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="sticky top-0 z-40 border-b border-border bg-bg">
+    <div class="mx-auto flex h-14 max-w-wide items-center gap-6 px-gutter">
+      <a class="flex shrink-0 items-center gap-3" href="/">
+        <img class="h-7 w-auto" src="/logo/ltco-wordmark.svg" alt="LTCO" width="81" height="28">
+        <span class="hidden type-overline text-fg-muted sm:inline">Design System</span>
+      </a>
+      <nav class="site-nav flex min-w-0 flex-1 gap-1 overflow-x-auto" aria-label="Páginas">
+{PAGES.map(({ href, label }) => (
+        <a class="nav-link" href={href} aria-current={href === current ? 'page' : undefined}>{label}</a>
+))}
+      </nav>
+      <div class="theme-toggle" role="group" aria-label="Tema">
+        <button type="button" data-theme-set="auto" aria-pressed="false">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mx-auto flex max-w-wide">
+    <aside class="sidebar hidden w-60 shrink-0 lg:block">
+      <nav aria-label="Nesta página">
+        <p class="type-overline text-fg-muted">Nesta página</p>
+{toc.length > 0 && (
+        <ol class="toc">
+{toc.map(({ id, label }) => (
+          <li><a class="toc-link" href={`#${id}`}>{label}</a></li>
+))}
+        </ol>
+)}
+      </nav>
+    </aside>
+
+    <main id="conteudo" class="doc min-w-0 flex-1 px-gutter pb-section-md">
+<Fragment set:html={content} />
+    </main>
+  </div>
+
+  <footer class="border-t border-border">
+    <div class="mx-auto flex max-w-wide flex-wrap items-center justify-between gap-4 px-gutter py-stack-lg type-body-sm text-fg-muted">
+      <p>LTCO Design System · gerado a partir do <a href="/ltco/DESIGN.md">DESIGN.md</a></p>
+      <p class="font-mono">IBM Plex Sans + IBM Plex Mono · Tailwind v4 · <a href="https://ltco.com.br" rel="external">ltco.com.br</a></p>
+    </div>
+  </footer>
+
+  <script>
+    import { initThemeToggle } from '../scripts/theme-toggle.ts';
+    import { initCopy } from '../scripts/copy.ts';
+    import { initScrollSpy } from '../scripts/scroll-spy.ts';
+
+    initThemeToggle();
+    initCopy();
+    initScrollSpy();
+  </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { buildToc } from '../src/lib/toc.ts';
+import { builtSite, internalRefs, mainHtml, mainText, page, routeFile, SITE_OUT, v1Page, V1_ROUTES } from './helpers/site.ts';
+
+/** Rotas geradas: cada index.html vira `/`, `/x/`… */
+function generatedRoutes(): string[] {
+  const routes: string[] = [];
+  const walk = (dir: string) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name === 'index.html') {
+        const rel = relative(SITE_OUT, dir);
+        routes.push(rel ? `/${rel}/` : '/');
+      }
+    }
+  };
+  walk(SITE_OUT);
+  return routes;
+}
+
+test('página inicial: mesmo texto e mesmo sumário da v1', async () => {
+  await builtSite();
+  assert.equal(mainText(page('/')), mainText(v1Page('index')));
+  assert.deepEqual(buildToc(mainHtml(page('/'))), buildToc(mainHtml(v1Page('index'))));
+});
+
+test('layout: theme-init inline antes de qualquer CSS e menu marcando só a página atual', async () => {
+  await builtSite();
+  const html = page('/');
+  const head = html.slice(0, html.indexOf('</head>'));
+  const init = head.indexOf('ltcoTheme');
+  const firstCss = head.search(/<link[^>]+rel="stylesheet"|<style\b/);
+  assert.ok(init > 0, 'theme-init ausente do <head>');
+  assert.ok(firstCss > 0 && init < firstCss, 'theme-init precisa vir antes de qualquer CSS');
+  assert.match(html, /<a class="nav-link" href="\/" aria-current="page">Visão geral<\/a>/);
+  assert.equal(html.match(/aria-current="page"/g)?.length, 1);
+});
+
+test('links e recursos internos resolvem; rota ausente só se for da v1 ainda não migrada', async () => {
+  await builtSite();
+  for (const route of generatedRoutes()) {
+    const html = page(route);
+    for (const ref of internalRefs(html)) {
+      const [path, hash] = ref.split('#');
+      const target = path === '' ? route : path;
+      if (target.endsWith('/')) {
+        if (!existsSync(routeFile(target))) {
+          assert.ok(V1_ROUTES.includes(target), `${route}: rota inexistente ${ref}`);
+          continue;
+        }
+        if (hash) assert.ok(page(target).includes(`id="${hash}"`), `${route}: âncora inexistente ${ref}`);
+      } else {
+        assert.ok(existsSync(join(SITE_OUT, decodeURI(target))), `${route}: arquivo inexistente ${ref}`);
+      }
+    }
+  }
+});
+
+test('build do site não deixa arquivo antigo para trás', async () => {
+  await builtSite();
+  assert.ok(!existsSync(join(SITE_OUT, 'pagina-velha.html')));
+});
+
+test('/ltco/ entrega o pacote igual ao dist, as fontes do fonts.css e o DESIGN.md', async () => {
+  await builtSite();
+  for (const f of ['ltco.css', 'theme.css', 'modes.css', 'base.css', 'fonts.css', 'tokens.json', 'theme-init.js']) {
+    assert.ok(readFileSync(join(SITE_OUT, 'ltco', f)).equals(readFileSync(join('dist', f))), f);
+  }
+  assert.ok(readFileSync(join(SITE_OUT, 'ltco/DESIGN.md')).equals(readFileSync('DESIGN.md')), 'DESIGN.md');
+  const urls = [...readFileSync(join(SITE_OUT, 'ltco/fonts.css'), 'utf8').matchAll(/url\("\.\/([^"]+)"\)/g)].map((m) => m[1]);
+  assert.equal(urls.length, 18);
+  for (const u of urls) assert.ok(readFileSync(join(SITE_OUT, 'ltco', u)).equals(readFileSync(join('dist', u))), u);
+});

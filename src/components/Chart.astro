@@ -1,0 +1,13 @@
+---
+import type { ChartData } from '../scripts/lib/chart-scale.ts';
+
+interface Props {
+  kind: 'line' | 'bar';
+  data: ChartData;
+  /** Nome acessível do gráfico e legenda da tabela. */
+  label: string;
+}
+
+const { kind, data, label } = Astro.props;
+---
+<div class="mt-stack-sm" data-chart={kind} data-label={label}><script type="application/json" is:inline set:html={JSON.stringify(data)}></script></div>

@@ -1,0 +1,11 @@
+---
+import { lucideSvg } from '../lib/icons.ts';
+
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: classes = '' } = Astro.props;
+---
+<Fragment set:html={lucideSvg(name, classes)} />

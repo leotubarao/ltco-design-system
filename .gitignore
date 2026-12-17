@@ -1,3 +1,5 @@
 node_modules/
 .snaps/
 tests/.tmp/
+site/
+.astro/

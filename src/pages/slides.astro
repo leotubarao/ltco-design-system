@@ -1,5 +1,6 @@
 ---
 import Docs from '../layouts/Docs.astro';
+import { url } from '../lib/site.ts';
 ---
 <Docs title="Slides">
 <div class="max-w-text pt-section-sm">
@@ -23,7 +24,7 @@ import Docs from '../layouts/Docs.astro';
         <div class="slide theme-electric">
           <div class="slide-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           <div class="flex h-full flex-col justify-between px-slide-margin-x py-slide-margin-y">
-            <img src="/logo/ltco-wordmark.svg" alt="LTCO" class="h-16 w-auto self-start">
+            <img src={url('/logo/ltco-wordmark.svg')} alt="LTCO" class="h-16 w-auto self-start">
             <div class="grid grid-cols-12 gap-slide-gutter">
               <div class="col-span-9">
                 <p class="font-mono type-slide-caption text-fg-muted">Proposta · dezembro de 2026</p>

@@ -1,5 +1,6 @@
 ---
 import Docs from '../layouts/Docs.astro';
+import { url } from '../lib/site.ts';
 ---
 <Docs title="Visão geral">
 <section id="visao-geral" data-nav="Visão geral">
@@ -9,15 +10,15 @@ import Docs from '../layouts/Docs.astro';
       <h1 class="mt-stack-sm type-headline-lg md:type-display-lg">Sites, sistemas e apps que funcionam — com a mesma cara.</h1>
       <p class="mt-stack-md type-body-lg text-fg-muted">
         Tokens, componentes, gráficos e slides da LTCO em light e dark. Uma única fonte — o
-        <a href="/ltco/DESIGN.md">DESIGN.md</a> — gera o tema do Tailwind v4, os tokens DTCG e este site.
+        <a href={url('/ltco/DESIGN.md')}>DESIGN.md</a> — gera o tema do Tailwind v4, os tokens DTCG e este site.
       </p>
       <div class="mt-stack-lg flex flex-wrap gap-3">
-        <a class="inline-flex h-10 items-center rounded-md bg-primary px-4 type-label-md text-on-primary transition-colors duration-fast ease-standard hover:bg-primary-hover" href="/fundamentos/">Ver fundamentos</a>
+        <a class="inline-flex h-10 items-center rounded-md bg-primary px-4 type-label-md text-on-primary transition-colors duration-fast ease-standard hover:bg-primary-hover" href={url('/fundamentos/')}>Ver fundamentos</a>
         <a class="inline-flex h-10 items-center rounded-md border border-border-strong px-4 type-label-md text-fg transition-colors duration-fast ease-standard hover:bg-bg-subtle" href="#como-usar">Como usar</a>
       </div>
     </div>
     <div class="theme-electric flex aspect-square w-full max-w-72 items-end justify-start p-stack-md shadow-glow" aria-hidden="true">
-      <img class="w-full" src="/logo/ltco-symbol.svg" alt="">
+      <img class="w-full" src={url('/logo/ltco-symbol.svg')} alt="">
     </div>
   </div>
 
@@ -46,10 +47,10 @@ import Docs from '../layouts/Docs.astro';
 
   <h2 class="mt-section-sm type-title-lg">Onde está cada coisa</h2>
   <ul class="mt-stack-md grid gap-stack-sm sm:grid-cols-2">
-    <li class="rounded-lg border border-border p-stack-md"><h3 class="type-title-md"><a class="text-fg-brand hover:underline" href="/fundamentos/">Fundamentos →</a></h3><p class="mt-1 type-body-sm text-fg-muted">Cores, combinações, tipografia, espaço, formas, elevação, movimento, grid e logo.</p></li>
-    <li class="rounded-lg border border-border p-stack-md"><h3 class="type-title-md"><a class="text-fg-brand hover:underline" href="/componentes/">Componentes →</a></h3><p class="mt-1 type-body-sm text-fg-muted">Botões, formulários, feedback, navegação, tabelas e sobreposições, com HTML pronto.</p></li>
-    <li class="rounded-lg border border-border p-stack-md"><h3 class="type-title-md"><a class="text-fg-brand hover:underline" href="/dados/">Dados e gráficos →</a></h3><p class="mt-1 type-body-sm text-fg-muted">KPIs, gráficos e a paleta categórica validada para daltonismo em light e dark.</p></li>
-    <li class="rounded-lg border border-border p-stack-md"><h3 class="type-title-md"><a class="text-fg-brand hover:underline" href="/slides/">Slides →</a></h3><p class="mt-1 type-body-sm text-fg-muted">Capa, seção, conteúdo, métrica e citação em 1920×1080, prontos para apresentar.</p></li>
+    <li class="rounded-lg border border-border p-stack-md"><h3 class="type-title-md"><a class="text-fg-brand hover:underline" href={url('/fundamentos/')}>Fundamentos →</a></h3><p class="mt-1 type-body-sm text-fg-muted">Cores, combinações, tipografia, espaço, formas, elevação, movimento, grid e logo.</p></li>
+    <li class="rounded-lg border border-border p-stack-md"><h3 class="type-title-md"><a class="text-fg-brand hover:underline" href={url('/componentes/')}>Componentes →</a></h3><p class="mt-1 type-body-sm text-fg-muted">Botões, formulários, feedback, navegação, tabelas e sobreposições, com HTML pronto.</p></li>
+    <li class="rounded-lg border border-border p-stack-md"><h3 class="type-title-md"><a class="text-fg-brand hover:underline" href={url('/dados/')}>Dados e gráficos →</a></h3><p class="mt-1 type-body-sm text-fg-muted">KPIs, gráficos e a paleta categórica validada para daltonismo em light e dark.</p></li>
+    <li class="rounded-lg border border-border p-stack-md"><h3 class="type-title-md"><a class="text-fg-brand hover:underline" href={url('/slides/')}>Slides →</a></h3><p class="mt-1 type-body-sm text-fg-muted">Capa, seção, conteúdo, métrica e citação em 1920×1080, prontos para apresentar.</p></li>
   </ul>
 </section>
 
@@ -97,11 +98,11 @@ import Docs from '../layouts/Docs.astro';
   <table class="ref-table max-w-text">
     <thead><tr><th scope="col">Arquivo</th><th scope="col">O que é</th></tr></thead>
     <tbody>
-      <tr><td><a href="/ltco/DESIGN.md">DESIGN.md</a></td><td>Fonte única: tokens em YAML e regras de uso em Markdown (formato DESIGN.md do Google).</td></tr>
-      <tr><td><a href="/ltco/ltco.css">ltco.css</a></td><td>Entrada do Tailwind v4 — importa <span class="font-mono">theme.css</span>, <span class="font-mono">modes.css</span> e <span class="font-mono">base.css</span>.</td></tr>
-      <tr><td><a href="/ltco/fonts.css">fonts.css</a></td><td>IBM Plex Sans e Mono auto-hospedadas (latin e latin-ext).</td></tr>
-      <tr><td><a href="/ltco/theme-init.js">theme-init.js</a></td><td>Tema light, dark ou auto, salvo no navegador.</td></tr>
-      <tr><td><a href="/ltco/tokens.json">tokens.json</a></td><td>Tokens no formato DTCG para Figma, motion e outras ferramentas.</td></tr>
+      <tr><td><a href={url('/ltco/DESIGN.md')}>DESIGN.md</a></td><td>Fonte única: tokens em YAML e regras de uso em Markdown (formato DESIGN.md do Google).</td></tr>
+      <tr><td><a href={url('/ltco/ltco.css')}>ltco.css</a></td><td>Entrada do Tailwind v4 — importa <span class="font-mono">theme.css</span>, <span class="font-mono">modes.css</span> e <span class="font-mono">base.css</span>.</td></tr>
+      <tr><td><a href={url('/ltco/fonts.css')}>fonts.css</a></td><td>IBM Plex Sans e Mono auto-hospedadas (latin e latin-ext).</td></tr>
+      <tr><td><a href={url('/ltco/theme-init.js')}>theme-init.js</a></td><td>Tema light, dark ou auto, salvo no navegador.</td></tr>
+      <tr><td><a href={url('/ltco/tokens.json')}>tokens.json</a></td><td>Tokens no formato DTCG para Figma, motion e outras ferramentas.</td></tr>
     </tbody>
   </table>
 </section>

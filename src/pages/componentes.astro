@@ -1,5 +1,6 @@
 ---
 import Docs from '../layouts/Docs.astro';
+import { url } from '../lib/site.ts';
 import Example from '../components/Example.astro';
 import Icon from '../components/Icon.astro';
 ---
@@ -276,7 +277,7 @@ import Icon from '../components/Icon.astro';
   <h3>Top nav</h3>
   <Example preview="block p-0">
     <div class="flex h-14 items-center gap-6 border-b border-border bg-bg px-4">
-      <img src="/logo/ltco-symbol.svg" alt="LTCO" class="size-8">
+      <img src={url('/logo/ltco-symbol.svg')} alt="LTCO" class="size-8">
       <nav aria-label="Principal (exemplo)" class="flex gap-1">
         <a href="#navegacao" aria-current="page" class="rounded-md px-3 py-1.5 type-label-md text-fg aria-[current=page]:bg-bg-subtle">Projetos</a>
         <a href="#navegacao" class="rounded-md px-3 py-1.5 type-label-md text-fg-muted hover:text-fg">Clientes</a>

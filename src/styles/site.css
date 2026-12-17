@@ -68,7 +68,7 @@
   .ref-table td { @apply border-b border-border py-2.5 pr-4 align-top; }
   .ref-table td:first-child { @apply font-mono whitespace-nowrap text-fg; }
 
-  /* Amostras de cor (montadas pelo site.js) */
+  /* Amostras de cor (montadas por src/scripts/foundations.ts) */
   .ramp { @apply grid grid-cols-3 gap-x-3 gap-y-stack-sm sm:grid-cols-4 md:grid-cols-6 xl:auto-cols-fr xl:grid-flow-col xl:grid-cols-none; }
   .swatch-chip { @apply h-14 rounded-md border border-black/5 dark:border-white/10; }
   .swatch-meta { @apply mt-2 font-mono text-xs leading-5 text-fg-muted; }
@@ -86,7 +86,7 @@
   .chart-tooltip { @apply pointer-events-none absolute z-10 min-w-36 rounded-md border border-border bg-surface-raised px-3 py-2 type-body-sm shadow-md; }
   .chart-table th, .chart-table td { @apply py-1.5; }
 
-  /* Slides: frame real de 1920×1080 escalado pelo site.js */
+  /* Slides: frame real de 1920×1080 escalado por src/scripts/slides.ts */
   .slide-viewport { @apply relative aspect-video w-full overflow-hidden rounded-lg border border-border; }
   .slide { @apply absolute top-0 left-0 h-[1080px] w-[1920px] origin-top-left; }
   .slide-grid { @apply pointer-events-none absolute inset-0 hidden grid-cols-12 gap-slide-gutter px-slide-margin-x py-slide-margin-y; }

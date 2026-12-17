@@ -45,7 +45,7 @@
 
   /* Conteúdo */
   .doc > section { @apply border-b border-border py-section-sm; }
-  .doc > section:last-child { @apply border-b-0; }
+  .doc > section:last-of-type { @apply border-b-0; }
   .doc > section > header { @apply mb-stack-lg max-w-text; }
   .doc > section > header > .eyebrow { @apply type-overline text-fg-brand; }
   .doc > section > header > h2 { @apply mt-stack-xs type-headline-sm; }

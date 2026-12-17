@@ -28,6 +28,12 @@ test('página inicial: mesmo texto e mesmo sumário da v1', async () => {
   assert.deepEqual(buildToc(mainHtml(page('/'))), buildToc(mainHtml(v1Page('index'))));
 });
 
+test('fundamentos: mesmo texto e mesmo sumário da v1', async () => {
+  await builtSite();
+  assert.equal(mainText(page('/fundamentos/')), mainText(v1Page('fundamentos')));
+  assert.deepEqual(buildToc(mainHtml(page('/fundamentos/'))), buildToc(mainHtml(v1Page('fundamentos'))));
+});
+
 test('layout: theme-init inline antes de qualquer CSS e menu marcando só a página atual', async () => {
   await builtSite();
   const html = page('/');

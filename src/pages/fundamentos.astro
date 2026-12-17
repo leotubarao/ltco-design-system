@@ -1,4 +1,7 @@
-<!-- title: Fundamentos -->
+---
+import Docs from '../layouts/Docs.astro';
+---
+<Docs title="Fundamentos">
 <div class="max-w-text pt-section-sm">
   <p class="type-overline text-fg-brand">Fundamentos</p>
   <h1 class="mt-stack-sm type-headline-lg">A base de tudo</h1>
@@ -321,28 +324,40 @@
     <p>O logo é um bloco reto azul. Respiro mínimo em volta igual à altura do <span class="font-mono">&gt;</span>; largura mínima de 96px para o wordmark e 24px para o símbolo. Só sobre white, carbon-900 ou electric-600.</p>
   </header>
   <div class="grid gap-stack-sm md:grid-cols-3">
-    <figure><div class="flex h-48 items-center justify-center rounded-lg border border-border bg-white"><img class="w-40" src="assets/logo/ltco-wordmark.svg" alt="Wordmark LTCO sobre branco"></div><figcaption class="mt-2 font-mono text-xs text-fg-muted">sobre white</figcaption></figure>
-    <figure><div class="flex h-48 items-center justify-center rounded-lg bg-carbon-900"><img class="w-40" src="assets/logo/ltco-wordmark.svg" alt="Wordmark LTCO sobre carbon-900"></div><figcaption class="mt-2 font-mono text-xs text-fg-muted">sobre carbon-900</figcaption></figure>
-    <figure><div class="flex h-48 items-center justify-center rounded-lg bg-electric-600"><img class="w-40" src="assets/logo/ltco-wordmark.svg" alt="Wordmark LTCO sobre electric-600"></div><figcaption class="mt-2 font-mono text-xs text-fg-muted">sobre electric-600 (o bloco se funde ao fundo)</figcaption></figure>
+    <figure><div class="flex h-48 items-center justify-center rounded-lg border border-border bg-white"><img class="w-40" src="/logo/ltco-wordmark.svg" alt="Wordmark LTCO sobre branco"></div><figcaption class="mt-2 font-mono text-xs text-fg-muted">sobre white</figcaption></figure>
+    <figure><div class="flex h-48 items-center justify-center rounded-lg bg-carbon-900"><img class="w-40" src="/logo/ltco-wordmark.svg" alt="Wordmark LTCO sobre carbon-900"></div><figcaption class="mt-2 font-mono text-xs text-fg-muted">sobre carbon-900</figcaption></figure>
+    <figure><div class="flex h-48 items-center justify-center rounded-lg bg-electric-600"><img class="w-40" src="/logo/ltco-wordmark.svg" alt="Wordmark LTCO sobre electric-600"></div><figcaption class="mt-2 font-mono text-xs text-fg-muted">sobre electric-600 (o bloco se funde ao fundo)</figcaption></figure>
   </div>
   <div class="mt-stack-md grid gap-stack-sm md:grid-cols-3">
     <figure>
       <div class="flex h-48 items-center justify-center rounded-lg border border-border bg-bg-subtle">
-        <div class="logo-clearspace"><img class="w-40" src="assets/logo/ltco-wordmark.svg" alt="Wordmark LTCO com área de respiro marcada"></div>
+        <div class="logo-clearspace"><img class="w-40" src="/logo/ltco-wordmark.svg" alt="Wordmark LTCO com área de respiro marcada"></div>
       </div>
       <figcaption class="mt-2 font-mono text-xs text-fg-muted">respiro = altura do &gt;</figcaption>
     </figure>
     <figure>
       <div class="flex h-48 items-center justify-center gap-stack-md rounded-lg border border-border bg-bg-subtle">
-        <img style="width: 96px" src="assets/logo/ltco-wordmark.svg" alt="Wordmark LTCO no tamanho mínimo, 96px">
-        <img style="width: 24px" src="assets/logo/ltco-symbol.svg" alt="Símbolo LTCO no tamanho mínimo, 24px">
+        <img style="width: 96px" src="/logo/ltco-wordmark.svg" alt="Wordmark LTCO no tamanho mínimo, 96px">
+        <img style="width: 24px" src="/logo/ltco-symbol.svg" alt="Símbolo LTCO no tamanho mínimo, 24px">
       </div>
       <figcaption class="mt-2 font-mono text-xs text-fg-muted">mínimos · 96px · 24px</figcaption>
     </figure>
     <figure>
-      <div class="flex h-48 items-center justify-center rounded-lg border border-border bg-bg-subtle"><img class="w-28" src="assets/logo/ltco-symbol.svg" alt="Símbolo LTCO"></div>
+      <div class="flex h-48 items-center justify-center rounded-lg border border-border bg-bg-subtle"><img class="w-28" src="/logo/ltco-symbol.svg" alt="Símbolo LTCO"></div>
       <figcaption class="mt-2 font-mono text-xs text-fg-muted">símbolo · avatar, favicon, app</figcaption>
     </figure>
   </div>
-  <p class="mt-stack-md type-body-sm text-fg-muted">Arquivos: <a href="assets/logo/ltco-wordmark.svg">wordmark.svg</a>, <a href="assets/logo/ltco-symbol.svg">symbol.svg</a>, <a href="assets/logo/ltco-symbol-1200.png">symbol-1200.png</a>, <a href="assets/logo/ltco-icon.png">icon.png</a>.</p>
+  <p class="mt-stack-md type-body-sm text-fg-muted">Arquivos: <a href="/logo/ltco-wordmark.svg">wordmark.svg</a>, <a href="/logo/ltco-symbol.svg">symbol.svg</a>, <a href="/logo/ltco-symbol-1200.png">symbol-1200.png</a>, <a href="/logo/ltco-icon.png">icon.png</a>.</p>
 </section>
+
+<script>
+  import { initPairs, initRamps, initRoles, initTypeMeta } from '../scripts/foundations.ts';
+  import { initReplay } from '../scripts/motion.ts';
+
+  initRamps();
+  initRoles();
+  initPairs();
+  initTypeMeta();
+  initReplay();
+</script>
+</Docs>

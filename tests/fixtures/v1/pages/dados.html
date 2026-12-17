@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dados e gráficos · LTCO Design System</title>
+  <meta name="description" content="Design system da LTCO: tokens, componentes, dados e slides em light e dark, sobre Tailwind v4.">
+  <script src="assets/ltco/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/ltco/fonts.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/logo/ltco-icon.png">
+  <script src="assets/site.js" defer></script>
+</head>
+<body class="bg-bg text-fg type-body-md">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="sticky top-0 z-40 border-b border-border bg-bg">
+    <div class="mx-auto flex h-14 max-w-wide items-center gap-6 px-gutter">
+      <a class="flex shrink-0 items-center gap-3" href="index.html">
+        <img class="h-7 w-auto" src="assets/logo/ltco-wordmark.svg" alt="LTCO" width="81" height="28">
+        <span class="hidden type-overline text-fg-muted sm:inline">Design System</span>
+      </a>
+      <nav class="site-nav flex min-w-0 flex-1 gap-1 overflow-x-auto" aria-label="Páginas">
+<a class="nav-link" href="index.html">Visão geral</a>
+<a class="nav-link" href="fundamentos.html">Fundamentos</a>
+<a class="nav-link" href="componentes.html">Componentes</a>
+<a class="nav-link" href="dados.html" aria-current="page">Dados e gráficos</a>
+<a class="nav-link" href="slides.html">Slides</a>
+      </nav>
+      <div class="theme-toggle" role="group" aria-label="Tema">
+        <button type="button" data-theme-set="auto" aria-pressed="false">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mx-auto flex max-w-wide">
+    <aside class="sidebar hidden w-60 shrink-0 lg:block">
+      <nav aria-label="Nesta página">
+        <p class="type-overline text-fg-muted">Nesta página</p>
+<ol class="toc">
+<li><a class="toc-link" href="#dados">Dashboard</a></li>
+<li><a class="toc-link" href="#paleta-dados">Paleta de dados</a></li>
+</ol>
+      </nav>
+    </aside>
+
+    <main id="conteudo" class="doc min-w-0 flex-1 px-gutter pb-section-md">
+<div class="max-w-text pt-section-sm">
+  <p class="type-overline text-fg-brand">Dados e gráficos</p>
+  <h1 class="mt-stack-sm type-headline-lg">Números que se leem de primeira</h1>
+  <p class="mt-stack-sm type-body-lg text-fg-muted">KPIs em Plex Mono com algarismos tabulares, gráficos com a paleta categórica validada para daltonismo e o mesmo desenho em light e dark. Passe o mouse ou use as setas sobre um gráfico para ler os valores.</p>
+</div>
+
+<section id="dados" data-nav="Dashboard">
+  <header>
+    <p class="eyebrow">01 · Dashboard</p>
+    <h2>KPIs, linhas e colunas</h2>
+    <p>Grade em <span class="font-mono">border</span>, rótulos em Plex Mono com <span class="font-mono">fg-muted</span>, linhas de 2px, colunas de até 24px com topo arredondado. Texto nunca usa a cor da série — a cor fica na marca ao lado.</p>
+  </header>
+
+  <div class="grid gap-stack-sm sm:grid-cols-2 xl:grid-cols-4">
+    <article class="rounded-lg border border-border bg-surface p-6">
+      <p class="type-label-md text-fg-muted">Receita do mês</p>
+      <p class="mt-2 type-data-lg text-fg">R$ 128.450</p>
+      <div class="mt-2 flex items-center justify-between gap-3">
+        <p class="flex items-center gap-1 type-body-sm text-success-fg"><svg class="lucide lucide-trending-up size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6" /><path d="m22 7-8.5 8.5-5-5L2 17" /></svg> +12,4% <span class="text-fg-muted">vs. nov</span></p>
+        <span data-sparkline="84,88,91,87,95,99,97,104,108,112,114,128"></span>
+      </div>
+    </article>
+    <article class="rounded-lg border border-border bg-surface p-6">
+      <p class="type-label-md text-fg-muted">Projetos ativos</p>
+      <p class="mt-2 type-data-lg text-fg">14</p>
+      <p class="mt-2 flex items-center gap-1 type-body-sm text-success-fg"><svg class="lucide lucide-trending-up size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6" /><path d="m22 7-8.5 8.5-5-5L2 17" /></svg> +2 <span class="text-fg-muted">vs. nov</span></p>
+    </article>
+    <article class="rounded-lg border border-border bg-surface p-6">
+      <p class="type-label-md text-fg-muted">Disponibilidade</p>
+      <p class="mt-2 type-data-lg text-fg">99,98%</p>
+      <p class="mt-2 type-body-sm text-fg-muted">Últimos 30 dias · meta 99,9%</p>
+    </article>
+    <article class="rounded-lg border border-border bg-surface p-6">
+      <p class="type-label-md text-fg-muted">Prazo médio de entrega</p>
+      <p class="mt-2 type-data-lg text-fg">5,2 <span class="type-data-md text-fg-muted">sem.</span></p>
+      <p class="mt-2 flex items-center gap-1 type-body-sm text-success-fg"><svg class="lucide lucide-trending-down size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 17h6v-6" /><path d="m22 17-8.5-8.5-5 5L2 7" /></svg> −0,8 sem. <span class="text-fg-muted">vs. 2025</span></p>
+    </article>
+  </div>
+
+  <div class="mt-stack-md grid gap-stack-sm xl:grid-cols-2">
+    <figure class="min-w-0 rounded-lg border border-border bg-surface p-6">
+      <figcaption>
+        <h3 class="mb-0 type-title-md">Visitas por canal</h3>
+        <p class="type-body-sm text-fg-muted">Visitas por mês em 2026</p>
+      </figcaption>
+      <div class="mt-stack-sm" data-chart="line" data-source="dados-visitas" data-label="Gráfico de linhas: visitas por canal em 2026"></div>
+    </figure>
+    <figure class="min-w-0 rounded-lg border border-border bg-surface p-6">
+      <figcaption>
+        <h3 class="mb-0 type-title-md">Horas por tipo de projeto</h3>
+        <p class="type-body-sm text-fg-muted">Horas trabalhadas, 2025 e 2026</p>
+      </figcaption>
+      <div class="mt-stack-sm" data-chart="bar" data-source="dados-horas" data-label="Gráfico de colunas: horas por tipo de projeto, 2025 e 2026"></div>
+    </figure>
+  </div>
+
+  <script type="application/json" id="dados-visitas">
+    {
+      "labels": ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
+      "series": [
+        { "name": "Busca orgânica", "values": [12400, 13100, 14800, 14200, 16900, 18300, 17600, 19800, 21400, 22900, 24100, 26300] },
+        { "name": "Redes sociais", "values": [8200, 9400, 8900, 11200, 10600, 12800, 14100, 13300, 15600, 16200, 17900, 18400] },
+        { "name": "Indicação", "values": [3100, 3400, 3900, 4200, 4100, 4800, 5200, 5600, 5900, 6400, 6800, 7300] }
+      ]
+    }
+  </script>
+  <script type="application/json" id="dados-horas">
+    {
+      "labels": ["Sites", "Sistemas", "Apps", "Manutenção", "Design", "Consultoria"],
+      "series": [
+        { "name": "2026", "values": [480, 820, 340, 240, 260, 140] },
+        { "name": "2025", "values": [420, 610, 180, 260, 210, 90] }
+      ]
+    }
+  </script>
+
+  <h3 class="mt-stack-xl">Cores no código</h3>
+  <p class="mb-stack-sm max-w-text type-body-sm text-fg-muted">Em SVG, use as classes <span class="font-mono">stroke-chart-N</span> e <span class="font-mono">fill-chart-N</span>: elas seguem o tema do elemento. Para canvas ou bibliotecas de gráfico, leia as variáveis do elemento onde o gráfico vive.</p>
+  <div class="flex max-w-text items-start gap-2">
+    <pre class="code min-w-0 flex-1" tabindex="0"><code id="snippet-chart">// Cores das 8 séries no tema do elemento (light, dark ou superfície de marca)
+const styles = getComputedStyle(chartElement);
+const series = Array.from({ length: 8 }, (_, i) =&gt;
+  styles.getPropertyValue(`--ltco-chart-${i + 1}`).trim(),
+);
+// light → ['#1818E8', '#A96600', '#DB479A', …]</code></pre>
+    <button type="button" class="rounded-md border border-border-strong px-3 py-1.5 type-label-sm text-fg-muted hover:text-fg" data-copy="snippet-chart">Copiar</button>
+  </div>
+</section>
+
+<section id="paleta-dados" data-nav="Paleta de dados">
+  <header>
+    <p class="eyebrow">02 · Paleta de dados</p>
+    <h2>Categórica, sequencial e divergente</h2>
+    <p>A cor faz um trabalho por vez: identidade (categórica), magnitude (sequencial) ou polaridade (divergente). As cores de status ficam de fora — elas significam bom ou ruim.</p>
+  </header>
+
+  <h3>Categórica — 8 posições em ordem fixa</h3>
+  <p class="mb-stack-md max-w-text type-body-sm text-fg-muted">Nunca recicladas: uma 9ª série vira “Outros” ou small multiples. A cor segue a entidade, não a posição no ranking. O amarelo puro não entra como série — sumiria sobre o branco.</p>
+  <div class="grid gap-stack-sm md:grid-cols-2">
+    <div class="light rounded-lg border border-border p-stack-sm" data-roles="chart-1, chart-2, chart-3, chart-4, chart-5, chart-6, chart-7, chart-8">
+      <p class="type-label-md">light</p>
+      <div class="mt-2 flex h-6 gap-0.5" aria-hidden="true"><span class="flex-1 rounded-xs bg-chart-1"></span><span class="flex-1 rounded-xs bg-chart-2"></span><span class="flex-1 rounded-xs bg-chart-3"></span><span class="flex-1 rounded-xs bg-chart-4"></span><span class="flex-1 rounded-xs bg-chart-5"></span><span class="flex-1 rounded-xs bg-chart-6"></span><span class="flex-1 rounded-xs bg-chart-7"></span><span class="flex-1 rounded-xs bg-chart-8"></span></div>
+      <ul class="mt-2 grid sm:grid-cols-2 sm:gap-x-6" data-role-list></ul>
+    </div>
+    <div class="dark rounded-lg border border-border p-stack-sm" data-roles="chart-1, chart-2, chart-3, chart-4, chart-5, chart-6, chart-7, chart-8">
+      <p class="type-label-md">dark</p>
+      <div class="mt-2 flex h-6 gap-0.5" aria-hidden="true"><span class="flex-1 rounded-xs bg-chart-1"></span><span class="flex-1 rounded-xs bg-chart-2"></span><span class="flex-1 rounded-xs bg-chart-3"></span><span class="flex-1 rounded-xs bg-chart-4"></span><span class="flex-1 rounded-xs bg-chart-5"></span><span class="flex-1 rounded-xs bg-chart-6"></span><span class="flex-1 rounded-xs bg-chart-7"></span><span class="flex-1 rounded-xs bg-chart-8"></span></div>
+      <ul class="mt-2 grid sm:grid-cols-2 sm:gap-x-6" data-role-list></ul>
+    </div>
+  </div>
+  <table class="ref-table mt-stack-md max-w-text">
+    <thead><tr><th scope="col">Checagem do validador</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+    <tbody>
+      <tr><td>Daltonismo — pior vizinho (meta ≥ 8)</td><td class="font-mono">ΔE 14,9</td><td class="font-mono">ΔE 15,3</td></tr>
+      <tr><td>Visão normal — pior par (mín. 15)</td><td class="font-mono">18,8</td><td class="font-mono">17,9</td></tr>
+      <tr><td>Contraste contra bg (mín. 3:1)</td><td class="font-mono">passa</td><td class="font-mono">passa</td></tr>
+      <tr><td>Faixa de luminosidade e croma ≥ 0,10</td><td class="font-mono">passa</td><td class="font-mono">passa</td></tr>
+    </tbody>
+  </table>
+
+  <div class="mt-stack-xl grid gap-stack-lg lg:grid-cols-2">
+    <div>
+      <h3>Sequencial — magnitude</h3>
+      <p class="mb-stack-sm type-body-sm text-fg-muted">Uma rampa só, do claro ao escuro. No dark a âncora inverte: o mais intenso é o mais claro.</p>
+      <div class="light rounded-lg border border-border p-stack-sm">
+        <p class="mb-2 font-mono text-xs text-fg-muted">light · electric-100 → electric-800</p>
+        <div class="flex h-8 gap-0.5" aria-hidden="true"><span class="flex-1 rounded-xs bg-electric-100"></span><span class="flex-1 rounded-xs bg-electric-200"></span><span class="flex-1 rounded-xs bg-electric-300"></span><span class="flex-1 rounded-xs bg-electric-400"></span><span class="flex-1 rounded-xs bg-electric-500"></span><span class="flex-1 rounded-xs bg-electric-600"></span><span class="flex-1 rounded-xs bg-electric-700"></span><span class="flex-1 rounded-xs bg-electric-800"></span></div>
+      </div>
+      <div class="dark mt-2 rounded-lg border border-border p-stack-sm">
+        <p class="mb-2 font-mono text-xs text-fg-muted">dark · electric-800 → electric-200</p>
+        <div class="flex h-8 gap-0.5" aria-hidden="true"><span class="flex-1 rounded-xs bg-electric-800"></span><span class="flex-1 rounded-xs bg-electric-700"></span><span class="flex-1 rounded-xs bg-electric-600"></span><span class="flex-1 rounded-xs bg-electric-500"></span><span class="flex-1 rounded-xs bg-electric-400"></span><span class="flex-1 rounded-xs bg-electric-300"></span><span class="flex-1 rounded-xs bg-electric-200"></span></div>
+      </div>
+    </div>
+    <div>
+      <h3>Divergente — polaridade</h3>
+      <p class="mb-stack-sm type-body-sm text-fg-muted">Azul × laranja, seguro para daltônicos, com o meio neutro (cinza, nunca uma cor).</p>
+      <div class="light rounded-lg border border-border p-stack-sm">
+        <p class="mb-2 font-mono text-xs text-fg-muted">light · meio carbon-200</p>
+        <div class="flex h-8 gap-0.5" aria-hidden="true"><span class="flex-1 rounded-xs bg-electric-700"></span><span class="flex-1 rounded-xs bg-electric-500"></span><span class="flex-1 rounded-xs bg-electric-300"></span><span class="flex-1 rounded-xs bg-carbon-200"></span><span class="flex-1 rounded-xs bg-orange-300"></span><span class="flex-1 rounded-xs bg-orange-500"></span><span class="flex-1 rounded-xs bg-orange-700"></span></div>
+      </div>
+      <div class="dark mt-2 rounded-lg border border-border p-stack-sm">
+        <p class="mb-2 font-mono text-xs text-fg-muted">dark · meio carbon-700</p>
+        <div class="flex h-8 gap-0.5" aria-hidden="true"><span class="flex-1 rounded-xs bg-electric-700"></span><span class="flex-1 rounded-xs bg-electric-500"></span><span class="flex-1 rounded-xs bg-electric-300"></span><span class="flex-1 rounded-xs bg-carbon-700"></span><span class="flex-1 rounded-xs bg-orange-300"></span><span class="flex-1 rounded-xs bg-orange-500"></span><span class="flex-1 rounded-xs bg-orange-700"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    </main>
+  </div>
+
+  <footer class="border-t border-border">
+    <div class="mx-auto flex max-w-wide flex-wrap items-center justify-between gap-4 px-gutter py-stack-lg type-body-sm text-fg-muted">
+      <p>LTCO Design System · gerado a partir do <a href="assets/ltco/DESIGN.md">DESIGN.md</a></p>
+      <p class="font-mono">IBM Plex Sans + IBM Plex Mono · Tailwind v4 · <a href="https://ltco.com.br" rel="external">ltco.com.br</a></p>
+    </div>
+  </footer>
+</body>
+</html>

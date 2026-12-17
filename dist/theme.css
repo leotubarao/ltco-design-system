@@ -1,4 +1,4 @@
-/* Gerado por scripts/build.mjs a partir do DESIGN.md — não edite. */
+/* Gerado por src/tokens/build.ts a partir do DESIGN.md — não edite. */
 @theme static {
   --color-*: initial;
   --color-white: #ffffff;

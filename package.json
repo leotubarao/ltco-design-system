@@ -5,11 +5,13 @@
   "description": "Design system da LTCO — DESIGN.md como fonte única de tokens, exportado para Tailwind v4 e DTCG.",
   "type": "module",
   "scripts": {
-    "test": "node --test \"tests/**/*.test.mjs\"",
-    "lint": "node scripts/lint.mjs",
-    "palette": "node scripts/palette.mjs",
-    "contrast": "node scripts/check-contrast.mjs",
-    "build": "node scripts/build.mjs && node scripts/build-site.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\" \"tests/**/*.test.ts\"",
+    "lint": "node src/tokens/lint.ts",
+    "palette": "node src/tokens/palette.ts",
+    "contrast": "node src/tokens/contrast.ts",
+    "tokens": "node src/tokens/build.ts",
+    "build": "npm run tokens && node scripts/build-site.mjs",
+    "check": "tsc --noEmit",
     "test:ui": "node scripts/snap.mjs",
     "dev": "node scripts/build-site.mjs && tailwindcss -i src/site.css -o site/assets/site.css --watch"
   },
@@ -19,10 +21,13 @@
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "@google/design.md": "0.4.0",
     "@tailwindcss/cli": "^4.3.5",
+    "@types/culori": "^4.0.1",
+    "@types/node": "^24.19.4",
     "culori": "4.0.2",
     "lucide-static": "^1.88.0",
     "playwright": "^1.65.2",
     "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
     "yaml": "2.9.1"
   }
 }

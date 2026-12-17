@@ -1,4 +1,4 @@
-/* LTCO Design System — entrada para Tailwind v4. Gerado por scripts/build.mjs a partir do DESIGN.md. */
+/* LTCO Design System — entrada para Tailwind v4. Gerado por src/tokens/build.ts a partir do DESIGN.md. */
 @import "tailwindcss";
 @import "./theme.css";
 @import "./modes.css";

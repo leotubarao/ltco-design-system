@@ -53,6 +53,9 @@ for (const [route, sections] of Object.entries(PAGE_SECTIONS)) {
     // A última seção fecha a página sem linha (scripts da página vêm depois dela no <main>).
     const lastBorder = await page.$$eval('main > section', (all) => (all.length ? getComputedStyle(all[all.length - 1]).borderBottomWidth : '0px'));
     if (lastBorder !== '0px') problems.push(`${where}: última seção com borda inferior (${lastBorder})`);
+    // Conteúdo largo (código dos exemplos, tabelas) rola dentro do próprio bloco, nunca a página.
+    const overflowX = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (overflowX > 0) problems.push(`${where}: página rola na horizontal (${overflowX}px além da janela)`);
 
     // Única exclusão: os exemplos de combinação proibida em fundamentos#combinacoes, reprovados de propósito.
     const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).exclude('[data-contrast-demo]').analyze();

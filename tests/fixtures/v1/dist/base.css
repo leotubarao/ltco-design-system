@@ -1,0 +1,45 @@
+/* LTCO Design System — base. As fontes ficam em dist/fonts.css (gerado pelo build). */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Papéis aqui usam --ltco-* (resolvidos no próprio elemento), não --color-* (resolvidos no :root):
+   assim foco e seleção seguem o tema mais próximo, inclusive em .theme-electric/.theme-signal aninhados. */
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--ltco-bg);
+    color: var(--ltco-fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ltco-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--ltco-accent);
+    color: var(--ltco-on-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

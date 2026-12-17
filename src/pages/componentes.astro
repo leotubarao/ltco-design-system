@@ -1,0 +1,464 @@
+---
+import Docs from '../layouts/Docs.astro';
+import Example from '../components/Example.astro';
+import Icon from '../components/Icon.astro';
+---
+<Docs title="Componentes">
+<div class="max-w-text pt-section-sm">
+  <p class="type-overline text-fg-brand">Componentes</p>
+  <h1 class="mt-stack-sm type-headline-lg">Receitas prontas em HTML + Tailwind</h1>
+  <p class="mt-stack-sm type-body-lg text-fg-muted">Cada exemplo é o próprio código abaixo dele — copie e cole. Tudo usa papéis (<span class="font-mono">bg-primary</span>, <span class="font-mono">text-fg</span>…), então funciona em light, dark e nas superfícies de marca. Ícones: <a href="https://lucide.dev" rel="external">Lucide</a>, traço 1.5.</p>
+</div>
+
+<section id="botoes" data-nav="Botões e links">
+  <header>
+    <p class="eyebrow">01 · Ação</p>
+    <h2>Botões e links</h2>
+    <p>Um <span class="font-mono">primary</span> por tela — a ação principal. <span class="font-mono">accent</span> (amarelo) é destaque pontual, nunca ação destrutiva. Todo botão tem hover, foco visível, disabled e, quando couber, loading.</p>
+  </header>
+
+  <h3>Variantes</h3>
+  <Example>
+    <button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 type-label-md text-on-primary transition-colors duration-fast ease-standard hover:bg-primary-hover">Publicar</button>
+    <button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-bg-subtle px-4 type-label-md text-fg transition-colors duration-fast ease-standard hover:bg-border">Salvar rascunho</button>
+    <button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border-strong bg-bg px-4 type-label-md text-fg transition-colors duration-fast ease-standard hover:bg-bg-subtle">Pré-visualizar</button>
+    <button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md px-3 type-label-md text-fg-brand transition-colors duration-fast ease-standard hover:bg-bg-subtle">Cancelar</button>
+    <button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-accent px-4 type-label-md text-on-accent transition-colors duration-fast ease-standard hover:bg-signal-400">Novo</button>
+    <button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-danger-solid px-4 type-label-md text-on-danger transition-colors duration-fast ease-standard hover:bg-red-700"><Icon name="trash-2" class="size-4" /> Excluir</button>
+  </Example>
+
+  <h3 class="mt-stack-xl">Tamanhos, ícone e estados</h3>
+  <Example>
+    <button type="button" class="inline-flex h-8 items-center justify-center gap-1.5 rounded-md bg-primary px-3 type-label-sm text-on-primary transition-colors duration-fast ease-standard hover:bg-primary-hover">Pequeno</button>
+    <button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 type-label-md text-on-primary transition-colors duration-fast ease-standard hover:bg-primary-hover">Médio <Icon name="arrow-right" class="size-4" /></button>
+    <button type="button" class="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-5 type-body-md font-medium text-on-primary transition-colors duration-fast ease-standard hover:bg-primary-hover">Grande</button>
+    <button type="button" class="inline-flex size-10 items-center justify-center rounded-md border border-border-strong text-fg transition-colors duration-fast ease-standard hover:bg-bg-subtle" aria-label="Adicionar"><Icon name="plus" class="size-5" /></button>
+    <button type="button" class="inline-flex h-10 w-36 items-center justify-center gap-2 rounded-md bg-primary px-4 type-label-md text-on-primary" aria-busy="true"><Icon name="loader-circle" class="size-4 animate-spin" /> Salvando…</button>
+    <button type="button" class="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 type-label-md text-on-primary disabled:cursor-not-allowed disabled:opacity-50" disabled>Indisponível</button>
+  </Example>
+
+  <h3 class="mt-stack-xl">Link</h3>
+  <Example preview="block">
+    <p class="max-w-text type-body-md text-fg">Os tokens seguem o formato DTCG. Veja o <a class="text-link underline decoration-1 underline-offset-[3px] hover:decoration-2" href="#botoes">guia de integração</a> para usar no Figma.</p>
+  </Example>
+</section>
+
+<section id="formularios" data-nav="Formulários">
+  <header>
+    <p class="eyebrow">02 · Formulário</p>
+    <h2>Campos e controles</h2>
+    <p>Label sempre visível acima do campo; ajuda abaixo em <span class="font-mono">fg-muted</span>; erro em <span class="font-mono">danger-fg</span> com ícone, ligado ao campo por <span class="font-mono">aria-describedby</span>.</p>
+  </header>
+
+  <div class="grid gap-stack-lg xl:grid-cols-2">
+    <div>
+      <h3>Field com ajuda</h3>
+      <Example preview="block">
+        <div class="grid max-w-sm gap-1.5">
+          <label for="f-email" class="type-label-md text-fg">E-mail</label>
+          <input id="f-email" type="email" placeholder="voce@empresa.com.br" aria-describedby="f-email-ajuda" class="h-10 w-full rounded-md border border-border-strong bg-bg px-3 type-body-md text-fg placeholder:text-fg-muted focus:border-ring focus:ring-1 focus:ring-ring focus:outline-none">
+          <p id="f-email-ajuda" class="type-body-sm text-fg-muted">Usado só para avisos do projeto.</p>
+        </div>
+      </Example>
+    </div>
+    <div>
+      <h3>Field com erro</h3>
+      <Example preview="block">
+        <div class="grid max-w-sm gap-1.5">
+          <label for="f-dominio" class="type-label-md text-fg">Domínio</label>
+          <input id="f-dominio" type="text" value="ltco com br" aria-invalid="true" aria-describedby="f-dominio-erro" class="h-10 w-full rounded-md border border-danger-solid bg-bg px-3 type-body-md text-fg focus:ring-1 focus:ring-danger-solid focus:outline-none">
+          <p id="f-dominio-erro" class="flex items-center gap-1.5 type-body-sm text-danger-fg"><Icon name="circle-x" class="size-4 shrink-0" /> Use o formato exemplo.com.br, sem espaços.</p>
+        </div>
+      </Example>
+    </div>
+    <div>
+      <h3>Textarea e select</h3>
+      <Example preview="block">
+        <div class="grid max-w-sm gap-stack-sm">
+          <div class="grid gap-1.5">
+            <label for="f-tipo" class="type-label-md text-fg">Tipo de projeto</label>
+            <div class="relative">
+              <select id="f-tipo" class="h-10 w-full appearance-none rounded-md border border-border-strong bg-bg pr-9 pl-3 type-body-md text-fg focus:border-ring focus:ring-1 focus:ring-ring focus:outline-none">
+                <option>Site institucional</option>
+                <option>Sistema web</option>
+                <option>Aplicativo</option>
+              </select>
+              <Icon name="chevron-down" class="pointer-events-none absolute top-2.5 right-3 size-5 text-fg-muted" />
+            </div>
+          </div>
+          <div class="grid gap-1.5">
+            <label for="f-briefing" class="type-label-md text-fg">Briefing</label>
+            <textarea id="f-briefing" rows="3" placeholder="Conte o objetivo do projeto" class="w-full rounded-md border border-border-strong bg-bg px-3 py-2 type-body-md text-fg placeholder:text-fg-muted focus:border-ring focus:ring-1 focus:ring-ring focus:outline-none"></textarea>
+          </div>
+        </div>
+      </Example>
+    </div>
+    <div>
+      <h3>Busca e campo desabilitado</h3>
+      <Example preview="block">
+        <div class="grid max-w-sm gap-stack-sm">
+          <div class="relative">
+            <Icon name="search" class="pointer-events-none absolute top-2.5 left-3 size-5 text-fg-muted" />
+            <input type="search" aria-label="Buscar projetos" placeholder="Buscar projetos" class="h-10 w-full rounded-md border border-border-strong bg-bg pr-3 pl-10 type-body-md text-fg placeholder:text-fg-muted focus:border-ring focus:ring-1 focus:ring-ring focus:outline-none">
+          </div>
+          <input type="text" aria-label="Código do cliente" value="LTCO-0042" disabled class="h-10 w-full rounded-md border border-border-strong bg-bg-subtle px-3 font-mono text-sm text-fg disabled:cursor-not-allowed disabled:opacity-50">
+        </div>
+      </Example>
+    </div>
+    <div>
+      <h3>Checkbox e radio</h3>
+      <Example preview="block">
+        <fieldset class="grid gap-2">
+          <legend class="mb-1 type-label-md text-fg">Entregas</legend>
+          <label class="flex items-center gap-2.5 type-body-md text-fg"><input type="checkbox" checked class="size-[18px] accent-primary"> Site</label>
+          <label class="flex items-center gap-2.5 type-body-md text-fg"><input type="checkbox" class="size-[18px] accent-primary"> Painel administrativo</label>
+        </fieldset>
+        <fieldset class="mt-stack-sm grid gap-2">
+          <legend class="mb-1 type-label-md text-fg">Prazo</legend>
+          <label class="flex items-center gap-2.5 type-body-md text-fg"><input type="radio" name="prazo" checked class="size-[18px] accent-primary"> 6 semanas</label>
+          <label class="flex items-center gap-2.5 type-body-md text-fg"><input type="radio" name="prazo" class="size-[18px] accent-primary"> 12 semanas</label>
+        </fieldset>
+      </Example>
+    </div>
+    <div>
+      <h3>Switch</h3>
+      <Example preview="block">
+        <div class="flex items-center justify-between gap-4 max-w-sm">
+          <span id="sw-avisos" class="type-body-md text-fg">Avisos por e-mail</span>
+          <button type="button" role="switch" aria-checked="true" aria-labelledby="sw-avisos" class="group relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-border-strong transition-colors duration-fast ease-standard aria-checked:bg-primary">
+            <span class="ml-0.5 size-4 rounded-full bg-white shadow-xs transition-transform duration-fast ease-standard group-aria-checked:translate-x-4"></span>
+          </button>
+        </div>
+      </Example>
+    </div>
+  </div>
+</section>
+
+<section id="feedback" data-nav="Feedback">
+  <header>
+    <p class="eyebrow">03 · Feedback</p>
+    <h2>Status, avisos e carregamento</h2>
+    <p>Status nunca é só cor: sempre com texto e, nos avisos, ícone. As cores de status são reservadas — não viram destaque de marca nem série de gráfico.</p>
+  </header>
+
+  <h3>Badges e tags</h3>
+  <Example>
+    <span class="inline-flex h-[22px] items-center rounded-full bg-bg-subtle px-2 type-label-sm text-fg">Rascunho</span>
+    <span class="inline-flex h-[22px] items-center gap-1 rounded-full bg-success-bg px-2 type-label-sm text-success-fg"><span class="size-1.5 rounded-full bg-success-solid"></span>No ar</span>
+    <span class="inline-flex h-[22px] items-center gap-1 rounded-full bg-warning-bg px-2 type-label-sm text-warning-fg"><span class="size-1.5 rounded-full bg-warning-solid"></span>Em revisão</span>
+    <span class="inline-flex h-[22px] items-center gap-1 rounded-full bg-danger-bg px-2 type-label-sm text-danger-fg"><span class="size-1.5 rounded-full bg-danger-solid"></span>Falhou</span>
+    <span class="inline-flex h-[22px] items-center gap-1 rounded-full bg-info-bg px-2 type-label-sm text-info-fg"><span class="size-1.5 rounded-full bg-info-solid"></span>Novo</span>
+    <span class="inline-flex items-center rounded-xs border border-border px-1.5 py-0.5 font-mono text-xs text-fg-muted">v0.1.0</span>
+    <span class="inline-flex items-center rounded-xs border border-border px-1.5 py-0.5 font-mono text-xs text-fg-muted">tailwind</span>
+  </Example>
+
+  <h3 class="mt-stack-xl">Alerts</h3>
+  <Example preview="grid gap-3">
+    <div class="flex gap-3 rounded-lg border border-success-border bg-success-bg p-4 type-body-sm text-success-fg">
+      <Icon name="circle-check" class="size-5 shrink-0" />
+      <div><p class="font-medium">Deploy concluído</p><p>A versão 2.4 está no ar desde 14:32.</p></div>
+    </div>
+    <div class="flex gap-3 rounded-lg border border-warning-border bg-warning-bg p-4 type-body-sm text-warning-fg">
+      <Icon name="triangle-alert" class="size-5 shrink-0" />
+      <div><p class="font-medium">Certificado vence em 7 dias</p><p>Renove o SSL de ltco.com.br para evitar avisos no navegador.</p></div>
+    </div>
+    <div class="flex gap-3 rounded-lg border border-danger-border bg-danger-bg p-4 type-body-sm text-danger-fg">
+      <Icon name="circle-x" class="size-5 shrink-0" />
+      <div><p class="font-medium">Pagamento recusado</p><p>O cartão final 4821 foi recusado. Atualize a forma de pagamento.</p></div>
+    </div>
+    <div class="flex gap-3 rounded-lg border border-info-border bg-info-bg p-4 type-body-sm text-info-fg">
+      <Icon name="info" class="size-5 shrink-0" />
+      <div><p class="font-medium">Manutenção programada</p><p>Domingo, das 2h às 4h, o painel fica somente leitura.</p></div>
+    </div>
+  </Example>
+
+  <h3 class="mt-stack-xl">Toast</h3>
+  <Example preview="block">
+    <button type="button" data-toast="toast-salvo" class="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border-strong bg-bg px-4 type-label-md text-fg transition-colors duration-fast ease-standard hover:bg-bg-subtle">Mostrar toast</button>
+    <template id="toast-salvo">
+      <div class="toast flex w-[360px] max-w-full items-start gap-3 rounded-xl border border-border bg-surface-raised p-4 type-body-sm text-fg shadow-lg">
+        <Icon name="circle-check" class="size-5 shrink-0 text-success-fg" />
+        <p class="flex-1"><span class="font-medium">Alterações salvas.</span> O cliente já vê a nova versão.</p>
+        <button type="button" data-toast-close aria-label="Fechar aviso" class="rounded-sm text-fg-muted hover:text-fg"><Icon name="x" class="size-4" /></button>
+      </div>
+    </template>
+  </Example>
+
+  <h3 class="mt-stack-xl">Progresso, skeleton e estado vazio</h3>
+  <div class="grid gap-stack-lg xl:grid-cols-3">
+    <Example preview="block">
+      <div class="grid gap-2">
+        <div class="flex justify-between type-body-sm"><span class="text-fg">Enviando arquivos</span><span class="font-mono text-fg-muted">64%</span></div>
+        <div role="progressbar" aria-label="Enviando arquivos" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" class="h-2 overflow-hidden rounded-full bg-bg-subtle">
+          <div class="h-full w-[64%] rounded-full bg-primary"></div>
+        </div>
+      </div>
+    </Example>
+    <Example preview="block">
+      <div role="status" class="grid gap-3">
+        <span class="sr-only">Carregando…</span>
+        <div class="h-4 w-2/3 animate-pulse rounded-sm bg-bg-subtle"></div>
+        <div class="h-4 w-full animate-pulse rounded-sm bg-bg-subtle"></div>
+        <div class="h-4 w-5/6 animate-pulse rounded-sm bg-bg-subtle"></div>
+      </div>
+    </Example>
+    <Example preview="block">
+      <div class="grid justify-items-center gap-2 py-4 text-center">
+        <span class="grid size-10 place-items-center rounded-full bg-bg-subtle text-fg-muted"><Icon name="inbox" class="size-5" /></span>
+        <p class="type-title-md text-fg">Nenhum projeto ainda</p>
+        <p class="max-w-64 type-body-sm text-fg-muted">Crie o primeiro para acompanhar prazos e entregas.</p>
+        <button type="button" class="mt-2 inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 type-label-sm text-on-primary hover:bg-primary-hover"><Icon name="plus" class="size-4" /> Novo projeto</button>
+      </div>
+    </Example>
+  </div>
+</section>
+
+<section id="estrutura" data-nav="Estrutura">
+  <header>
+    <p class="eyebrow">04 · Estrutura</p>
+    <h2>Cards, abas e avatares</h2>
+    <p>Cards são <span class="font-mono">surface</span> com borda; sombra só no hover dos interativos. Abas usam <span class="font-mono">role="tablist"</span> e as setas do teclado.</p>
+  </header>
+
+  <div class="grid gap-stack-lg xl:grid-cols-2">
+    <div>
+      <h3>Card</h3>
+      <Example preview="grid gap-3 sm:grid-cols-2">
+        <article class="rounded-lg border border-border bg-surface p-6">
+          <p class="type-overline text-fg-muted">Projeto</p>
+          <h4 class="mt-1 type-title-md text-fg">Portal do cliente</h4>
+          <p class="mt-2 type-body-sm text-fg-muted">Sistema web com login, faturas e chamados.</p>
+        </article>
+        <a href="#estrutura" class="block rounded-lg border border-border bg-surface p-6 transition-shadow duration-fast ease-standard hover:shadow-sm">
+          <p class="type-overline text-fg-muted">Interativo</p>
+          <p class="mt-1 flex items-center gap-1.5 type-title-md text-fg">Abrir painel <Icon name="arrow-right" class="size-4" /></p>
+          <p class="mt-2 type-body-sm text-fg-muted">Ganha shadow-sm no hover.</p>
+        </a>
+      </Example>
+    </div>
+    <div>
+      <h3>Avatar</h3>
+      <Example>
+        <span class="inline-flex size-8 items-center justify-center rounded-full bg-primary type-label-sm text-on-primary">LT</span>
+        <span class="inline-flex size-10 items-center justify-center rounded-full bg-primary type-label-md text-on-primary">LT</span>
+        <span class="inline-flex size-12 items-center justify-center rounded-full bg-accent type-label-md text-on-accent">MC</span>
+        <span class="flex -space-x-2">
+          <span class="inline-flex size-8 items-center justify-center rounded-full bg-primary type-label-sm text-on-primary ring-2 ring-bg">AN</span>
+          <span class="inline-flex size-8 items-center justify-center rounded-full bg-carbon-700 type-label-sm text-white ring-2 ring-bg">BR</span>
+          <span class="inline-flex size-8 items-center justify-center rounded-full bg-bg-subtle type-label-sm text-fg ring-2 ring-bg">+3</span>
+        </span>
+      </Example>
+    </div>
+  </div>
+
+  <h3 class="mt-stack-xl">Abas</h3>
+  <Example preview="block">
+    <div data-tabs>
+      <div role="tablist" aria-label="Seções do projeto" class="flex gap-6 border-b border-border">
+        <button type="button" role="tab" id="tab-resumo" aria-controls="painel-resumo" aria-selected="true" class="-mb-px border-b-2 border-transparent py-2.5 type-label-md text-fg-muted transition-colors duration-fast ease-standard hover:text-fg aria-selected:border-primary aria-selected:text-fg">Resumo</button>
+        <button type="button" role="tab" id="tab-entregas" aria-controls="painel-entregas" aria-selected="false" tabindex="-1" class="-mb-px border-b-2 border-transparent py-2.5 type-label-md text-fg-muted transition-colors duration-fast ease-standard hover:text-fg aria-selected:border-primary aria-selected:text-fg">Entregas</button>
+        <button type="button" role="tab" id="tab-arquivos" aria-controls="painel-arquivos" aria-selected="false" tabindex="-1" class="-mb-px border-b-2 border-transparent py-2.5 type-label-md text-fg-muted transition-colors duration-fast ease-standard hover:text-fg aria-selected:border-primary aria-selected:text-fg">Arquivos</button>
+      </div>
+      <div role="tabpanel" id="painel-resumo" aria-labelledby="tab-resumo" tabindex="0" class="py-4 type-body-sm text-fg">Site institucional em Astro, entregue em 6 semanas.</div>
+      <div role="tabpanel" id="painel-entregas" aria-labelledby="tab-entregas" tabindex="0" class="py-4 type-body-sm text-fg" hidden>3 de 5 entregas concluídas.</div>
+      <div role="tabpanel" id="painel-arquivos" aria-labelledby="tab-arquivos" tabindex="0" class="py-4 type-body-sm text-fg" hidden>briefing.pdf · marca.zip · contrato.pdf</div>
+    </div>
+  </Example>
+</section>
+
+<section id="navegacao" data-nav="Navegação">
+  <header>
+    <p class="eyebrow">05 · Navegação</p>
+    <h2>Top nav, sidebar, trilha e paginação</h2>
+    <p>Item ativo em <span class="font-mono">fg</span> com <span class="font-mono">aria-current="page"</span>; os demais em <span class="font-mono">fg-muted</span>. Sidebar de 256px, topbar de 56px.</p>
+  </header>
+
+  <h3>Top nav</h3>
+  <Example preview="block p-0">
+    <div class="flex h-14 items-center gap-6 border-b border-border bg-bg px-4">
+      <img src="/logo/ltco-symbol.svg" alt="LTCO" class="size-8">
+      <nav aria-label="Principal (exemplo)" class="flex gap-1">
+        <a href="#navegacao" aria-current="page" class="rounded-md px-3 py-1.5 type-label-md text-fg aria-[current=page]:bg-bg-subtle">Projetos</a>
+        <a href="#navegacao" class="rounded-md px-3 py-1.5 type-label-md text-fg-muted hover:text-fg">Clientes</a>
+        <a href="#navegacao" class="rounded-md px-3 py-1.5 type-label-md text-fg-muted hover:text-fg">Faturas</a>
+      </nav>
+      <button type="button" class="ml-auto inline-flex size-9 items-center justify-center rounded-md text-fg-muted hover:bg-bg-subtle hover:text-fg" aria-label="Notificações"><Icon name="bell" class="size-5" /></button>
+      <span class="inline-flex size-8 items-center justify-center rounded-full bg-primary type-label-sm text-on-primary">LT</span>
+    </div>
+  </Example>
+
+  <div class="mt-stack-xl grid gap-stack-lg xl:grid-cols-2">
+    <div>
+      <h3>Sidebar</h3>
+      <Example preview="block p-0">
+        <nav aria-label="Painel (exemplo)" class="w-64 border-r border-border bg-bg-subtle p-3">
+          <p class="px-3 pb-2 type-overline text-fg-muted">Workspace</p>
+          <a href="#navegacao" aria-current="page" class="relative flex items-center gap-3 rounded-md bg-surface px-3 py-2 type-label-md text-fg before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full before:bg-primary"><Icon name="layout-dashboard" class="size-5" /> Visão geral</a>
+          <a href="#navegacao" class="flex items-center gap-3 rounded-md px-3 py-2 type-label-md text-fg-muted hover:text-fg"><Icon name="folder-kanban" class="size-5" /> Projetos</a>
+          <a href="#navegacao" class="flex items-center gap-3 rounded-md px-3 py-2 type-label-md text-fg-muted hover:text-fg"><Icon name="users" class="size-5" /> Clientes</a>
+          <a href="#navegacao" class="flex items-center gap-3 rounded-md px-3 py-2 type-label-md text-fg-muted hover:text-fg"><Icon name="chart-column" class="size-5" /> Relatórios</a>
+          <a href="#navegacao" class="flex items-center gap-3 rounded-md px-3 py-2 type-label-md text-fg-muted hover:text-fg"><Icon name="settings" class="size-5" /> Ajustes</a>
+        </nav>
+      </Example>
+    </div>
+    <div class="grid min-w-0 grid-cols-1 content-start gap-stack-lg">
+      <div>
+        <h3>Trilha (breadcrumb)</h3>
+        <Example preview="block">
+          <nav aria-label="Trilha">
+            <ol class="flex flex-wrap items-center gap-2 type-label-md">
+              <li><a href="#navegacao" class="text-fg-muted hover:text-fg">Projetos</a></li>
+              <li aria-hidden="true" class="font-mono text-fg-muted">/</li>
+              <li><a href="#navegacao" class="text-fg-muted hover:text-fg">Portal do cliente</a></li>
+              <li aria-hidden="true" class="font-mono text-fg-muted">/</li>
+              <li aria-current="page" class="text-fg">Entregas</li>
+            </ol>
+          </nav>
+        </Example>
+      </div>
+      <div>
+        <h3>Paginação</h3>
+        <Example preview="block">
+          <nav aria-label="Paginação" class="flex items-center gap-1 type-label-md">
+            <a href="#navegacao" class="inline-flex size-9 items-center justify-center rounded-md text-fg-muted hover:bg-bg-subtle hover:text-fg" aria-label="Página anterior"><Icon name="chevron-left" class="size-4" /></a>
+            <a href="#navegacao" class="inline-flex size-9 items-center justify-center rounded-md font-mono text-fg-muted hover:bg-bg-subtle hover:text-fg">1</a>
+            <a href="#navegacao" aria-current="page" class="inline-flex size-9 items-center justify-center rounded-md bg-primary font-mono text-on-primary">2</a>
+            <a href="#navegacao" class="inline-flex size-9 items-center justify-center rounded-md font-mono text-fg-muted hover:bg-bg-subtle hover:text-fg">3</a>
+            <span class="inline-flex size-9 items-center justify-center font-mono text-fg-muted" aria-hidden="true">…</span>
+            <a href="#navegacao" class="inline-flex size-9 items-center justify-center rounded-md font-mono text-fg-muted hover:bg-bg-subtle hover:text-fg">12</a>
+            <a href="#navegacao" class="inline-flex size-9 items-center justify-center rounded-md text-fg-muted hover:bg-bg-subtle hover:text-fg" aria-label="Próxima página"><Icon name="chevron-right" class="size-4" /></a>
+          </nav>
+        </Example>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tabela" data-nav="Tabela">
+  <header>
+    <p class="eyebrow">06 · Tabela</p>
+    <h2>Dados em linhas</h2>
+    <p>Cabeçalho em Mono caixa alta sobre <span class="font-mono">bg-subtle</span>; linhas de 48px; números à direita com <span class="font-mono">tabular-nums</span>. Status sempre com texto.</p>
+  </header>
+
+  <Example preview="block p-0">
+    <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Faturas do mês">
+      <table class="w-full border-collapse text-left type-body-sm">
+        <thead class="bg-bg-subtle">
+          <tr>
+            <th scope="col" class="h-10 px-4 font-mono text-xs font-medium tracking-[0.08em] text-fg-muted uppercase">Cliente</th>
+            <th scope="col" class="h-10 px-4 font-mono text-xs font-medium tracking-[0.08em] text-fg-muted uppercase">Status</th>
+            <th scope="col" class="h-10 px-4 font-mono text-xs font-medium tracking-[0.08em] text-fg-muted uppercase">Vencimento</th>
+            <th scope="col" class="h-10 px-4 text-right font-mono text-xs font-medium tracking-[0.08em] text-fg-muted uppercase">Valor</th>
+          </tr>
+        </thead>
+        <tbody class="text-fg">
+          <tr class="h-12 border-t border-border hover:bg-bg-subtle">
+            <td class="px-4">Café Aurora</td>
+            <td class="px-4"><span class="inline-flex h-[22px] items-center rounded-full bg-success-bg px-2 type-label-sm text-success-fg">Paga</span></td>
+            <td class="px-4 font-mono text-fg-muted">05/12/2026</td>
+            <td class="px-4 text-right font-mono tabular-nums">R$ 4.800,00</td>
+          </tr>
+          <tr class="h-12 border-t border-border hover:bg-bg-subtle">
+            <td class="px-4">Clínica Vértice</td>
+            <td class="px-4"><span class="inline-flex h-[22px] items-center rounded-full bg-warning-bg px-2 type-label-sm text-warning-fg">Em aberto</span></td>
+            <td class="px-4 font-mono text-fg-muted">18/12/2026</td>
+            <td class="px-4 text-right font-mono tabular-nums">R$ 12.350,00</td>
+          </tr>
+          <tr class="h-12 border-t border-border hover:bg-bg-subtle">
+            <td class="px-4">Norte Logística</td>
+            <td class="px-4"><span class="inline-flex h-[22px] items-center rounded-full bg-danger-bg px-2 type-label-sm text-danger-fg">Atrasada</span></td>
+            <td class="px-4 font-mono text-fg-muted">28/11/2026</td>
+            <td class="px-4 text-right font-mono tabular-nums">R$ 960,50</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="h-12 border-t border-border-strong">
+            <th scope="row" colspan="3" class="px-4 type-label-md text-fg">Total</th>
+            <td class="px-4 text-right font-mono font-medium tabular-nums text-fg">R$ 18.110,50</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </Example>
+
+  <h3 class="mt-stack-xl">Tabela vazia</h3>
+  <Example preview="block p-0">
+    <table class="w-full border-collapse text-left type-body-sm">
+      <thead class="bg-bg-subtle">
+        <tr>
+          <th scope="col" class="h-10 px-4 font-mono text-xs font-medium tracking-[0.08em] text-fg-muted uppercase">Cliente</th>
+          <th scope="col" class="h-10 px-4 text-right font-mono text-xs font-medium tracking-[0.08em] text-fg-muted uppercase">Valor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="border-t border-border">
+          <td colspan="2" class="px-4 py-10 text-center">
+            <p class="type-label-md text-fg">Nenhuma fatura neste período</p>
+            <p class="mt-1 type-body-sm text-fg-muted">Ajuste o filtro de datas ou crie uma fatura.</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </Example>
+</section>
+
+<section id="sobreposicoes" data-nav="Sobreposições">
+  <header>
+    <p class="eyebrow">07 · Sobreposições</p>
+    <h2>Dialog, menu e tooltip</h2>
+    <p>Tudo que flutua usa <span class="font-mono">surface-raised</span> e sombra: <span class="font-mono">shadow-md</span> em menus, <span class="font-mono">shadow-lg</span> em modais. O dialog é o <span class="font-mono">&lt;dialog&gt;</span> nativo: fecha com Esc e devolve o foco.</p>
+  </header>
+
+  <div class="grid gap-stack-lg xl:grid-cols-3">
+    <div>
+      <h3>Dialog</h3>
+      <Example>
+        <button type="button" data-dialog-open="dlg-excluir" class="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border-strong bg-bg px-4 type-label-md text-fg hover:bg-bg-subtle">Excluir projeto…</button>
+        <dialog id="dlg-excluir" aria-labelledby="dlg-excluir-titulo" class="m-auto w-[480px] max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-surface-raised p-6 text-fg shadow-lg backdrop:bg-carbon-950/60">
+          <h4 id="dlg-excluir-titulo" class="type-title-lg">Excluir “Portal do cliente”?</h4>
+          <p class="mt-2 type-body-md text-fg-muted">Os arquivos e o histórico serão apagados. Esta ação não pode ser desfeita.</p>
+          <div class="mt-6 flex justify-end gap-2">
+            <button type="button" data-dialog-close class="inline-flex h-10 items-center rounded-md px-3 type-label-md text-fg-brand hover:bg-bg-subtle">Cancelar</button>
+            <button type="button" data-dialog-close class="inline-flex h-10 items-center gap-2 rounded-md bg-danger-solid px-4 type-label-md text-on-danger hover:bg-red-700"><Icon name="trash-2" class="size-4" /> Excluir</button>
+          </div>
+        </dialog>
+      </Example>
+    </div>
+    <div>
+      <h3>Menu</h3>
+      <Example preview="block min-h-56">
+        <div class="relative inline-block" data-menu>
+          <button type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-acoes" class="inline-flex h-10 items-center gap-2 rounded-md border border-border-strong bg-bg px-4 type-label-md text-fg hover:bg-bg-subtle">Ações <Icon name="chevron-down" class="size-4" /></button>
+          <div id="menu-acoes" role="menu" hidden class="absolute top-full left-0 z-10 mt-1 w-52 rounded-lg border border-border bg-surface-raised p-1 shadow-md">
+            <button type="button" role="menuitem" class="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left type-body-sm text-fg hover:bg-bg-subtle focus:bg-bg-subtle"><Icon name="pencil" class="size-4 text-fg-muted" /> Renomear</button>
+            <button type="button" role="menuitem" class="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left type-body-sm text-fg hover:bg-bg-subtle focus:bg-bg-subtle"><Icon name="copy" class="size-4 text-fg-muted" /> Duplicar</button>
+            <button type="button" role="menuitem" class="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left type-body-sm text-fg hover:bg-bg-subtle focus:bg-bg-subtle"><Icon name="archive" class="size-4 text-fg-muted" /> Arquivar</button>
+          </div>
+        </div>
+      </Example>
+    </div>
+    <div>
+      <h3>Tooltip</h3>
+      <Example preview="block pt-14">
+        <span class="group relative inline-flex">
+          <button type="button" aria-describedby="tip-prazo" class="inline-flex size-10 items-center justify-center rounded-md border border-border-strong text-fg-muted hover:text-fg" aria-label="Sobre o prazo"><Icon name="circle-help" class="size-5" /></button>
+          <span id="tip-prazo" role="tooltip" class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded-sm bg-fg px-2 py-1 whitespace-nowrap type-label-sm text-bg opacity-0 transition-opacity duration-fast ease-standard group-focus-within:opacity-100 group-hover:opacity-100 group-hover:delay-[400ms]">Contado em dias úteis</span>
+        </span>
+      </Example>
+    </div>
+  </div>
+</section>
+
+<div id="toast-region" class="pointer-events-none fixed right-4 bottom-4 z-50 grid w-[360px] max-w-[calc(100vw-2rem)] gap-2 [&>*]:pointer-events-auto" aria-live="polite"></div>
+
+<script>
+  import { initDialogs, initMenus, initSwitches, initTabs, initToasts } from '../scripts/controls.ts';
+
+  initSwitches();
+  initToasts();
+  initTabs();
+  initDialogs();
+  initMenus();
+</script>
+</Docs>

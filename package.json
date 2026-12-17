@@ -1,0 +1,37 @@
+{
+  "name": "@ltco/design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Design system da LTCO — DESIGN.md como fonte única de tokens, exportado para Tailwind v4 e DTCG.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "lint": "node src/tokens/lint.ts",
+    "palette": "node src/tokens/palette.ts",
+    "contrast": "node src/tokens/contrast.ts",
+    "tokens": "node src/tokens/build.ts",
+    "build": "npm run tokens && astro build",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test:ui": "node tests/ui/snap.ts"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@google/design.md": "0.4.0",
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/culori": "^4.0.1",
+    "@types/node": "^24.19.4",
+    "astro": "^7.4.14",
+    "culori": "4.0.2",
+    "lucide-static": "^1.88.0",
+    "playwright": "^1.65.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "yaml": "2.9.1"
+  }
+}

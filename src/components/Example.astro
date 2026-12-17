@@ -1,0 +1,17 @@
+---
+import { exampleCode } from '../lib/example-code.ts';
+
+interface Props {
+  /** Classes extras da área de preview. */
+  preview?: string;
+}
+
+const { preview } = Astro.props;
+const html = await Astro.slots.render('default');
+---
+<div class="example">
+<div class={`example-preview${preview ? ` ${preview}` : ''}`}>
+<Fragment set:html={html} />
+</div>
+<pre class="code example-code" tabindex="0"><code>{exampleCode(html) + '\n'}</code></pre>
+</div>

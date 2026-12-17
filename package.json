@@ -5,7 +5,7 @@
   "description": "Design system da LTCO — DESIGN.md como fonte única de tokens, exportado para Tailwind v4 e DTCG.",
   "type": "module",
   "scripts": {
-    "test": "node --test \"tests/**/*.test.mjs\" \"tests/**/*.test.ts\"",
+    "test": "node --test \"tests/**/*.test.ts\"",
     "lint": "node src/tokens/lint.ts",
     "palette": "node src/tokens/palette.ts",
     "contrast": "node src/tokens/contrast.ts",
